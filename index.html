@@ -201,7 +201,7 @@ textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7
  #printArea{display:block!important;padding:16px;color:#000;background:#fff}
 }
 .nv{gap:6px}.nv #td{border-radius:99px;padding:5px 14px;font-weight:600}.nv .nvi{width:32px;height:32px;padding:0;border-radius:50%;border-color:transparent;background:none;font-size:20px;line-height:1}.nv .nvi:hover{background:var(--pn2);border-color:transparent}#rl{text-align:left;font-size:15px}
-#vs button{border-radius:7px}
+#vs button,#vs2 button{border-radius:7px}
 .tdgo{position:fixed;bottom:22px;right:22px;z-index:12;border-radius:99px;padding:8px 16px;background:var(--red);color:#fff;border-color:var(--red);font-weight:700;box-shadow:0 4px 14px #0004}.tdgo.lft{right:auto;left:22px}.tdgo:hover{filter:brightness(1.08);border-color:var(--red)}
 .now{width:2px;box-shadow:0 0 0 1px #d6283940}.now.pulse{animation:nowp 1.4s ease-out 2}@keyframes nowp{0%{box-shadow:0 0 0 0 #d62839b3}100%{box-shadow:0 0 0 12px transparent}}
 .grid i.td{background:#d628391a}
@@ -216,11 +216,11 @@ textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7
 .cwk .cmore{position:relative;z-index:1;align-self:center;padding-left:6px}
 .vb{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:7px 16px;background:var(--pn);border-bottom:1px solid var(--ln)}
 .vsep{width:1px;height:24px;background:var(--ln);flex:none}
-#vs button{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#vs button,#vs2 button{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 #vmPop{flex-direction:column;flex-wrap:nowrap;min-width:190px}#vmPop button{text-align:left;border-radius:6px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:14px}#vmPop small{opacity:.6;font-family:ui-monospace,monospace;font-size:11px;border:1px solid currentColor;border-radius:4px;padding:0 4px}#vmPop hr{border:0;border-top:1px solid var(--ln);margin:4px 0;width:100%}
-#vmPop .on small{opacity:.9}
+#vmPop{max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain}@media(max-width:600px){#vmPop{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;min-width:0!important;max-height:80vh!important;box-shadow:0 8px 30px #0006}}#vmPop .on small{opacity:.9}#vmPop .mh{padding:4px 8px 2px;font-size:11px}#vmBtn{font-weight:600;min-width:128px;justify-content:space-between}#vmPop button.on{background:var(--ac);color:var(--pn)}
 .kbk{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;font-size:13px}.kbk kbd{font:600 12px ui-monospace,monospace;background:var(--pn2);border:1px solid var(--ln);border-bottom-width:2px;border-radius:6px;padding:2px 8px;text-align:center;min-width:22px}
-@media(max-width:600px){#vs span{display:none}#vs .on span{display:inline}.vsep{display:none}.vb{padding:6px 10px;gap:6px}#vmBtn{padding:5px 9px}}
+@media(max-width:600px){#vs span,#vs2 span{display:none}#vs .on span,#vs2 .on span{display:inline}.vsep{display:none}.vb{padding:6px 10px;gap:6px}#vmBtn{padding:5px 9px}}
 .kbw{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:12px;padding:12px 16px 4px;min-width:1200px;align-items:start;box-sizing:border-box}
 .kbc{background:var(--pn2);border-radius:12px;padding:8px;min-height:240px;border:2px dashed transparent;transition:background .15s}.kbc.dov{border-color:var(--ac);background:var(--tdy)}
 .kbh{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding:4px 6px 9px}.kbh i{width:10px;height:10px;border-radius:50%;background:var(--sc)}.kbh small{margin-left:auto;background:var(--pn);border-radius:99px;padding:0 9px;font-weight:600;color:var(--mut)}
@@ -311,6 +311,21 @@ svg.fsl{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:vi
 #fltPop .fdone{position:sticky;bottom:-12px;z-index:5;margin:0 -12px -12px;width:calc(100% + 24px);border-radius:0 0 14px 14px;padding:11px;box-shadow:0 -10px 12px -6px var(--pn)}
 .sr .srn{flex:0 0 auto;width:40px;min-width:0;height:26px;padding:0 2px;border:0;border-radius:99px;display:inline-block;text-align:center;font-size:13px;font-weight:700;line-height:26px;background:var(--sc);color:#fff;margin:0;-moz-appearance:textfield;appearance:textfield}.sr .srn::-webkit-outer-spin-button,.sr .srn::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.sr .srn:focus{outline:2px solid var(--ac);outline-offset:2px}.sr .srn:hover{filter:brightness(1.1);cursor:text}
 #fltPop .fxmode{display:flex;border:1px solid var(--ln);border-radius:99px;overflow:hidden;margin-bottom:6px}#fltPop .fxmode button{flex:1;border:0;border-radius:0;margin:0;padding:6px 8px;font-size:12px;background:var(--bg);color:var(--fg);white-space:normal}#fltPop .fxmode button.on{background:var(--ac);color:var(--pn);font-weight:600}#fltPop .fxhint{font-size:11px;color:var(--mut);margin:0 4px 8px}
+.row.gh .lc b{font-size:15px}#gnb{white-space:nowrap}.row.gh .lc .cr{margin-right:2px}.gbar{position:absolute;top:50%;height:12px;margin-top:-6px;border-radius:7px;opacity:.9;box-shadow:0 1px 2px #0003}
+.grw{flex-wrap:wrap;gap:6px}.grw .gnm{flex:1;min-width:120px;margin:0;font-weight:600}.grw .gct{font-size:12px;white-space:nowrap}.grw .pcin{flex:none}
+.asl{max-height:46vh;overflow:auto;margin:8px 0;border:1px solid var(--ln);border-radius:10px}.fxi2{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--ln);margin:0;cursor:pointer}.fxi2:last-child{border-bottom:0}.fxi2:hover{background:var(--pn2)}.fxi2 input{width:auto;margin:0}.fxi2 small{margin-left:auto}
+.kbbar,.lstabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px 2px;font-size:12px}.lstabs{padding:0 0 10px}.kbbar .seg button,.lstabs .seg button{padding:3px 11px;font-size:12px}.kbtog{display:inline-flex;align-items:center;gap:5px;margin:0 0 0 auto;cursor:pointer;font-size:12px}.kbtog input{width:auto;margin:0}
+.kbd{position:relative}.kbd.dn{opacity:.75}.kbd b{padding-right:26px}.kbck,.mck{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ln);background:var(--bg);color:var(--mut);font-size:13px;line-height:1;padding:0;margin:0;display:inline-grid;place-items:center;cursor:pointer;flex:none}.kbck{position:absolute;top:6px;right:6px}.kbck:hover,.mck:hover{background:var(--s-done);border-color:var(--s-done);color:#fff}.mck0{width:24px;flex:none}
+.kbp{font-weight:600;color:var(--ac);margin-bottom:1px}.kbpr{display:flex;align-items:center;gap:8px;margin:4px 0 2px}.kbpr .pgb{flex:1}.kbpr small{font-size:11px;color:var(--mut);white-space:nowrap}
+.kbc.kbr{min-height:200px;padding:10px 4px;cursor:default;display:flex;justify-content:center}.kbc.kbrf{cursor:pointer}.kbc.kbrf:hover{background:var(--pn)}.kbrh{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:12px;color:var(--mut)}.kbrh i{width:10px;height:10px;border-radius:50%;background:var(--sc)}.kbrh span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:12.5px;letter-spacing:.2px}.kbrh small{background:var(--pn);border-radius:99px;padding:0 7px;font-weight:600}.kbfold{margin:0 0 0 6px;padding:1px 8px;font-size:11px;border-radius:99px}
+.lstabs>button:not(.sp){border-radius:99px;padding:4px 13px;font-size:12px;margin:0}.lstabs>button small{opacity:.7;margin-left:3px}.lstabs>button.on{background:var(--ac);color:var(--pn);border-color:var(--ac)}
+.lst tr.lgh td{background:color-mix(in srgb,var(--gc,var(--ln)) 18%,var(--pn));border-left:5px solid var(--gc,var(--ln));font-size:13px;cursor:pointer;position:sticky;top:34px;z-index:1}.lst tr.lgh .lgn{display:inline;background:var(--pn);border-radius:99px;padding:0 8px;color:var(--mut)}.lst tr.lmain td{background:var(--pn2);cursor:pointer}.lst tr.lmain .lpg{display:inline-block;width:90px;vertical-align:middle;margin:0 8px}.lst tr.lmain .lpc{display:inline}.lst td.lind{padding-left:30px}.lst td.lck,.lst th.lck{width:34px;padding-right:0;text-align:center}.lst td.lck input{width:auto;margin:0;cursor:pointer}.lst tr.dn td b{text-decoration:line-through;opacity:.65}
+.dtile.dgo,.dpr.dgo{cursor:pointer;transition:box-shadow .15s,border-color .15s}.dtile.dgo:hover,.dpr.dgo:hover{border-color:var(--ac);box-shadow:0 2px 10px #0002}.dpr.dgo:hover{background:var(--pn2);border-radius:8px}.dwide{max-height:none!important}
+.dload{display:grid;grid-template-columns:repeat(14,minmax(24px,1fr));gap:6px;align-items:end}.dlc{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--mut)}.dlc.wk{opacity:.55}.dlc.td{color:var(--ac);font-weight:700}.dlb{width:100%;height:80px;display:flex;align-items:flex-end}.dlb i{display:block;width:100%;min-height:2px;border-radius:5px 5px 2px 2px;background:var(--s-active)}.dlb i.hot{background:var(--s-late)}.dln{font-weight:700;font-size:12px;color:var(--fg)}.dlc small{text-align:center;line-height:1.15}.gdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.mew{padding:14px 16px;max-width:900px}.rpw{padding:14px 16px;max-width:1150px}.mehd h2{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mehd select{font-size:15px;padding:4px 10px;width:auto;margin:0}.mesum{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:14px}.mesum b{font-size:18px;color:var(--fg)}
+.mesec{margin-bottom:14px}.mesec h3,.mesec summary{font-size:14px;margin:0 0 6px;padding:5px 10px;border-left:5px solid var(--gc,var(--ln));background:color-mix(in srgb,var(--gc,var(--ln)) 12%,var(--pn));border-radius:0 8px 8px 0;cursor:default}.mesec summary{cursor:pointer;--gc:var(--s-done)}.mesec small{color:var(--mut);font-weight:400}
+.mrow{display:flex;align-items:center;gap:10px;background:var(--pn);border:1px solid var(--ln);border-left:5px solid;border-radius:9px;padding:7px 10px;margin-bottom:6px;cursor:pointer;font-size:13px}.mrow:hover{border-color:var(--ac)}.mrow.dn b{text-decoration:line-through;opacity:.65}.mmain{flex:1;min-width:0}.mmain b{display:block;font-weight:600}
+.rpbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}.rpbar button{margin:0}.rpc{max-height:none}.rpc h3{border-left:5px solid var(--gc);padding-left:8px}.rpr{padding:7px 4px;border-bottom:1px solid var(--ln);cursor:pointer;font-size:13px}.rpr:hover{background:var(--pn2)}.rpr b{font-weight:600}
 .ceb.on{border-color:var(--ac);color:var(--ac)}
 .md.fxs [data-g="m"],.md.fxm [data-g="s"]{display:none!important}.md.fxs [data-g="s"]:not(#subs):not(.dephelp){display:none!important}.md.fxs #subs>.sr:not(.cur){display:none!important}.md.fxs .sr.cur [data-mv],.md.fxs #dl{display:none}.fxn{margin:-4px 0 10px}
 .sr.flash{animation:srflash 1.8s ease}@keyframes srflash{0%,65%{background:color-mix(in srgb,var(--ac) 20%,transparent);box-shadow:0 0 0 2px var(--ac)}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
@@ -323,12 +338,12 @@ svg.fsl{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:vi
  <h1 id="bt" title="คลิกเพื่อเปลี่ยนชื่อ">ตารางงานทีม</h1><button id="mobMenu" class="mobonly" type="button">☰ เมนู</button>
  <button id="thBtn" title="สลับโหมดสว่าง/มืด">🌓</button>
  <button id="ms" type="button" class="mstg" title="สลับมุมมอง งานทั้งหมด ⇄ รายบุคคล (P)"></button><span class="vsep"></span>
- <div class="seg" id="vs"><button data-v="year" title="มุมมองรายปี (Y)">🗓 <span>ปี</span></button><button data-v="month" title="มุมมองรายเดือน (M)">📊 <span>เดือน</span></button><button data-v="cal" title="ปฏิทินรายเดือน แสดงเฉพาะงานที่ติ๊ก “แสดงในปฏิทิน” (C)">📅 <span>ปฏิทิน</span></button></div>
- <div class="fbwrap" id="vmWrap"><button class="fbbtn" id="vmBtn" type="button">➕ เพิ่มเติม ▾</button><div class="fbpop" id="vmPop"><button data-v="kanban">🗂 บอร์ดสถานะ <small>K</small></button><button data-v="list">📋 รายการ <small>L</small></button><button data-v="dash">📈 สรุปภาพรวม <small>D</small></button><hr><button id="kbHelp" type="button">⌨️ คีย์ลัด <small>?</small></button></div></div>
+ <div class="seg" id="vs"><button data-v="year" title="มุมมองรายปี (Y)">🗓 <span>ปี</span></button><button data-v="month" title="มุมมองรายเดือน (M)">📊 <span>เดือน</span></button><button data-v="cal" title="ปฏิทิน (C)">📅 <span>ปฏิทิน</span></button></div>
+ <span class="vsep"></span><div class="fbwrap" id="vmWrap"><button class="fbbtn" id="vmBtn" title="รายงานและสรุป — บอร์ด รายการ สรุปภาพรวม งานของฉัน รายงาน" aria-haspopup="true"><span id="vmIcon">📑</span> <b id="vmName">รายงาน/สรุป</b> ▾</button><div class="fbpop" id="vmPop"><button data-v="kanban">🗂 บอร์ดสถานะ <small>K</small></button><button data-v="list">📋 รายการ <small>L</small></button><button data-v="dash">📈 สรุปภาพรวม <small>D</small></button><button data-v="mine">👤 งานของฉัน <small>I</small></button><button data-v="report">📝 รายงานประจำสัปดาห์ <small>W</small></button><hr><button id="kbBtn">⌨️ คีย์ลัดทั้งหมด <small>?</small></button></div></div>
  <span class="vsep" id="nvSep"></span>
  <div class="nv"><button id="td" title="กลับไปวันนี้">วันนี้</button><button id="pv" class="nvi" aria-label="ก่อนหน้า" title="ก่อนหน้า">‹</button><button id="nx" class="nvi" aria-label="ถัดไป" title="ถัดไป">›</button><span id="rl"></span></div>
  <span class="sp"></span><span class="st" id="st"></span>
- <div class="tbR"><button type="button" id="ceBtn" class="ubtn ceb" style="display:none" aria-pressed="true">✏️</button><span id="ugrp" style="display:none;gap:4px"><button type="button" id="undoBtn" class="ubtn" disabled aria-label="ย้อนกลับ" title="ย้อนกลับ (Ctrl+Z)">↩</button><button type="button" id="redoBtn" class="ubtn" disabled aria-label="ทำซ้ำ" title="ทำซ้ำ (Ctrl+Shift+Z)">↪</button></span><div class="fbwrap" id="moreWrap"><button class="fbbtn" id="moreBtn">💾 บันทึก ▾</button><div class="fbpop" id="morePop">
+ <div class="tbR"><button type="button" id="ceBtn" class="ubtn ceb" style="display:none" aria-pressed="true">✏️</button><span id="ugrp" style="display:none;gap:4px"><button type="button" id="undoBtn" class="ubtn" disabled aria-label="ย้อนกลับ" title="ย้อนกลับ (Ctrl+Z)">↩</button><button type="button" id="redoBtn" class="ubtn" disabled aria-label="ทำซ้ำ" title="ทำซ้ำ (Ctrl+Shift+Z)">↪</button></span><div class="fbwrap" id="moreWrap"><button class="fbbtn" id="moreBtn">📤 ส่งออก / สำรอง ▾</button><div class="fbpop" id="morePop">
   <div class="mh">📄 PDF</div><button data-act="pdf:task">งานทั้งหมด</button><button data-act="pdf:person">รายบุคคล</button><button data-act="pdf:grid">บันทึก Grid</button><hr>
   <div class="mh">📊 Excel/CSV</div><button data-act="csv:task">งานทั้งหมด</button><button data-act="csv:person">รายบุคคล</button><hr>
   <div class="mh">💾 สำรองข้อมูล</div><button data-act="bk:export">ดาวน์โหลดไฟล์สำรอง (.json)</button><button data-act="bk:import" id="mImp">นำเข้าไฟล์สำรอง…</button>
@@ -338,7 +353,6 @@ svg.fsl{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:vi
 <div class="fb" id="fb">
  <span class="stat" id="stats"></span>
  <input id="sq" class="sqinp" placeholder="🔍 ค้นหาชื่องาน">
- <div class="fbwrap" id="vwWrap"><button class="fbbtn" id="vwBtn">👁 การแสดงผล ▾</button><div class="fbpop" id="vwPop"><button id="ca"></button><button id="sh" style="display:none"></button></div></div><div class="fbwrap" id="mgWrap"><button class="fbbtn" id="mgBtn">⚙️ จัดการ ▾</button><div class="fbpop" id="mgPop"><button id="tm">👥 เพิ่มรายชื่อ</button><button id="tgm">🏷️ เพิ่มแท็ก</button><button id="trBtn">🗑 ถังขยะ</button></div></div>
  <div class="fbwrap" id="fltWrap"><button class="fbbtn" id="fltBtn">🔎 ตัวกรอง ▾</button><div class="fbpop" id="fltPop">
  <div class="fhd"><span class="fht">🔎 ตัวกรอง</span><button type="button" id="fltClr" class="flink">ล้างทั้งหมด</button></div>
   <div id="pfWrap" class="fx"><button type="button" class="fxh" data-fx="p" aria-expanded="false"><span class="fxb0">👤</span><span class="fxt">ชื่อคน</span><span class="fxs"></span><span class="fxa">▾</span></button><div class="fxb"><div class="fxtools"><input class="fxq" data-fq="p" placeholder="🔍 ค้นหาชื่อ…" autocomplete="off"><button type="button" class="fxc" data-fc="p">ล้าง</button></div><div class="fxl" id="pfPop"></div></div></div>
@@ -346,6 +360,7 @@ svg.fsl{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:vi
   <div id="sfWrap"><div class="mh">📌 สถานะ <span class="mut">(เลือกได้หลายอัน)</span></div><div class="fsec" id="sfPop"></div></div>
   <button type="button" id="fltDone" class="pri fdone">เสร็จสิ้น</button>
  </div></div>
+ <div class="fbwrap" id="vwWrap"><button class="fbbtn" id="vwBtn">👁 การแสดงผล ▾</button><div class="fbpop" id="vwPop"><button id="ca"></button><button id="cg" style="display:none"></button><button id="sh" style="display:none"></button></div></div><div class="fbwrap" id="mgWrap"><button class="fbbtn" id="mgBtn">⚙️ จัดการ ▾</button><div class="fbpop" id="mgPop"><button id="tm">👥 เพิ่มรายชื่อ</button><button id="tgm">🏷️ เพิ่มแท็ก</button><button id="grpm">📁 เพิ่มกลุ่ม</button><button id="trBtn">🗑 ถังขยะ</button></div></div>
  <button id="logBtn" style="display:none" title="ประวัติการแก้ไข">🕘 ประวัติ</button>
  <button id="owBtn" title="งานที่อยู่ในช่วงเวลาปัจจุบัน">⏳ On Working</button>
 </div>
@@ -355,7 +370,7 @@ svg.fsl{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:vi
 <script>
 const $=s=>document.querySelector(s),D=864e5;
 const TH=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],EF=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const PPD={year:2,quarter:11,month:34,week:110,cal:34},GV=['year','month'],ALLV=[...GV,'cal','kanban','list','dash'],isG=()=>GV.includes(view),isT=()=>isG()||view=='cal';
+const PPD={year:2,quarter:11,month:34,week:110,cal:34},GV=['year','month'],ALLV=[...GV,'cal','kanban','list','dash','mine','report'],isG=()=>GV.includes(view),isT=()=>isG()||view=='cal';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const split=v=>v.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
 const n=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/D};
@@ -405,16 +420,16 @@ const ST={ok:'อยู่ในกำหนด',active:'Active',done:'งาน
  badge=x=>(!x._occ&&isRep(x)&&repSt(x)=='late')?`<span class="bg auto" style="color:var(--s-late)" title="มีรอบที่ผ่านไปแล้วแต่ยังไม่ได้ติ๊กว่าทำแล้ว">⚠ ขาด ${occMissed(x).length} รอบ</span>`:autoLate(x)?`<span class="bg auto" style="color:var(--s-late)" title="เลยวันสิ้นสุดแล้วแต่ยังไม่ได้ตั้งเป็น “เสร็จแล้ว” (ระบบแสดงให้อัตโนมัติ ข้อมูลที่บันทึกไว้ยังเป็น “${ST[rawSt(x)]}”)">⚠ เลยกำหนด</span>`:`<span class="bg" style="color:var(--s-${st(x)})">${ST[st(x)]}</span>`;
 try{const v=sessionStorage.getItem('v');if(ALLV.includes(v))view=v}catch(e){}
 try{const tv=sessionStorage.getItem('theme');if(['light','dark','auto'].includes(tv))theme=tv}catch(e){}
-const PK='teamboard.prefs.v1';let clickEdit=true,fxOpen={p:false,t:false},fxQ={p:'',t:''},fltP=[],tfAll=false;const pfOk=a=>!pfs.size||(a||[]).some(n=>pfs.has(n)),tagMatch=(a,b)=>{if(!tf.size)return true;const A=a||[],B=b||[],h=x=>A.includes(x)||B.includes(x);return tfAll?[...tf].every(h):[...tf].some(h)};
+const PK='teamboard.prefs.v1';let kbBy='status',kbMain=false,kbDone=false,lsTab='open',lsView='urg',lsColl=new Set(),meName='',rpOff=0,groups=[],gcol=new Set(),clickEdit=true,fxOpen={p:false,t:false},fxQ={p:'',t:''},fltP=[],tfAll=false;const pfOk=a=>!pfs.size||(a||[]).some(n=>pfs.has(n)),tagMatch=(a,b)=>{if(!tf.size)return true;const A=a||[],B=b||[],h=x=>A.includes(x)||B.includes(x);return tfAll?[...tf].every(h):[...tf].some(h)};
 try{const P0=JSON.parse(localStorage.getItem(PK)||'null');if(P0&&typeof P0=='object'){
  if(ALLV.includes(P0.view))view=P0.view;if(['task','person'].includes(P0.mode))mode=P0.mode;if(['light','dark','auto'].includes(P0.theme))theme=P0.theme;
  if(Array.isArray(P0.pfs))pfs=new Set(P0.pfs.filter(x=>typeof x=='string'));else if(typeof P0.pf=='string'&&P0.pf)pfs=new Set([P0.pf]);if(typeof P0.mt=='string')mt=P0.mt;if(Array.isArray(P0.tf))tf=new Set(P0.tf);if(typeof P0.tfa=='boolean')tfAll=P0.tfa;if(Array.isArray(P0.sf))sf=new Set(P0.sf.filter(k=>k in ST));
- if(Array.isArray(P0.col))col=new Set(P0.col);if(typeof P0.showH=='boolean')showH=P0.showH;if(Array.isArray(P0.calSel))calSel=new Set(P0.calSel.slice(0,1));if(typeof P0.calLong=='boolean')calLong=P0.calLong;if(typeof P0.ce=='boolean')clickEdit=P0.ce}}catch(e){}
+ if(Array.isArray(P0.col))col=new Set(P0.col);if(typeof P0.showH=='boolean')showH=P0.showH;if(Array.isArray(P0.calSel))calSel=new Set(P0.calSel.slice(0,1));if(typeof P0.calLong=='boolean')calLong=P0.calLong;if(typeof P0.ce=='boolean')clickEdit=P0.ce;if(Array.isArray(P0.gc))gcol=new Set(P0.gc.filter(x=>typeof x=='string'));if(['status','person','group','week'].includes(P0.kbb))kbBy=P0.kbb;if(typeof P0.kbm=='boolean')kbMain=P0.kbm;if(['urg','tree','person','group','none'].includes(P0.lsv))lsView=P0.lsv;if(typeof P0.me=='string')meName=P0.me}}catch(e){}
 let prefsReady=false,lastPrefs='';
-function savePrefs(){if(!prefsReady)return;try{const v=JSON.stringify({view,mode,theme,pfs:[...pfs],mt,tf:[...tf],tfa:tfAll,sf:[...sf],col:[...col],showH,calSel:[...calSel],calLong,ce:clickEdit});if(v!==lastPrefs){lastPrefs=v;localStorage.setItem(PK,v)}}catch(e){}}
+function savePrefs(){if(!prefsReady)return;try{const v=JSON.stringify({view,mode,theme,pfs:[...pfs],mt,tf:[...tf],tfa:tfAll,sf:[...sf],col:[...col],showH,calSel:[...calSel],calLong,ce:clickEdit,gc:[...gcol],kbb:kbBy,kbm:kbMain,lsv:lsView,me:meName});if(v!==lastPrefs){lastPrefs=v;localStorage.setItem(PK,v)}}catch(e){}}
 // ---- recurring occurrences ----
 const RI=t=>t&&t.repeat=='weekly'?'🔁':'📅';
-const ownOf=(x,t)=>(x&&x.owners)||[]; const eoF=(t,s)=>(s&&s.owners&&s.owners.length)?s.owners:((t&&t.owners)||[]);
+const ownOf=(x,t)=>(x&&x.owners)||[]; const eoF=(t,s)=>(s&&s.owners&&s.owners.length)?s.owners:((t&&t.owners)||[]); const eoO=o=>(o&&o.i!=null)?eoF(o.t,o.x):((o&&o.x&&o.x.owners)||[]);
 const subRange=t=>{const ds=(t.subs||[]).filter(y=>y.start);if(!ds.length)return'';let mn=ds[0].start,mx=ds[0].end;ds.forEach(y=>{if(y.start<mn)mn=y.start;if(y.end>mx)mx=y.end});return fr(mn,mx)};
 function isRep(t){return!!(t&&t.repeat&&t.repeat!='none'&&t.start&&t.end&&!(t.subs&&t.subs.length))}
 function addMonthsD(day,k){const dt=new Date(day*D),nd=new Date(Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth()+k,1)),last=new Date(Date.UTC(nd.getUTCFullYear(),nd.getUTCMonth()+1,0)).getUTCDate();nd.setUTCDate(Math.min(dt.getUTCDate(),last));return Math.floor(nd.getTime()/D)}
@@ -536,7 +551,7 @@ const lc=(t,x,i,grp,h)=>{const bkey=i!=null?t.id+'::'+i:t.id;return`<div class="
      rows+=`<div class="row grp${hc}">${lc(t,t,null,1,h)}${tc(cp?ln.items.map(([s,i,k])=>bar(s,h,1,t.id,i,k)).join(''):'',cp?12+ln.n*28:0)}</div>`;
      if(!cp)fsOrder(V,t.subs).forEach(([s,i])=>rows+=`<div class="row sub${hc||(s.hidden?' hid':'')}">${lc(t,s,i,undefined,h)}${tc(bar(s,h,1,t.id,i))}</div>`)}
     else rows+=`<div class="row sub${hc}">${lc(t,t,null,0,h)}${tc(taskBars(t,h),0)}</div>`})})};
- if(mode=='person')personRows();else sortT().forEach(t=>{
+ const doTask=t=>{
   if(mt&&t.id!=mt)return;
   const h=colorOf(t),S=t.subs||[];
   if(t.hidden&&!showH)return;const hc=t.hidden?' hid':'';
@@ -544,7 +559,15 @@ const lc=(t,x,i,grp,h)=>{const bkey=i!=null?t.id+'::'+i:t.id;return`<div class="
    const cp=col.has(t.id),ln=cp?lanes(V):null;
    rows+=`<div class="row grp${hc}">${lc(t,t,null,1,h)}${tc(cp?ln.items.map(([s,i,k])=>bar(s,h,1,t.id,i,k)).join(''):'',cp?12+ln.n*28:0)}</div>`;
    if(!cp)fsOrder(V,S).forEach(([s,i])=>rows+=`<div class="row sub${hc||(s.hidden?' hid':'')}">${lc(t,s,i,undefined,h)}${tc(bar(s,h,1,t.id,i))}</div>`)}
-  else if(mine(t.owners)&&tagOk(t.tags)&&qOk(t.title)&&statusOk(t))rows+=VIS.push(t.id)&&`<div class="row${hc}">${lc(t,t,undefined,undefined,h)}${tc(taskBars(t,h))}</div>`});
+  else if(mine(t.owners)&&tagOk(t.tags)&&qOk(t.title)&&statusOk(t))rows+=VIS.push(t.id)&&`<div class="row${hc}">${lc(t,t,undefined,undefined,h)}${tc(taskBars(t,h))}</div>`};
+if(mode=='person')personRows();else if(!groups.length)sortT().forEach(doTask);
+  else{const SO0=sortT(),bk=[...groups.map(g=>({id:g.id,g,items:SO0.filter(t=>t.g==g.id)})),{id:'none',g:null,items:SO0.filter(t=>!groups.some(g=>g.id==t.g))}];
+   bk.forEach(b=>{const keep=rows,v0=VIS.length;rows='';b.items.forEach(doTask);const chunk=rows;rows=keep;const ids=VIS.slice(v0);if(!ids.length)return;
+    const c0=b.g?(b.g.color||'#9aa5a8'):'#9aa5a8',tx=textForHex(c0),isC=gcol.has(b.id);let a1='',z1='';
+    ids.forEach(id=>{const t=tasks.find(x=>x.id==id);if(!t)return;const S=t.subs||[];(S.length?S.map(y=>y.start):[t.start]).filter(Boolean).forEach(x=>{if(!a1||x<a1)a1=x});(S.length?S.map(y=>y.end):[t.end]).filter(Boolean).forEach(x=>{if(!z1||x>z1)z1=x})});
+    let gb='';if(a1&&z1){const s0=n(a1),e0=n(z1)+1;if(e0>ws&&s0<we){const cs=Math.max(s0,ws),ce=Math.min(e0,we);gb=`<div class="gbar" style="left:${(cs-ws)*p}px;width:${Math.max((ce-cs)*p,6)}px;background:${c0}" title="${esc((b.g?b.g.name:'ไม่มีกลุ่ม')+' · '+fr(a1,z1))}"></div>`}}
+    rows+=`<div class="row who gh" style="background:${c0}26"><div class="lc" data-gc="${esc(b.id)}" style="background:${c0};border-left-color:${c0};cursor:pointer" title="กดเพื่อย่อ/ขยายกลุ่ม"><b style="color:${tx}"><span class="cr" style="color:${tx}">${isC?'▸':'▾'}</span> 📁 ${esc(b.g?b.g.name:'ไม่มีกลุ่ม')}</b><span class="dt" style="color:${tx};opacity:.85">${ids.length} งานหลัก${a1?' · '+fr(a1,z1):''}</span></div>${tc(gb)}</div>`+(isC?'':chunk)})}
+
  if(!rows)rows=`<div class="emp">${tasks.length?(pfs.size?'ไม่มีงานของ '+esc([...pfs].join(', ')):'ไม่มีงานที่แสดง'):'ยังไม่มีงาน กด “+ เพิ่มงาน” เพื่อเริ่มต้น'}</div>`;
  const nx2=(nw-ws)*p,inRange=nw>=ws&&nw<we,line=inRange?`<div class="now${(jump&&(window.__pu=Date.now()+2500))||Date.now()<(window.__pu||0)?' pulse':''}" style="left:${lw+nx2}px"></div>`:'',pin=inRange&&view=='year'?`<div class="nowpin" style="left:${nx2}px">วันนี้</div>`:'';
  const leafAll=()=>{const out=[];sortT().forEach(t=>{if(mt&&t.id!=mt)return;if(t.hidden&&!showH)return;const h=colorOf(t),S=t.subs||[];
@@ -574,14 +597,14 @@ const lc=(t,x,i,grp,h)=>{const bkey=i!=null?t.id+'::'+i:t.id;return`<div class="
    cg+=`<div class="cwk" style="grid-template-rows:30px${nRows?` repeat(${nRows},22px)`:''} minmax(8px,1fr)">${h}</div>`}
   const anyCal=tasks.some(t=>t.cal);
   sc.innerHTML=`<div class="calw">${leg}${anyCal||mode=='person'?'':`<div class="calhint">ยังไม่มีงานที่แสดงในปฏิทิน — กด ✎ แก้ไขงานแล้วติ๊กช่อง “📅 แสดงในมุมมองปฏิทิน”</div>`}<div class="cgrid"><div class="cwh">${WD.map((w,i)=>`<div class="${i%6==0?'cwe':''}">${w}</div>`).join('')}</div>${cg}</div></div>`;
- }else if(view=='kanban')sc.innerHTML=kanbanHTML(leafAll());else if(view=='list')sc.innerHTML=listHTML(leafAll());else if(view=='dash')sc.innerHTML=dashHTML(leafAll());else
+ }else if(view=='kanban')sc.innerHTML=kanbanHTML(leafAll());else if(view=='list')sc.innerHTML=listHTML(leafAll());else if(view=='dash')sc.innerHTML=dashHTML(leafAll());else if(view=='mine')sc.innerHTML=mineHTML();else if(view=='report')sc.innerHTML=reportHTML(leafAll());else
  sc.innerHTML=`<div class="inner vw-${view}" style="width:${lw+W}px;--lw:${lw}px;--hh:${view=='year'?72:52}px"><div class="hd">${mode=='person'?'<div class="lc hh">ผู้รับผิดชอบ › งานหลัก</div>':`<div class="lc hh mts"><span>งานและผู้รับผิดชอบ</span><select id="mtSel" class="${mt?'act':''}" aria-label="เลือกงานหลัก"><option value="">ทั้งหมด</option>${sortT().filter(t=>showH||!t.hidden||t.id==mt).map(t=>`<option value="${esc(t.id)}"${t.id==mt?' selected':''}>${esc(t.title)}</option>`).join('')}</select>${canW&&tasks.length>1?'<button type="button" id="hdOrd" title="จัดลำดับงานหลัก" aria-label="จัดลำดับงานหลัก">↕</button>':''}</div>`}<div class="tc" style="width:${W}px"><div class="t1">${T.map(ceT).join('')}</div>${Q.length?`<div class="tq">${Q.map(ce).join('')}</div>`:''}<div class="t2">${B.map(ce).join('')}</div>${pin}</div></div><div class="grid" style="left:${lw}px;width:${W}px">${B.map(c=>`<i class="${c[3]||''}" style="left:${(c[0]-ws)*p}px;width:${(c[1]-c[0])*p}px"></i>`).join('')}</div>${rows}${line}</div>`;
  $('#bt').textContent=boardTitle;document.title=boardTitle;
  const stEl=$('#st');stEl.textContent=status;stEl.style.display=status=='ใช้ร่วมกันทั้งทีม'?'none':'';$('#ad').style.display=canW?'':'none';
  const HC=tasks.reduce((a,t)=>a+(t.hidden?1:0)+(t.subs||[]).filter(y=>y.hidden).length,0);if(!HC)showH=false;
  $('#sh').style.display=HC?'':'none';$('#sh').textContent=showH?'ซ่อนงานที่ซ่อนไว้อีกครั้ง':`แสดงงานที่ซ่อน (${HC})`;
- const GS=tasks.filter(t=>(t.subs||[]).length);$('#ca').style.display=mode=='task'&&GS.length?'':'none';$('#ca').textContent=GS.some(t=>!col.has(t.id))?'ย่องานย่อยทั้งหมด':'ขยายงานย่อยทั้งหมด';
- {const caOn=$('#ca').style.display!='none',shOn=$('#sh').style.display!='none';$('#vwWrap').style.display=caOn||shOn?'':'none';$('#vwBtn').classList.toggle('act',showH)}$('#mgWrap').style.display=canW?'':'none';
+ const GS=tasks.filter(t=>(t.subs||[]).length);$('#ca').style.display=mode=='task'&&GS.length?'':'none';$('#ca').textContent=GS.some(t=>!col.has(t.id))?'ย่องานย่อยทั้งหมด':'ขยายงานย่อยทั้งหมด';$('#cg').style.display=mode=='task'&&groups.length?'':'none';$('#cg').textContent=[...groups.map(g=>g.id),'none'].some(id=>!gcol.has(id))?'ย่อกลุ่มทั้งหมด':'ขยายกลุ่มทั้งหมด';
+ {const caOn=$('#ca').style.display!='none',shOn=$('#sh').style.display!='none',cgOn=$('#cg').style.display!='none';$('#vwWrap').style.display=caOn||shOn||cgOn?'':'none';$('#vwBtn').classList.toggle('act',showH)}$('#mgWrap').style.display=canW?'':'none';
  $('#fb').style.display='';
  $('#pfWrap').style.display=P.length?'':'none';
  {const nF=pfs.size+tf.size+sf.size;$('#fltBtn').textContent='🔎 ตัวกรอง'+(nF?` (${nF})`:'')+' ▾';$('#fltBtn').classList.toggle('act',!!nF);$('#fltBtn').title=[pfs.size&&'คน: '+[...pfs].join(', '),tf.size&&'แท็ก: '+[...tf].join(', '),sf.size&&'สถานะ: '+[...sf].map(k=>ST[k]).join(', ')].filter(Boolean).join(' · ')||'กรองตามชื่อคน แท็ก และสถานะ';$('#fltClr').style.display=nF?'':'none';$('#fltWrap').style.display=(P.length||tags.length||tasks.length)?'':'none'}
@@ -592,8 +615,8 @@ const lc=(t,x,i,grp,h)=>{const bkey=i!=null?t.id+'::'+i:t.id;return`<div class="
  $('#sfWrap').style.display=tasks.length?'':'none';
  
  $('#sfPop').innerHTML=Object.keys(ST).map(k=>`<button data-st="${k}" class="${sf.has(k)?'on':''}" style="${sf.has(k)?`background:var(--s-${k});border-color:var(--s-${k});color:#fff`:`color:var(--s-${k});border-color:var(--s-${k})`}">${ST[k]}</button>`).join('')+'';
- document.querySelectorAll('#vs button').forEach(b=>b.classList.toggle('on',b.dataset.v==view));
- {const VM={kanban:'🗂 บอร์ดสถานะ',list:'📋 รายการ',dash:'📈 สรุปภาพรวม'};document.querySelectorAll('#vmPop [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==view));$('#vmBtn').textContent=(VM[view]||'➕ เพิ่มเติม')+' ▾';$('#vmBtn').classList.toggle('act',!!VM[view]);
+ document.querySelectorAll('#vs button,#vmPop [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==view));{const VN={kanban:['🗂','บอร์ดสถานะ'],list:['📋','รายการ'],dash:['📈','สรุปภาพรวม'],mine:['👤','งานของฉัน'],report:['📝','รายงาน']}[view];$('#vmIcon').textContent=VN?VN[0]:'📑';$('#vmName').textContent=VN?VN[1]:'รายงาน/สรุป';$('#vmBtn').classList.toggle('act',!!VN)}
+ {
   $('.tb .nv').style.display=isT()?'':'none';$('#nvSep').style.display=isT()?'':'none';$('#ms').style.display=isT()?'':'none';$('#ms').nextElementSibling.style.display=isT()?'':'none'}
  {const mb=$('#ms');mb.innerHTML=mode=='person'?'👤 <span>รายบุคคล</span> ⇄':'📋 <span>งานทั้งหมด</span> ⇄';mb.setAttribute('aria-label','มุมมอง: '+(mode=='person'?'รายบุคคล':'งานทั้งหมด')+' (กดเพื่อสลับ)')}
  const stats=$('#stats');if(stats)stats.innerHTML=totalN?`ทั้งหมด <b>${totalN}</b> · อยู่ในกำหนด <b style="color:var(--s-ok)">${okN}</b> · Active <b style="color:var(--s-active)">${activeN}</b> · เลยกำหนด <b style="color:var(--s-late)">${lateN}</b> · เสร็จแล้ว <b style="color:var(--s-done)">${doneN}</b>`:'';
@@ -613,40 +636,119 @@ const KBC=['none','ok','active','late','done'];
 const tdN=()=>Math.floor(now());
 function effD(o){const x=o.x;if(o.i==null&&isRep(x)){const td=tdN(),nx=occAll(x,td-60,td+800).find(r=>!r.done&&r.e>=td)||occAll(x,td-60,td+800).slice(-1)[0];if(nx)return{s:iso(nx.s),e:iso(nx.e),rep:1}}return{s:x.start||'',e:x.end||'',rep:0}}
 function dueTxt(o,stt){const d=effD(o);if(stt=='done'||!d.e)return'';const k=n(d.e)-tdN();return k<0?`<span class="kbdue" style="color:var(--s-late)">เลย ${-k} วัน</span>`:k==0?`<span class="kbdue" style="color:var(--s-late)">ครบวันนี้</span>`:k<=7?`<span class="kbdue" style="color:var(--s-none)">เหลือ ${k} วัน</span>`:`<span class="kbdue">เหลือ ${k} วัน</span>`}
-function kanbanHTML(L){if(!L.length)return`<div class="emp">ไม่มีงานที่แสดง</div>`;
- const G0={};KBC.forEach(k=>G0[k]=[]);L.forEach(o=>{const k=st(o.x);(G0[k]||G0.ok).push(o)});
- const card=o=>{const x=o.x,stt=st(x),d=effD(o),drag=canW&&!(o.i==null&&isRep(x)),c=swatchColors(o.h,false);
-  return`<div class="kbd" draggable="${drag}" data-id="${o.t.id}"${o.i!=null?` data-s="${o.i}"`:''} style="border-left-color:${c.bg}" title="${drag?'ลากไปคอลัมน์อื่นเพื่อเปลี่ยนสถานะ · ':''}${canW?(clickEdit?'คลิกเพื่อแก้ไข · Shift+คลิกเพื่อดูรายละเอียด':'คลิกเพื่อดูรายละเอียด · Shift+คลิกเพื่อแก้ไข'):'คลิกเพื่อดูรายละเอียด'}">${o.i!=null?`<small class="kbp">${esc(o.t.title)}</small>`:''}<b>${stt=='done'?'✓ ':''}${d.rep?RI(x)+' ':''}${esc(x.title)}</b><div class="kbm">${d.s?(d.rep?'รอบถัดไป ':'')+fr(d.s,d.e):'ยังไม่มีวันที่'} ${dueTxt(o,stt)}</div>${fsInfo(o.t,x)}${chips(x.owners)}${drag?`<select class="kbsel" data-kid="${o.t.id}" data-ks="${o.i!=null?o.i:''}" aria-label="เปลี่ยนสถานะ">${KBC.map(k=>`<option value="${k}"${k==stt?' selected':''}>${ST[k]}</option>`).join('')}</select>`:''}</div>`};
- return`<div class="kbw">${KBC.map(k=>{let A=G0[k].slice().sort((a,b)=>(effD(a).e||'9999').localeCompare(effD(b).e||'9999'));if(k=='done')A.reverse();const more=k=='done'&&!kbAll&&A.length>20;if(more)A=A.slice(0,20);
-  return`<div class="kbc" data-kst="${k}"><div class="kbh" style="--sc:var(--s-${k})"><i></i>${ST[k]}<small>${G0[k].length}</small></div><div class="kbl">${A.map(card).join('')||'<p class="kbe">ไม่มีงาน</p>'}${more?`<button type="button" class="kbmore" data-kball="1">แสดงทั้งหมด (${G0[k].length})</button>`:''}</div></div>`}).join('')}</div><p class="kbhint">${canW?'ลากการ์ดไปวางคอลัมน์อื่นเพื่อเปลี่ยนสถานะ (มือถือใช้ช่องเลือกในการ์ด) · งานประจำเปลี่ยนสถานะด้วยการติ๊กรอบ':'ดูได้อย่างเดียว'}</p>`}
+// ===== มุมมองงานอื่น ๆ: บอร์ด / รายการ / สรุป / งานของฉัน / รายงาน =====
+const wkdN=()=>new Date(tdN()*D).getUTCDay();
+function dueBkt(o,stt){const d=effD(o);if(stt=='done')return'done';if(!d.e)return'nodate';const k=n(d.e)-tdN();if(k<0)return'late';if(k==0)return'today';const r=6-wkdN();return k<=r?'week':k<=r+7?'next':'later'}
+const BKT={late:'⚠ เลยกำหนด',today:'📍 ครบกำหนดวันนี้',week:'📅 สัปดาห์นี้',next:'🗓 สัปดาห์หน้า',later:'⏭ ถัดไป',nodate:'❔ ยังไม่ระบุวัน',done:'✅ เสร็จแล้ว'},BKO=['late','today','week','next','later','nodate','done'],BKCOL={late:'var(--s-late)',today:'var(--s-late)',week:'var(--s-active)',next:'var(--s-ok)',later:'var(--mut)',nodate:'var(--s-none)',done:'var(--s-done)'};
+const dueSort=(a,b)=>(effD(a).e||'9999').localeCompare(effD(b).e||'9999');
+async function doneToggle(id,si,on){await kbMove(id,si==null?'':si,on?'done':'ok')}
+function goList(o){lsTab=o.tab||'open';if(o.st)sf=new Set([o.st]);if(o.p)pfs=new Set([o.p]);if(view=='list')render();else setView('list')}
+function aggItems(L){const out=[],seen=new Set();L.forEach(o=>{if(o.i==null){out.push(o);return}if(seen.has(o.t.id))return;seen.add(o.t.id);
+ const t=o.t,vis=L.filter(z=>z.t.id==t.id),S=t.subs||[],sts=vis.map(z=>st(z.x)),dn=S.filter(y=>st(y)=='done').length,ss=vis.map(z=>z.x.start).filter(Boolean).sort(),ee=vis.map(z=>z.x.end).filter(Boolean).sort();
+ const agg=sts.every(s=>s=='done')?'done':sts.includes('late')?'late':sts.includes('active')?'active':sts.includes('ok')?'ok':'none';
+ out.push({t,x:{title:t.title,owners:t.owners||[],tags:t.tags||[],start:ss[0]||'',end:ee[ee.length-1]||'',status:agg,_agg:1,_n:S.length,_dn:dn},i:null,h:o.h,agg:true})});return out}
+const lfTitle=o=>(o.i!=null?`<small class="kbp">📂 ${esc(o.t.title)}</small>`:'')+`<b>${st(o.x)=='done'?'✓ ':''}${esc(o.x.title)}</b>`;
+// ----- บอร์ด -----
+function kanbanHTML(L0){
+ const by=(kbBy=='group'&&!groups.length)?'status':kbBy,L=kbMain?aggItems(L0):L0,NA='ไม่ระบุ';
+ const bar=`<div class="kbbar"><span class="mut">จัดคอลัมน์ตาม</span><div class="seg">${[['status','สถานะ'],['person','ผู้รับผิดชอบ'],...(groups.length?[['group','กลุ่ม']]:[]),['week','กำหนดส่ง']].map(([k,t])=>`<button type="button" data-kbm="${k}" class="${by==k?'on':''}">${t}</button>`).join('')}</div><label class="kbtog"><input type="checkbox" data-kbmain${kbMain?' checked':''}> แสดงเฉพาะงานหลัก (ไม่แยกงานย่อย)</label></div>`;
+ if(!L.length)return bar+`<div class="emp">ไม่มีงานที่แสดง</div>`;
+ const cols=[];
+ if(by=='status')KBC.forEach(k=>cols.push({k,label:ST[k],color:`var(--s-${k})`,items:L.filter(o=>st(o.x)==k),fold:k=='done'}));
+ else if(by=='person')[...orderedPeople(),NA].forEach(nm=>{const it=L.filter(o=>{const w=eoO(o);return w.length?w.includes(nm):nm==NA});if(it.length)cols.push({k:nm,label:nm,color:nm==NA?'#9aa5a8':(PCOLORS[nm]||'#9aa5a8'),items:it})});
+ else if(by=='group')[...groups.map(g=>({k:g.id,label:g.name,color:g.color||'#9aa5a8'})),{k:'none',label:'ไม่มีกลุ่ม',color:'#9aa5a8'}].forEach(g=>{const it=L.filter(o=>{const og=grpOf(o.t);return g.k=='none'?!og:og&&og.id==g.k});if(it.length)cols.push({...g,items:it})});
+ else BKO.forEach(k=>cols.push({k,label:BKT[k],color:BKCOL[k],items:L.filter(o=>dueBkt(o,st(o.x))==k),fold:k=='done'}));
+ const drag0=by=='status'&&!kbMain&&canW;
+ const card=o=>{const x=o.x,stt=st(x),d=effD(o),isR=o.i==null&&isRep(x),drag=drag0&&!isR,c=swatchColors(o.h,false),ck=canW&&!o.agg&&!isR,pct=o.agg&&x._n?Math.round(x._dn/x._n*100):0;
+  return`<div class="kbd${stt=='done'?' dn':''}" draggable="${drag}" data-id="${o.t.id}"${o.i!=null?` data-s="${o.i}"`:''} style="border-left-color:${c.bg}" title="${drag?'ลากไปคอลัมน์อื่นเพื่อเปลี่ยนสถานะ · ':''}${canW?(clickEdit?'คลิกเพื่อแก้ไข · Shift+คลิกเพื่อดูรายละเอียด':'คลิกเพื่อดูรายละเอียด · Shift+คลิกเพื่อแก้ไข'):'คลิกเพื่อดูรายละเอียด'}">${ck?`<button type="button" class="kbck" data-kck="${stt=='done'?0:1}" title="${stt=='done'?'ยังไม่เสร็จ (เปิดงานอีกครั้ง)':'ทำเสร็จแล้ว'}" aria-label="${stt=='done'?'เปิดงานอีกครั้ง':'ทำเสร็จแล้ว'}">${stt=='done'?'↩':'✓'}</button>`:''}${lfTitle(o)}${o.agg?`<div class="kbpr"><span class="pgb"><i style="width:${pct}%"></i></span><small>${x._dn}/${x._n} งานย่อยเสร็จ</small></div>`:''}<div class="kbm">${d.s?(d.rep?'รอบถัดไป ':'')+fr(d.s,d.e):'ยังไม่มีวันที่'} ${dueTxt(o,stt)}</div>${by!='status'?badge(x):''}${chips(eoO(o))}${drag?`<select class="kbsel" data-kid="${o.t.id}" data-ks="${o.i!=null?o.i:''}" aria-label="เปลี่ยนสถานะ">${KBC.map(k=>`<option value="${k}"${k==stt?' selected':''}>${ST[k]}</option>`).join('')}</select>`:''}</div>`};
+ const rail=c=>c.items.length==0||(c.fold&&!kbDone);
+ const html=cols.map(c=>{const n0=c.items.length;
+  if(rail(c))return`<div class="kbc kbr${c.fold&&n0?' kbrf':''}"${by=='status'?` data-kst="${c.k}"`:''}${c.fold&&n0?' data-kbdone="1"':''} title="${c.fold&&n0?'กดเพื่อแสดงงานที่เสร็จแล้ว':esc(c.label)}"><div class="kbrh" style="--sc:${c.color}"><i></i><span>${esc(c.label)}</span><small>${n0}</small></div></div>`;
+  let A=c.items.slice().sort((a,b)=>(st(a.x)=='done')-(st(b.x)=='done')||dueSort(a,b));if(c.fold)A.reverse();const more=c.fold&&!kbAll&&A.length>20;if(more)A=A.slice(0,20);
+  return`<div class="kbc"${by=='status'?` data-kst="${c.k}"`:''}><div class="kbh" style="--sc:${c.color}"><i></i>${esc(c.label)}<small>${n0}</small>${c.fold?'<button type="button" class="kbfold" data-kbdone="1" title="ซ่อนคอลัมน์นี้">ซ่อน</button>':''}</div><div class="kbl">${A.map(card).join('')}${more?`<button type="button" class="kbmore" data-kball="1">แสดงทั้งหมด (${n0})</button>`:''}</div></div>`}).join('');
+ const tpl=cols.map(c=>rail(c)?'56px':'minmax(230px,1fr)').join(' '),mw=cols.reduce((a,c)=>a+(rail(c)?56:230),0)+12*(cols.length-1)+32;
+ return bar+`<div class="kbw" style="grid-template-columns:${tpl};min-width:${mw}px">${html}</div><p class="kbhint">${canW?(drag0?'ลากการ์ดไปวางคอลัมน์อื่นเพื่อเปลี่ยนสถานะ (มือถือใช้ช่องเลือกในการ์ด) · ':'')+'กด ✓ บนการ์ดเพื่อทำเสร็จทันที · งานประจำเปลี่ยนสถานะด้วยการติ๊กรอบ':'ดูได้อย่างเดียว'}</p>`}
+// ----- รายการ -----
+function listHTML(L0){
+ const R0=L0.map(o=>{const d=effD(o),stt=st(o.x);return{o,d,stt,left:stt=='done'||!d.e?null:n(d.e)-tdN(),bk:dueBkt(o,stt)}});
+ const TAB={open:['ยังไม่เสร็จ',r=>r.stt!='done'],late:['เลยกำหนด',r=>r.stt=='late'],soon:['ครบใน 7 วัน',r=>r.stt!='done'&&r.left!=null&&r.left>=0&&r.left<=7],done:['เสร็จแล้ว',r=>r.stt=='done'],all:['ทั้งหมด',()=>true]};
+ const view=(lsView=='group'&&!groups.length)?'urg':lsView,tree=view=='tree'||view=='group';
+ const tabs=`<div class="lstabs">${Object.entries(TAB).map(([k,[t,f]])=>`<button type="button" data-lst="${k}" class="${lsTab==k?'on':''}">${t} <small>${R0.filter(f).length}</small></button>`).join('')}<span class="sp"></span><span class="mut">จัดตาม</span><div class="seg">${[['urg','เร่งด่วน'],['tree','งานหลัก'],['person','ผู้รับผิดชอบ'],...(groups.length?[['group','กลุ่ม']]:[]),['none','ไม่แบ่ง']].map(([k,t])=>`<button type="button" data-lsv="${k}" class="${view==k?'on':''}">${t}</button>`).join('')}</div></div>`;
+ const R2=R0.filter((TAB[lsTab]||TAB.open)[1]);
+ if(!R2.length)return tabs+`<div class="emp">ไม่มีงานในหมวดนี้</div>`;
+ const SO={none:0,ok:1,active:2,late:3,done:4};
+ const kf={grp:r=>{const g=grpOf(r.o.t);return g?String(groups.indexOf(g)).padStart(3,'0')+g.name:'\uffff'},title:r=>(r.o.i!=null?r.o.t.title+' › ':'')+r.o.x.title,own:r=>eoO(r.o).join(', ')||'\uffff',start:r=>r.d.s||'9999',end:r=>r.d.e||'9999',left:r=>r.left==null?1e9:r.left,st:r=>SO[r.stt]};
+ const f=kf[lsK]||kf.end;R2.sort((a,b)=>{const x=f(a),y=f(b);return(typeof x=='number'?x-y:String(x).localeCompare(String(y),'th'))*lsD});
+ const th=(k,t,c)=>`<th data-lsk="${k}" class="${lsK==k?'on':''}${c?' '+c:''}">${t}${lsK==k?(lsD>0?' ▲':' ▼'):''}</th>`,NC=7+(groups.length?1:0);
+ const row=(r,ind)=>{const o=r.o,c=swatchColors(o.h,false),can=canW&&!(o.i==null&&isRep(o.x));
+  return`<tr class="lr${r.stt=='done'?' dn':''}" data-id="${o.t.id}"${o.i!=null?` data-s="${o.i}"`:''}><td class="lck">${can?`<input type="checkbox" class="lckb" aria-label="ทำเสร็จแล้ว"${r.stt=='done'?' checked':''}>`:''}</td><td style="border-left:5px solid ${c.bg}" class="${ind?'lind':''}">${o.i!=null&&!ind?`<small>📂 ${esc(o.t.title)} ›</small>`:''}<b>${r.d.rep?RI(o.x)+' ':''}${esc(o.x.title)}</b></td>${groups.length?`<td>${(g=>g?`<span class="chip" style="background:${g.color||'#9aa5a8'};color:${textForHex(g.color||'#9aa5a8')}">${esc(g.name)}</span>`:'<span class="mut">—</span>')(grpOf(o.t))}</td>`:''}<td>${chips(eoO(o))||'<span class="mut">—</span>'}</td><td class="lsS">${r.d.s?dd(r.d.s):'—'}</td><td>${r.d.e?dd(r.d.e):'—'}${r.d.rep?'<small>รอบถัดไป</small>':''}</td><td>${dueTxt(o,r.stt)||'<span class="mut">—</span>'}</td><td>${badge(o.x)}</td></tr>`};
+ const mainRow=t=>{const S=t.subs||[],dn=S.filter(y=>st(y)=='done').length,p=S.length?Math.round(dn/S.length*100):0,c=swatchColors(colorOf(t),false);return`<tr class="lmain" data-id="${t.id}"><td></td><td colspan="${NC-1}" style="border-left:5px solid ${c.bg}"><b>📂 ${esc(t.title)}</b><span class="pgb lpg"><i style="width:${p}%"></i></span><small class="lpc">${dn}/${S.length} งานย่อยเสร็จ</small></td></tr>`};
+ const treeRows=rows=>{const order=[],by=new Map();rows.forEach(r=>{const id=r.o.t.id;if(!by.has(id)){by.set(id,[]);order.push(id)}by.get(id).push(r)});
+  return order.flatMap(id=>{const rs=by.get(id);if(rs[0].o.i==null)return rs.map(r=>row(r,false));return[mainRow(rs[0].o.t),...rs.map(r=>row(r,true))]})};
+ let secs;
+ if(view=='urg')secs=BKO.map(k=>({key:k,title:BKT[k],color:BKCOL[k],rows:R2.filter(r=>r.bk==k)}));
+ else if(view=='person')secs=[...orderedPeople(),'ไม่ระบุ'].map(nm=>({key:nm,title:'👤 '+nm,color:nm=='ไม่ระบุ'?'#9aa5a8':(PCOLORS[nm]||'#9aa5a8'),rows:R2.filter(r=>{const w=eoO(r.o);return w.length?w.includes(nm):nm=='ไม่ระบุ'})}));
+ else if(view=='group')secs=[...groups.map(g=>({key:g.id,title:'📁 '+g.name,color:g.color||'#9aa5a8',rows:R2.filter(r=>{const og=grpOf(r.o.t);return og&&og.id==g.id})})),{key:'none',title:'📁 ไม่มีกลุ่ม',color:'#9aa5a8',rows:R2.filter(r=>!grpOf(r.o.t))}];
+ else secs=[{key:'all',title:'',rows:R2}];
+ const body=secs.filter(s=>s.rows.length).map(s=>{const ck=view+'|'+s.key,cl=!!s.title&&lsColl.has(ck);
+  return(s.title?`<tr class="lgh" data-lgc="${esc(ck)}"><td colspan="${NC}" style="--gc:${s.color}"><span class="cr">${cl?'▸':'▾'}</span> <b>${esc(s.title)}</b> <small class="lgn">${s.rows.length}</small></td></tr>`:'')+(cl?'':(tree?treeRows(s.rows):s.rows.map(r=>row(r,false))).join(''))}).join('');
+ return`<div class="lsw">${tabs}<table class="lst"><thead><tr><th class="lck"></th>${th('title','งาน')}${groups.length?th('grp','กลุ่ม'):''}${th('own','ผู้รับผิดชอบ')}${th('start','เริ่ม','lsS')}${th('end','ครบกำหนด')}${th('left','เหลือ')}${th('st','สถานะ')}</tr></thead><tbody>${body}</tbody></table><p class="kbhint">${R2.length} รายการ · ติ๊กช่องหน้าแถวเพื่อทำเสร็จ · กดหัวคอลัมน์เพื่อเรียง · กดแถวเพื่อ${canW?'แก้ไข':'ดูรายละเอียด'}</p></div>`}
+// ----- สรุปภาพรวม -----
+function dashHTML(L){if(!L.length)return`<div class="emp">ไม่มีงานที่แสดง</div>`;
+ const td=tdN(),C={};KBC.forEach(k=>C[k]=0);L.forEach(o=>C[st(o.x)]++);const tot=L.length,pc=Math.round(C.done/tot*100);
+ const soon=L.filter(o=>{const d=effD(o),k=d.e?n(d.e)-td:null;return st(o.x)!='done'&&k!=null&&k>=0&&k<=7}).sort(dueSort),late=L.filter(o=>st(o.x)=='late').sort(dueSort);
+ const tile=(k,lab,v,sub,go)=>`<div class="dtile${go?' dgo':''}"${k?` style="--sc:var(--s-${k})"`:''}${go?` data-dgo="${go}" role="button" tabindex="0" title="กดเพื่อดูรายการ"`:''}><small>${k?'<i></i>':''}${lab}</small><b>${v}</b>${sub||''}</div>`;
+ const tiles=tile('','งานทั้งหมด',tot,`<span>เสร็จแล้ว ${pc}%</span><span class="pgb"><i style="width:${pc}%"></i></span>`)+tile('late','เลยกำหนด',C.late,`<span>${Math.round(C.late/tot*100)}% ของทั้งหมด</span>`,'late')+tile('none','ครบกำหนดใน 7 วัน',soon.length,'<span>ที่ยังไม่เสร็จ</span>','soon')+tile('active','Active',C.active,`<span>${Math.round(C.active/tot*100)}% ของทั้งหมด</span>`,'st:active')+tile('done','งานเสร็จแล้ว',C.done,`<span>${pc}% ของทั้งหมด</span>`,'done');
+ const days=Array.from({length:14},(_,i)=>td+i),cnt=days.map(d=>L.filter(o=>{if(st(o.x)=='done')return false;const e=effD(o);return e.s&&e.e&&n(e.s)<=d&&n(e.e)>=d}).length),mxw=Math.max(1,...cnt),avg=cnt.reduce((a,b)=>a+b,0)/14;
+ const load=`<div class="dcard dwide"><h3>📊 ภาระงาน 14 วันข้างหน้า <small class="mut">(จำนวนงานที่ยังไม่เสร็จและคาบเกี่ยวแต่ละวัน)</small></h3><div class="dload">${days.map((d,i)=>{const dt=new Date(d*D),w=dt.getUTCDay();return`<div class="dlc${w==0||w==6?' wk':''}${d==td?' td':''}" title="${sd(iso(d))} · ${cnt[i]} งาน"><span class="dln">${cnt[i]}</span><div class="dlb"><i class="${cnt[i]>=Math.max(3,avg*1.5)?'hot':''}" style="height:${Math.round(cnt[i]/mxw*100)}%"></i></div><small>${dt.getUTCDate()}<br>${WD[w]}</small></div>`}).join('')}</div></div>`;
+ const NA='ไม่ระบุ',PS={};L.forEach(o=>{const ow0=(o.i!=null?eoF(o.t,o.x):(o.x.owners||[])),ow=ow0.length?ow0:[NA];ow.forEach(nm=>{(PS[nm]=PS[nm]||{n:0,c:{}}).n++;const k=st(o.x);PS[nm].c[k]=(PS[nm].c[k]||0)+1})});
+ const names=[...orderedPeople(),NA].filter(nm=>PS[nm]),mx=Math.max(1,...names.map(nm=>PS[nm].n)),ORD=['late','active','ok','none','done'];
+ const leg=`<div class="dleg">${ORD.map(k=>`<span style="--sc:var(--s-${k})"><i></i>${ST[k]}</span>`).join('')}</div>`;
+ const prow=nm=>{const P2=PS[nm],pcl=PCOLORS[nm]||'#9aa5a8';return`<div class="dpr${nm!=NA?' dgo':''}"${nm!=NA?` data-dgp="${esc(nm)}" role="button" tabindex="0" title="กดเพื่อดูงานของ ${esc(nm)}"`:''}><div class="dpn" title="${esc(nm)}"><i style="background:${pcl}"></i>${esc(nm)}</div><div class="dbar" style="width:${P2.n/mx*100}%">${ORD.filter(k=>P2.c[k]).map(k=>`<span style="--sc:var(--s-${k});flex:${P2.c[k]}" title="${esc(nm)} · ${ST[k]} ${P2.c[k]} งาน"></span>`).join('')}</div><div class="dpc">${P2.n}</div></div>`};
+ const li=o=>{const d=effD(o);return`<div class="dli" data-id="${o.t.id}"${o.i!=null?` data-s="${o.i}"`:''}><span>${o.i!=null?`<small>${esc(o.t.title)} › </small>`:''}${esc(o.x.title)}</span><small>${d.e?sd(d.e):''} · ${dueTxt(o,st(o.x))}</small></div>`};
+ const mains=sortT().filter(t=>(t.subs||[]).length&&(showH||!t.hidden)&&L.some(o=>o.t.id==t.id)).map(t=>{const S=t.subs,dn=S.filter(y=>st(y)=='done').length,p2=Math.round(dn/S.length*100);return`<div class="dli" data-id="${t.id}"><span style="flex:1;min-width:0"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.title)}</span><span class="pgb" style="max-width:none"><i style="width:${p2}%"></i></span></span><small style="white-space:nowrap">${p2}% · ${dn}/${S.length}</small></div>`}).join('');
+ const gp=groups.length?`<div class="dcard"><h3>📁 ความคืบหน้ารายกลุ่ม</h3>${[...groups,{id:'none',name:'ไม่มีกลุ่ม',color:'#9aa5a8'}].map(g=>{const it=L.filter(o=>{const og=grpOf(o.t);return g.id=='none'?!og:og&&og.id==g.id});if(!it.length)return'';const dn=it.filter(o=>st(o.x)=='done').length,p2=Math.round(dn/it.length*100),lt=it.filter(o=>st(o.x)=='late').length;return`<div class="dli"><span style="flex:1;min-width:0"><span style="display:block"><i class="gdot" style="background:${g.color||'#9aa5a8'}"></i>${esc(g.name)}</span><span class="pgb" style="max-width:none"><i style="width:${p2}%;background:${g.color||'#9aa5a8'}"></i></span></span><small style="white-space:nowrap">${p2}% · ${dn}/${it.length}${lt?` · <b style="color:var(--s-late)">เลย ${lt}</b>`:''}</small></div>`}).join('')}</div>`:'';
+ return`<div class="dsw"><div class="dtiles">${tiles}</div>${load}<div class="dgrid2"><div class="dcard"><h3>👥 งานของแต่ละคน <small class="mut">(กดชื่อเพื่อดูรายการ)</small></h3>${leg}${names.map(prow).join('')}</div>
+ ${gp}<div class="dcard"><h3>🎯 ความคืบหน้างานหลัก</h3>${mains||'<p class="mut">ไม่มีงานหลักที่มีงานย่อย</p>'}</div>
+ <div class="dcard"><h3>⏰ ครบกำหนดใน 7 วัน <small class="mut">(${soon.length})</small></h3>${soon.map(li).join('')||'<p class="mut">ไม่มี</p>'}</div>
+ <div class="dcard"><h3 style="color:var(--s-late)">⚠ เลยกำหนด <small class="mut">(${late.length})</small></h3>${late.map(li).join('')||'<p class="mut">ไม่มี 🎉</p>'}</div></div></div>`}
+// ----- งานของฉัน -----
+function mineHTML(){
+ const ppl=orderedPeople(),sel=`<select id="meSel" aria-label="เลือกชื่อของคุณ"><option value="">— เลือกชื่อของคุณ —</option>${ppl.map(p=>`<option value="${esc(p)}"${p==meName?' selected':''}>${esc(p)}</option>`).join('')}</select>`;
+ const head=`<div class="mehd"><h2>👤 งานของ ${sel}</h2></div>`;
+ if(!meName||!ppl.includes(meName))return`<div class="mew">${head}<div class="emp">เลือกชื่อของคุณด้านบน แล้วจะเห็นงานของคุณเรียงตามความเร่งด่วน (ระบบจำชื่อไว้ในเบราว์เซอร์นี้)</div></div>`;
+ const L=[];sortT().forEach(t=>{if(t.hidden&&!showH)return;const h=colorOf(t),S=t.subs||[];if(S.length)S.forEach((x,i)=>{if((x.hidden&&!showH)||!eoF(t,x).includes(meName))return;L.push({t,x,i,h})});else if((t.owners||[]).includes(meName))L.push({t,x:t,i:null,h})});
+ const row=o=>{const stt=st(o.x),d=effD(o),can=canW&&!(o.i==null&&isRep(o.x)),c=swatchColors(o.h,false);return`<div class="mrow${stt=='done'?' dn':''}" data-id="${o.t.id}"${o.i!=null?` data-s="${o.i}"`:''} style="border-left-color:${c.bg}">${can?`<button type="button" class="mck" data-kck="${stt=='done'?0:1}" title="${stt=='done'?'ยังไม่เสร็จ (เปิดงานอีกครั้ง)':'ทำเสร็จแล้ว'}" aria-label="${stt=='done'?'เปิดงานอีกครั้ง':'ทำเสร็จแล้ว'}">${stt=='done'?'↩':'✓'}</button>`:'<span class="mck0"></span>'}<div class="mmain">${lfTitle(o)}<div class="kbm">${d.s?(d.rep?'รอบถัดไป ':'')+fr(d.s,d.e):'ยังไม่มีวันที่'} ${dueTxt(o,stt)}</div></div>${badge(o.x)}</div>`};
+ const sec=BKO.filter(k=>k!='done').map(k=>({k,it:L.filter(o=>dueBkt(o,st(o.x))==k).sort(dueSort)})).filter(s=>s.it.length),dn=L.filter(o=>st(o.x)=='done');
+ const nLate=L.filter(o=>dueBkt(o,st(o.x))=='late').length,nToday=L.filter(o=>dueBkt(o,st(o.x))=='today').length,nWeek=L.filter(o=>dueBkt(o,st(o.x))=='week').length,open=L.length-dn.length;
+ return`<div class="mew">${head}<div class="mesum"><span><b style="color:var(--s-late)">${nLate}</b> เลยกำหนด</span><span><b style="color:var(--s-late)">${nToday}</b> ครบวันนี้</span><span><b>${nWeek}</b> สัปดาห์นี้</span><span><b>${open}</b> ยังไม่เสร็จทั้งหมด</span></div>
+ ${sec.map(s=>`<div class="mesec"><h3 style="--gc:${BKCOL[s.k]}">${BKT[s.k]} <small>${s.it.length}</small></h3>${s.it.map(row).join('')}</div>`).join('')||'<div class="emp">ไม่มีงานค้าง 🎉</div>'}
+ ${dn.length?`<details class="mesec"><summary>${BKT.done} <small>${dn.length}</small></summary>${dn.sort(dueSort).reverse().map(row).join('')}</details>`:''}</div>`}
+// ----- รายงานประจำสัปดาห์ -----
+let rpLast=[];
+const rpRange=()=>{const ws=tdN()-wkdN()+7*rpOff;return[ws,ws+6]};
+function rpData(L){const[ws,we]=rpRange(),ov=(o,a,b)=>{const d=effD(o);return d.s&&d.e&&n(d.s)<=b&&n(d.e)>=a};
+ return{ws,we,done:L.filter(o=>st(o.x)=='done'&&ov(o,ws,we)).sort(dueSort),doing:L.filter(o=>{const s=st(o.x);return s!='done'&&s!='late'&&ov(o,ws,we)}).sort(dueSort),next:L.filter(o=>st(o.x)!='done'&&ov(o,we+1,we+7)&&!ov(o,ws,we)).sort((a,b)=>(effD(a).s||'9999').localeCompare(effD(b).s||'9999')),late:L.filter(o=>st(o.x)=='late').sort(dueSort)}}
+function reportHTML(L){rpLast=L;const R=rpData(L);
+ const row=o=>{const d=effD(o);return`<div class="rpr" data-id="${o.t.id}"${o.i!=null?` data-s="${o.i}"`:''}>${lfTitle(o)}<div class="kbm">${d.s?fr(d.s,d.e):'ยังไม่มีวันที่'} ${dueTxt(o,st(o.x))} ${chips(eoO(o))}</div></div>`};
+ const sec=(t,c,arr)=>`<div class="dcard rpc"><h3 style="--gc:${c}">${t} <small class="mut">(${arr.length})</small></h3>${arr.map(row).join('')||'<p class="mut">— ไม่มี —</p>'}</div>`;
+ return`<div class="rpw"><div class="rpbar"><button type="button" data-rpn="-1" class="ghost">‹ สัปดาห์ก่อน</button><b>📝 รายงานประจำสัปดาห์ · ${fr(iso(R.ws),iso(R.we))}</b><button type="button" data-rpn="1" class="ghost">สัปดาห์ถัดไป ›</button>${rpOff?'<button type="button" data-rpn="0" class="ghost">สัปดาห์นี้</button>':''}<span class="sp"></span><button type="button" id="rpPdf" class="pri">📄 บันทึกเป็น PDF</button></div>
+ <p class="kbhint" style="padding:0 0 10px">ใช้ตัวกรองคน/แท็กได้ตามปกติ · “เสร็จในสัปดาห์นี้” นับจากงานที่ทำเสร็จแล้วและมีช่วงวันที่อยู่ในสัปดาห์นั้น</p>
+ <div class="dgrid2">${sec('✅ เสร็จในสัปดาห์นี้','var(--s-done)',R.done)}${sec('🔧 กำลังดำเนินการ','var(--s-active)',R.doing)}${sec('🗓 สัปดาห์ถัดไป','var(--s-none)',R.next)}${sec('⚠ เลยกำหนด','var(--s-late)',R.late)}</div></div>`}
+function rpBuild(){const R=rpData(rpLast),line=o=>{const d=effD(o);return`<div class="pline">• ${o.i!=null?esc(o.t.title)+' › ':''}${esc(o.x.title)} — ${esc(eoO(o).join(', ')||'ไม่ระบุ')} · ${d.s?fr(d.s,d.e):'ยังไม่มีวันที่'} · ${ST[st(o.x)]}</div>`};
+ const sec=(t,c,arr)=>`<div class="ptask"><h2 style="background:${c};color:#fff">${t} (${arr.length})</h2>${arr.map(line).join('')||'<div class="pline">— ไม่มี —</div>'}</div>`;
+ return{header:`<h1>${esc(boardTitle)} — รายงานประจำสัปดาห์</h1><div class="pmeta">สัปดาห์ ${fr(iso(R.ws),iso(R.we))}${esc(fltNote())}</div>`,blocks:[sec('✅ เสร็จในสัปดาห์นี้','#2f7d6d',R.done),sec('🔧 กำลังดำเนินการ','#3b6fb6',R.doing),sec('🗓 สัปดาห์ถัดไป','#a1812a',R.next),sec('⚠ เลยกำหนด','#b5495b',R.late)]}}
+async function rpPDF(){const btn=$('#rpPdf'),old=btn?btn.textContent:'';if(btn)btn.disabled=true;
+ try{let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dl=null}
+  const b=rpBuild(),fn='รายงานประจำสัปดาห์-'+iso(rpRange()[0])+'.pdf';
+  if(dl&&window.html2canvas&&window.jspdf){if(btn)btn.textContent='⏳ กำลังสร้าง PDF…';await buildListPDF(b.header,b.blocks,fn,dl)}
+  else{let pa=document.getElementById('printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa)}pa.innerHTML=b.header+b.blocks.join('');const o2=document.title;document.title='รายงานประจำสัปดาห์ '+iso(rpRange()[0]);window.print();setTimeout(()=>{document.title=o2},1000)}
+ }catch(e){if(!(e&&e.code=='declined'))toast('สร้าง PDF ไม่สำเร็จ: '+((e&&(e.code||e.message))||e))}finally{if(btn){btn.disabled=false;btn.textContent=old}}}
+
 async function kbMove(id,si,to){const t=tasks.find(x=>x.id==id);if(!t||!(to in ST))return;const isSub=si!==''&&si!=null,x=isSub?(t.subs||[])[+si]:t;if(!x)return;const from=st(x);if(from==to&&rawSt(x)==to)return render();
  if((to=='ok'||to=='active')&&x.end&&n(x.end)<tdN())toast('งานนี้เลยวันสิ้นสุดแล้ว ระบบจะยังแสดงเป็น “เลยกำหนด” จนกว่าจะเลื่อนวันสิ้นสุด');
  logAct('เปลี่ยนสถานะ',isSub?x.title+' ('+t.title+')':t.title,'สถานะ: '+ST[from]+' → '+ST[to],t.id);
  if(isSub)await patchSub(id,+si,y=>({...y,status:to}));else await patch(id,{status:to})}
-function listHTML(L){if(!L.length)return`<div class="emp">ไม่มีงานที่แสดง</div>`;
- const SO={none:0,ok:1,active:2,late:3,done:4},R2=L.map(o=>{const d=effD(o),stt=st(o.x);return{o,d,stt,left:stt=='done'||!d.e?null:n(d.e)-tdN()}});
- const kf={title:r=>(r.o.i!=null?r.o.t.title+' › ':'')+r.o.x.title,own:r=>(r.o.x.owners||[]).join(', ')||'\uffff',start:r=>r.d.s||'9999',end:r=>r.d.e||'9999',left:r=>r.left==null?1e9:r.left,st:r=>SO[r.stt]};
- const f=kf[lsK]||kf.end;R2.sort((a,b)=>{const x=f(a),y=f(b);return(typeof x=='number'?x-y:String(x).localeCompare(String(y),'th'))*lsD});
- const th=(k,t,c)=>`<th data-lsk="${k}" class="${lsK==k?'on':''}${c?' '+c:''}">${t}${lsK==k?(lsD>0?' ▲':' ▼'):''}</th>`;
- return`<div class="lsw"><table class="lst"><thead><tr>${th('title','งาน')}${th('own','ผู้รับผิดชอบ')}${th('start','เริ่ม','lsS')}${th('end','ครบกำหนด')}${th('left','เหลือ')}${th('st','สถานะ')}</tr></thead><tbody>${R2.map(r=>{const o=r.o,c=swatchColors(o.h,false);
-  return`<tr class="lr" data-id="${o.t.id}"${o.i!=null?` data-s="${o.i}"`:''}><td style="border-left:5px solid ${c.bg}">${o.i!=null?`<small>${esc(o.t.title)} ›</small>`:''}<b>${r.d.rep?RI(o.x)+' ':''}${esc(o.x.title)}</b></td><td>${chips(o.x.owners)||'<span class="mut">—</span>'}</td><td class="lsS">${r.d.s?dd(r.d.s):'—'}</td><td>${r.d.e?dd(r.d.e):'—'}${r.d.rep?'<small>รอบถัดไป</small>':''}</td><td>${dueTxt(o,r.stt)||'<span class="mut">—</span>'}</td><td>${badge(o.x)}</td></tr>`}).join('')}</tbody></table><p class="kbhint">ทั้งหมด ${L.length} รายการ · กดหัวคอลัมน์เพื่อเรียง · กดแถวเพื่อดูรายละเอียด</p></div>`}
-function dashHTML(L){if(!L.length)return`<div class="emp">ไม่มีงานที่แสดง</div>`;
- const td=tdN(),C={};KBC.forEach(k=>C[k]=0);L.forEach(o=>C[st(o.x)]++);const tot=L.length,pc=Math.round(C.done/tot*100);
- const tile=(k,lab,v,sub)=>`<div class="dtile"${k?` style="--sc:var(--s-${k})"`:''}><small>${k?'<i></i>':''}${lab}</small><b>${v}</b>${sub||''}</div>`;
- const tiles=tile('','งานทั้งหมด',tot,`<span>เสร็จแล้ว ${pc}%</span><span class="pgb"><i style="width:${pc}%"></i></span>`)+['late','active','ok','none','done'].map(k=>tile(k,ST[k],C[k],`<span>${Math.round(C[k]/tot*100)}% ของทั้งหมด</span>`)).join('');
- const NA='ไม่ระบุ',PS={};L.forEach(o=>{const ow0=(o.i!=null?eoF(o.t,o.x):(o.x.owners||[])),ow=ow0.length?ow0:[NA];ow.forEach(nm=>{(PS[nm]=PS[nm]||{n:0,c:{}}).n++;const k=st(o.x);PS[nm].c[k]=(PS[nm].c[k]||0)+1})});
- const names=[...orderedPeople(),NA].filter(nm=>PS[nm]),mx=Math.max(1,...names.map(nm=>PS[nm].n)),ORD=['late','active','ok','none','done'];
- const leg=`<div class="dleg">${ORD.map(k=>`<span style="--sc:var(--s-${k})"><i></i>${ST[k]}</span>`).join('')}</div>`;
- const prow=nm=>{const P2=PS[nm],pcl=PCOLORS[nm]||'#9aa5a8';return`<div class="dpr"><div class="dpn" title="${esc(nm)}"><i style="background:${pcl}"></i>${esc(nm)}</div><div class="dbar" style="width:${P2.n/mx*100}%">${ORD.filter(k=>P2.c[k]).map(k=>`<span style="--sc:var(--s-${k});flex:${P2.c[k]}" title="${esc(nm)} · ${ST[k]} ${P2.c[k]} งาน"></span>`).join('')}</div><div class="dpc">${P2.n}</div></div>`};
- const li=o=>{const d=effD(o);return`<div class="dli" data-id="${o.t.id}"${o.i!=null?` data-s="${o.i}"`:''}><span>${o.i!=null?`<small>${esc(o.t.title)} › </small>`:''}${esc(o.x.title)}</span><small>${d.e?sd(d.e):''} · ${dueTxt(o,st(o.x))}</small></div>`};
- const soon=L.filter(o=>{const d=effD(o),k=d.e?n(d.e)-td:null;return st(o.x)!='done'&&k!=null&&k>=0&&k<=7}).sort((a,b)=>effD(a).e.localeCompare(effD(b).e));
- const late=L.filter(o=>st(o.x)=='late').sort((a,b)=>(effD(a).e||'').localeCompare(effD(b).e||''));
- const mains=sortT().filter(t=>(t.subs||[]).length&&(showH||!t.hidden)&&L.some(o=>o.t.id==t.id)).map(t=>{const S=t.subs,dn=S.filter(y=>st(y)=='done').length,p2=Math.round(dn/S.length*100);return`<div class="dli" data-id="${t.id}"><span style="flex:1;min-width:0"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.title)}</span><span class="pgb" style="max-width:none"><i style="width:${p2}%"></i></span></span><small style="white-space:nowrap">${p2}% · ${dn}/${S.length}</small></div>`}).join('');
- return`<div class="dsw"><div class="dtiles">${tiles}</div><div class="dgrid2"><div class="dcard"><h3>👥 งานของแต่ละคน <small class="mut">(นับจากงานที่แสดงอยู่)</small></h3>${leg}${names.map(prow).join('')}</div>
-  <div class="dcard"><h3>🎯 ความคืบหน้างานหลัก</h3>${mains||'<p class="mut">ไม่มีงานหลักที่มีงานย่อย</p>'}</div>
-  <div class="dcard"><h3>⏰ ครบกำหนดใน 7 วัน <small class="mut">(${soon.length})</small></h3>${soon.map(li).join('')||'<p class="mut">ไม่มี</p>'}</div>
-  <div class="dcard"><h3 style="color:var(--s-late)">⚠ เลยกำหนด <small class="mut">(${late.length})</small></h3>${late.map(li).join('')||'<p class="mut">ไม่มี 🎉</p>'}</div></div></div>`}
-
 let permWarned=false;
 function handleWriteErr(e){
  if(e&&(e.code=='invalid_argument'||e.code=='permission-denied')&&db){
@@ -808,6 +910,27 @@ function orderedPeople(){const ex=[...new Set(tasks.flatMap(t=>[...(t.owners||[]
 function applyPC(){PCOLORS={...PC_DEF,...pcMap}}
 async function savePColor(nm,hex){if(!/^#[0-9a-f]{6}$/i.test(hex))return;pcMap={...pcMap,[nm]:hex};applyPC();
  try{if(db){await db.doc('meta/pcolors').set({map:pcMap});logAct('เปลี่ยนสีประจำตัว',nm)}}catch(e){if(!handleWriteErr(e))toast('บันทึกสีไม่สำเร็จ: '+(e.code||e.message||e))}render()}
+async function saveGroups(a){groups=a;try{if(db)await db.doc('meta/groups').set({items:a})}catch(e){if(!handleWriteErr(e))toast('บันทึกกลุ่มไม่สำเร็จ: '+(e.code||e.message||e))}render()}
+const grpOf=t=>groups.find(g=>g.id==t.g)||null,GPAL=['#2f7d6d','#3b6fb6','#c4682d','#8a5bb5','#b5495b','#6d8f2f','#a1812a','#4a7f93'],gcell=t=>groups.length?[(grpOf(t)||{name:''}).name]:[];
+function groupsUI(){
+ const m=modal(`<h2>📁 กลุ่มงาน</h2><p class="hint">กลุ่มใช้รวมงานหลักหลายงานไว้ด้วยกัน (ใหญ่กว่างานหลัก) ใน Gantt จะเป็นแถบหัวกลุ่มที่ย่อ/ขยายได้ เลือกงานเข้ากลุ่มด้วยปุ่ม “📌 จัดงานเข้ากลุ่ม” หรือจากช่อง “กลุ่ม” ในหน้าแก้ไขงาน</p><div class="add"><input id="gnn" placeholder="ชื่อกลุ่มใหม่ เช่น โครงการ A"><button class="pri" id="gnb">เพิ่มกลุ่ม</button></div><div id="gl2"></div><div class="ft"><span class="sp"></span><button class="ghost" id="cx">ปิด</button></div>`);
+ const q=x=>m.querySelector(x),cnt=g=>tasks.filter(t=>t.g==g.id).length;
+ const draw=()=>{q('#gl2').innerHTML=groups.map((g,i)=>`<div class="tr grw"><span class="trn"><span class="rmv"><button type="button" data-gu="${i}" title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น"${i==0?' disabled':''}>▲</button><button type="button" data-gd="${i}" title="เลื่อนลง" aria-label="เลื่อนลง"${i==groups.length-1?' disabled':''}>▼</button></span><input type="color" class="pcin" data-gcl="${i}" value="${esc(g.color||'#9aa5a8')}" title="เลือกสีกลุ่ม"><input class="gnm" data-gn="${i}" value="${esc(g.name)}" aria-label="ชื่อกลุ่ม"></span><span class="mut gct">${cnt(g)} งาน</span><button type="button" class="ghost sm" data-ga="${i}">📌 จัดงานเข้ากลุ่ม</button><button type="button" class="del" data-gr="${i}">🗑 ลบ</button></div>`).join('')||'<p class="mut">ยังไม่มีกลุ่ม พิมพ์ชื่อกลุ่มด้านบนแล้วกด “เพิ่มกลุ่ม”</p>'};
+ draw();
+ const add=async()=>{const v=q('#gnn').value.trim();q('#gnn').value='';if(!v)return;await saveGroups([...groups,{id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:v,color:GPAL[groups.length%GPAL.length]}]);logAct('เพิ่มกลุ่มงาน',v);draw()};
+ q('#gnb').onclick=add;q('#gnn').onkeydown=e=>{if(e.key=='Enter')add()};
+ q('#gl2').addEventListener('change',async e=>{const nm=e.target.closest('[data-gn]'),cl=e.target.closest('[data-gcl]');if(nm){const i=+nm.dataset.gn,v=nm.value.trim();if(!v){nm.value=groups[i].name;return}if(v!=groups[i].name){const L=groups.map(x=>({...x}));L[i].name=v;await saveGroups(L);logAct('เปลี่ยนชื่อกลุ่มงาน',v)}}else if(cl){const i=+cl.dataset.gcl,L=groups.map(x=>({...x}));L[i].color=cl.value;await saveGroups(L)}});
+ q('#gl2').onclick=async e=>{const u=e.target.closest('[data-gu],[data-gd]');if(u){const i=+(u.dataset.gu??u.dataset.gd),j=u.dataset.gu!=null?i-1:i+1;if(j<0||j>=groups.length)return;const L=groups.slice();[L[i],L[j]]=[L[j],L[i]];await saveGroups(L);draw();return}
+  const a=e.target.closest('[data-ga]');if(a){assignUI(groups[+a.dataset.ga].id);return}
+  const r=e.target.closest('[data-gr]');if(r){const g=groups[+r.dataset.gr];if(await askConfirm('ลบกลุ่ม "'+g.name+'"? (งานในกลุ่มนี้จะไม่ถูกลบ แต่จะย้ายไปอยู่ส่วน “ไม่มีกลุ่ม”)')){await saveGroups(groups.filter(x=>x.id!=g.id));logAct('ลบกลุ่มงาน',g.name);draw()}}}}
+function assignUI(gid){const g=groups.find(x=>x.id==gid);if(!g)return;
+ const m=modal(`<h2>📌 จัดงานเข้ากลุ่ม “${esc(g.name)}”</h2><p class="hint">ติ๊กงานหลักที่ต้องการให้อยู่ในกลุ่มนี้ (งานที่อยู่กลุ่มอื่นอยู่แล้วจะถูกย้ายมา ส่วนงานที่เอาติ๊กออกจะกลับไปอยู่ “ไม่มีกลุ่ม”)</p><input id="asq" placeholder="🔍 ค้นหางาน…" autocomplete="off"><div id="asl" class="asl"></div><div class="ft"><span class="sp"></span><button class="ghost" id="cx">ยกเลิก</button><button class="pri" id="asv">บันทึก</button></div>`);
+ const q=x=>m.querySelector(x),sel=new Set(tasks.filter(t=>t.g==gid).map(t=>t.id));
+ const draw=()=>{const k=q('#asq').value.trim().toLowerCase();q('#asl').innerHTML=sortT().filter(t=>!k||String(t.title).toLowerCase().includes(k)).map(t=>{const og=grpOf(t);return`<label class="fxi2"><input type="checkbox" data-as="${esc(t.id)}"${sel.has(t.id)?' checked':''}><span>${esc(t.title)}</span>${og&&og.id!=gid?`<small class="mut">อยู่ในกลุ่ม ${esc(og.name)}</small>`:''}</label>`}).join('')||'<p class="mut">ไม่พบงาน</p>'};
+ q('#asl').onchange=e=>{const c=e.target.closest('[data-as]');if(!c)return;if(c.checked)sel.add(c.dataset.as);else sel.delete(c.dataset.as)};
+ q('#asq').oninput=draw;draw();
+ q('#asv').onclick=async()=>{if(!db){toast('ยังไม่ได้เชื่อมต่อฐานข้อมูล');return}let n=0;try{for(const t of tasks){const was=t.g==gid,now=sel.has(t.id);if(was&&!now){await db.doc('tasks/'+t.id).update({g:''});n++}else if(!was&&now){await db.doc('tasks/'+t.id).update({g:gid});n++}}}catch(e){if(!handleWriteErr(e))toast('บันทึกไม่สำเร็จ: '+(e.code||e.message||e));return}
+  logAct('จัดงานเข้ากลุ่ม',g.name,n+' งาน');toast('📌 จัดงานเข้ากลุ่ม “'+g.name+'” แล้ว ('+n+' งานที่เปลี่ยน)');q('#cx').click()}}
 async function saveTags(a){tags=a;try{if(db)await db.doc('meta/tags').set({names:a})}catch(e){if(!handleWriteErr(e))toast('บันทึกแท็กไม่สำเร็จ: '+(e.code||e.message||e))}render()}
 function reorderUI(){
  let L=sortT();
@@ -977,7 +1100,8 @@ function edit(id,focusSub,fx){
  let ms=t.status||'ok',mc=t.color!=null?t.color:null,tent=!!(t.start&&ms=='none'),rp=t.repeat||'none',fsVal=t.start||iso(d0),feVal=t.end||iso(d0+6);
  const m=modal(`<h2>${id?'แก้ไขงาน':'เพิ่มงานใหม่'}</h2>
  <label>ชื่องาน<input id="ft" value="${esc(t.title)}"></label>
- <label class="calck"><input type="checkbox" id="fcal"${t.cal?' checked':''}> 📅 แสดงในมุมมองปฏิทิน <span class="mut">(ถ้ามีงานย่อย งานย่อยทั้งหมดจะแสดงด้วย)</span></label>
+ <label>กลุ่ม <span class="mut">(กลุ่มใหญ่กว่างานหลัก · สร้างกลุ่มที่ปุ่ม 📁 กลุ่ม)</span><select id="fg"><option value="">— ไม่มีกลุ่ม —</option>${groups.map(g=>`<option value="${esc(g.id)}"${t.g==g.id?' selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
+<label class="calck"><input type="checkbox" id="fcal"${t.cal?' checked':''}> 📅 แสดงในมุมมองปฏิทิน <span class="mut">(ถ้ามีงานย่อย งานย่อยทั้งหมดจะแสดงด้วย)</span></label>
  <div class="sh">ผู้รับผิดชอบ <span class="mut">(กดชื่อเพื่อเลือก เลือกได้หลายคน)</span></div><div id="ow"></div>
  <button type="button" class="ghost" id="npt" style="font-size:12px;padding:2px 10px;margin:-2px 0 10px">+ เพิ่มชื่อใหม่ที่ไม่มีในรายชื่อ</button><div class="add" id="npw" style="display:none"><input id="np" placeholder="พิมพ์ชื่อใหม่ (จะถูกเพิ่มเข้ารายชื่อทีมด้วย)"><button type="button" id="npb">เพิ่มชื่อ</button></div>
  <div class="sh">แท็ก <span class="mut">(กดเพื่อเลือก)</span></div><div id="tgw"></div>
@@ -1107,7 +1231,7 @@ function edit(id,focusSub,fx){
    else if(v.includes(':')){const p=v.indexOf(':');d={tid:v.slice(0,p),sid:v.slice(p+1)}}else d={tid:v};
    if(!d)return null;if(type!='FS')d.type=type;d.lag=lag;return d};const toDeps=c=>dLines(c).map(toDep).filter(Boolean);
   const subs=fsAllRows.map(r=>{const g=k=>r.querySelector('.'+k).value,s=g('s')||iso(d0),e=g('e')||s,nt=g('nt'),o={title:g('t').trim(),status:g('ss'),owners:r._pk.get(),tags:r._tk.get()};if(nt.trim())o.notes=nt.trim();if(r._h)o.hidden=true;if(sidMap.get(rowKey(r)))o.sid=sidMap.get(rowKey(r));{const dl=toDeps(r);if(dl.length){o.dep=dl[0];if(dl.length>1)o.deps=dl}}const tcEl=r.querySelector('.tc');if(o.status!='none'){o.start=s;o.end=e<s?s:e}else if(tcEl&&tcEl.checked){o.start=s;o.end=e<s?s:e}return o}).filter(x=>x.title);subs.forEach(o=>{if(!o.dep)return;const ok=(o.deps||[o.dep]).filter(d=>d.tid||subs.some(y=>y.sid==d.sid));if(ok.length){o.dep=ok[0];if(ok.length>1)o.deps=ok;else delete o.deps}else{delete o.dep;delete o.deps}});
-  const rec={title,owners:mp.get(),tags:tgp.get(),subs};if(q('#fcal').checked)rec.cal=true;if(t.hidden)rec.hidden=true;if(mc!=null)rec.color=mc;
+  const rec={title,owners:mp.get(),tags:tgp.get(),subs};if(q('#fcal').checked)rec.cal=true;if(t.hidden)rec.hidden=true;if(mc!=null)rec.color=mc;{const fgv=q('#fg').value;if(fgv)rec.g=fgv}
   const fn=q('#fn').value.trim();if(fn)rec.notes=fn;
   if(typeof t.order=='number')rec.order=t.order;else if(!id&&tasks.length&&tasks.every(x=>typeof x.order=='number'))rec.order=Math.max(...tasks.map(x=>x.order))+1;
   if(!subs.length){rec.status=ms;
@@ -1158,19 +1282,20 @@ $('#sc').addEventListener('scroll',()=>{
  if(scRaf==null)scRaf=requestAnimationFrame(edgeCheck);
 },{passive:true});
 $('#ad').onclick=()=>edit(null);
-$('#tm').onclick=team;$('#tgm').onclick=tagsUI;
+$('#tm').onclick=team;$('#tgm').onclick=tagsUI;$('#grpm').onclick=groupsUI;
 $('#ms').onclick=()=>{mode=mode=='person'?'task':'person';render()};
 $('#sh').onclick=()=>{showH=!showH;render()};
 $('#vwBtn').onclick=e=>{e.stopPropagation();document.querySelectorAll('.fbwrap.open').forEach(x=>{if(x.id!='vwWrap')x.classList.remove('open')});$('#vwWrap').classList.toggle('open')};
+$('#cg').onclick=()=>{const ids=[...groups.map(g=>g.id),'none'];if(ids.some(id=>!gcol.has(id)))ids.forEach(id=>gcol.add(id));else gcol.clear();render()};
 $('#ca').onclick=()=>{const G2=tasks.filter(t=>(t.subs||[]).length);if(G2.some(t=>!col.has(t.id)))G2.forEach(t=>col.add(t.id));else col.clear();render()};
 function setView(v){if(!ALLV.includes(v)||v==view)return;if(isG())anchor=Math.floor(centerD());view=v;render(true);$('#sc').scrollTop=0;if(!isG())$('#sc').scrollLeft=0}
 $('#vs').onclick=e=>{const v=e.target.closest('[data-v]');if(v)setView(v.dataset.v)};
 $('#vmBtn').onclick=e=>{e.stopPropagation();document.querySelectorAll('.fbwrap.open').forEach(x=>{if(x.id!='vmWrap')x.classList.remove('open')});$('#vmWrap').classList.toggle('open')};
-$('#vmPop').onclick=e=>{const v=e.target.closest('[data-v]');$('#vmWrap').classList.remove('open');if(v)setView(v.dataset.v);else if(e.target.closest('#kbHelp'))kbHelp()};
-function kbHelp(){const K=[['Y','มุมมองปี'],['M','มุมมองเดือน'],['C','ปฏิทิน'],['K','บอร์ดสถานะ'],['L','รายการ'],['D','สรุปภาพรวม'],['T','กลับไปวันนี้'],['← →','ช่วงก่อนหน้า / ถัดไป'],['P','สลับ งานทั้งหมด ⇄ รายบุคคล'],['N','เพิ่มงานใหม่'],['/','ค้นหาชื่องาน'],['?','เปิดหน้านี้']];
+$('#vmPop').onclick=e=>{const v=e.target.closest('[data-v]');if(v){$('#vmWrap').classList.remove('open');setView(v.dataset.v);return}if(e.target.closest('#kbBtn')){$('#vmWrap').classList.remove('open');kbHelp()}};
+function kbHelp(){const K=[['Y','มุมมองปี'],['M','มุมมองเดือน'],['C','ปฏิทิน'],['K','บอร์ดสถานะ'],['L','รายการ'],['D','สรุปภาพรวม'],['I','งานของฉัน'],['W','รายงานประจำสัปดาห์'],['T','กลับไปวันนี้'],['← →','ช่วงก่อนหน้า / ถัดไป'],['P','สลับ งานทั้งหมด ⇄ รายบุคคล'],['N','เพิ่มงานใหม่'],['/','ค้นหาชื่องาน'],['?','เปิดหน้านี้']];
  modal(`<h2>⌨️ คีย์ลัด</h2><p class="hint">ใช้ได้เมื่อไม่ได้พิมพ์อยู่ในช่องข้อความ (ใช้ได้ทั้งแป้นภาษาไทยและอังกฤษ)</p><div class="kbk">${K.map(([k,d])=>`<kbd>${k}</kbd><span>${d}</span>`).join('')}</div><div class="ft"><span class="sp"></span><button class="ghost" id="cx">ปิด</button></div>`)}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('input,textarea,select,[contenteditable="true"]'))return;if(document.querySelector('.ov'))return;
- const M={KeyY:'year',KeyM:'month',KeyC:'cal',KeyK:'kanban',KeyL:'list',KeyD:'dash'},c=e.code;
+ const M={KeyY:'year',KeyM:'month',KeyC:'cal',KeyK:'kanban',KeyL:'list',KeyD:'dash',KeyI:'mine',KeyW:'report'},c=e.code;
  if(c=='Slash'&&e.shiftKey){e.preventDefault();kbHelp()}else if(c=='Slash'){e.preventDefault();const q=$('#sq');document.body.classList.add('fbOpen');q.focus()}
  else if(e.shiftKey)return;else if(M[c]){e.preventDefault();setView(M[c])}else if(c=='KeyT'){e.preventDefault();$('#td').click()}else if(c=='KeyP'){e.preventDefault();$('#ms').click()}else if(c=='KeyN'&&canW){e.preventDefault();edit(null)}
  else if((c=='ArrowLeft'||c=='ArrowRight')&&isT()&&!(tg&&tg.closest&&tg.closest('#sc'))){e.preventDefault();shift(c=='ArrowLeft'?-1:1)}});
@@ -1180,9 +1305,22 @@ sc.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('
 sc.addEventListener('dragend',e=>{document.querySelectorAll('.kbd.drg,.kbc.dov').forEach(x=>x.classList.remove('drg','dov'))});
 sc.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.kbc');if(!c)return;e.preventDefault();document.querySelectorAll('.kbc.dov').forEach(x=>{if(x!=c)x.classList.remove('dov')});c.classList.add('dov')});
 sc.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('.kbc');if(!c)return;e.preventDefault();c.classList.remove('dov');const[id,si]=(e.dataTransfer.getData('text/plain')||'').split('|');if(id)kbMove(id,si,c.dataset.kst)});
-sc.addEventListener('change',e=>{if(e.target.classList.contains('kbsel')){kbMove(e.target.dataset.kid,e.target.dataset.ks,e.target.value);return}if(e.target.id=='mtSel'){mt=e.target.value;render()}if(e.target.id=='calLong'){calLong=e.target.checked;render()}});
+sc.addEventListener('change',e=>{if(e.target.classList.contains('lckb')){const r=e.target.closest('[data-id]');if(r)doneToggle(r.dataset.id,r.dataset.s||'',e.target.checked);return}if(e.target.id=='meSel'){meName=e.target.value;savePrefs();render();return}if(e.target.classList.contains('kbsel')){kbMove(e.target.dataset.kid,e.target.dataset.ks,e.target.value);return}if(e.target.id=='mtSel'){mt=e.target.value;render()}if(e.target.id=='calLong'){calLong=e.target.checked;render()}});
 sc.onclick=e=>{if(Date.now()-sup<100)return;const g=k=>e.target.closest(k);
- if(g('select'))return;if(g('[data-kball]')){kbAll=true;render();return}
+ if(g('select'))return;const kbm=g('[data-kbm]');if(kbm){kbBy=kbm.dataset.kbm;savePrefs();render();return}
+ const km=g('[data-kbmain]');if(km){kbMain=km.checked;savePrefs();render();return}
+ const kd=g('[data-kbdone]');if(kd){kbDone=!kbDone;render();return}
+ const ckb=g('.kbck,.mck');if(ckb){const c=ckb.closest('[data-id]');doneToggle(c.dataset.id,c.dataset.s||'',ckb.dataset.kck=='1');return}
+ if(g('.lckb')||g('.lck'))return;
+ const lt=g('[data-lst]');if(lt){lsTab=lt.dataset.lst;render();return}
+ const lv=g('[data-lsv]');if(lv){lsView=lv.dataset.lsv;savePrefs();render();return}
+ const lg=g('[data-lgc]');if(lg){const k=lg.dataset.lgc;if(lsColl.has(k))lsColl.delete(k);else lsColl.add(k);render();return}
+ const dgo=g('[data-dgo]');if(dgo){const v=dgo.dataset.dgo;if(v.startsWith('st:'))goList({tab:'all',st:v.slice(3)});else goList({tab:v});return}
+ const dgp=g('[data-dgp]');if(dgp){goList({tab:'open',p:dgp.dataset.dgp});return}
+ const rpn=g('[data-rpn]');if(rpn){rpOff=rpn.dataset.rpn=='0'?0:rpOff+(+rpn.dataset.rpn);render();return}
+ if(g('#rpPdf')){rpPDF();return}
+ const gcb=g('[data-gc]');if(gcb){const id=gcb.dataset.gc;if(gcol.has(id))gcol.delete(id);else gcol.add(id);render();return}
+ if(g('[data-kball]')){kbAll=true;render();return}
  const lk=g('[data-lsk]');if(lk){const k=lk.dataset.lsk;if(lsK==k)lsD=-lsD;else{lsK=k;lsD=1}render();return}
  if(g('#hdOrd')){reorderUI();return}
  const c=g('[data-c]');if(c){const id=c.dataset.c;col.has(id)?col.delete(id):col.add(id);render();return}
@@ -1321,19 +1459,19 @@ async function buildListPDF(header,blocks,filename,dl){
  await dl.save({filename,data:pdf.output('blob')})}
 function csvEsc(v){v=String(v==null?'':v);if(/[",\n]/.test(v))v='"'+v.replace(/"/g,'""')+'"';return v}
 function buildCSVTask(){
- const rows=[['งานหลัก','งานย่อย','ผู้รับผิดชอบ','แท็ก','วันเริ่ม','วันสิ้นสุด','สถานะ','เชื่อมโยงงาน','โน้ต']];
+ const rows=[['งานหลัก','งานย่อย','ผู้รับผิดชอบ','แท็ก','วันเริ่ม','วันสิ้นสุด','สถานะ','เชื่อมโยงงาน','โน้ต',...(groups.length?['กลุ่ม']:[])]];
  exportTasks().forEach(t=>{
   const S=t.subs||[];
-  if(S.length)S.forEach(s=>rows.push([t.title,s.title,eoF(t,s).join('; '),((s.tags&&s.tags.length?s.tags:t.tags)||[]).join('; '),s.start||'',s.end||'',ST[st(s)]||'',fsTxt(t.id,s),s.notes||'']));
-  else rows.push([t.title,'',(t.owners||[]).join('; '),(t.tags||[]).join('; '),t.start||'',t.end||'',ST[st(t)]||'',fsTxt(t.id,t),t.notes||''])});
+  if(S.length)S.forEach(s=>rows.push([t.title,s.title,eoF(t,s).join('; '),((s.tags&&s.tags.length?s.tags:t.tags)||[]).join('; '),s.start||'',s.end||'',ST[st(s)]||'',fsTxt(t.id,s),s.notes||'',...gcell(t)]));
+  else rows.push([t.title,'',(t.owners||[]).join('; '),(t.tags||[]).join('; '),t.start||'',t.end||'',ST[st(t)]||'',fsTxt(t.id,t),t.notes||'',...gcell(t)])});
  return'﻿'+rows.map(r=>r.map(csvEsc).join(',')).join('\r\n')}
 function buildCSVPerson(){
- const rows=[['ผู้รับผิดชอบ','งานหลัก','งานย่อย','แท็ก','วันเริ่ม','วันสิ้นสุด','สถานะ','เชื่อมโยงงาน','โน้ต']];
+ const rows=[['ผู้รับผิดชอบ','งานหลัก','งานย่อย','แท็ก','วันเริ่ม','วันสิ้นสุด','สถานะ','เชื่อมโยงงาน','โน้ต',...(groups.length?['กลุ่ม']:[])]];
  const P=pfs.size?orderedPeople().filter(x=>pfs.has(x)):orderedPeople();
  P.forEach(name=>{exportTasks().forEach(t=>{
   const S=t.subs||[],own=(t.owners||[]).includes(name);
-  if(S.length)S.filter(s=>eoF(t,s).includes(name)).forEach(s=>rows.push([name,t.title,s.title,((s.tags&&s.tags.length?s.tags:t.tags)||[]).join('; '),s.start||'',s.end||'',ST[st(s)]||'',fsTxt(t.id,s),s.notes||'']));
-  else if(own)rows.push([name,t.title,'',(t.tags||[]).join('; '),t.start||'',t.end||'',ST[st(t)]||'',fsTxt(t.id,t),t.notes||''])})});
+  if(S.length)S.filter(s=>eoF(t,s).includes(name)).forEach(s=>rows.push([name,t.title,s.title,((s.tags&&s.tags.length?s.tags:t.tags)||[]).join('; '),s.start||'',s.end||'',ST[st(s)]||'',fsTxt(t.id,s),s.notes||'',...gcell(t)]));
+  else if(own)rows.push([name,t.title,'',(t.tags||[]).join('; '),t.start||'',t.end||'',ST[st(t)]||'',fsTxt(t.id,t),t.notes||'',...gcell(t)])})});
  return'﻿'+rows.map(r=>r.map(csvEsc).join(',')).join('\r\n')}
 async function exportCSV(mode){
  try{
@@ -1391,7 +1529,7 @@ async function savePDF(mode){
 }
 async function getDL(){try{return window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){return null}}
 async function exportBackup(){
- try{const data={app:'teamboard',version:1,exportedAt:new Date().toISOString(),title:boardTitle,people,tags,pcolors:pcMap,tasks:tasks.map(t=>({...t}))};
+ try{const data={app:'teamboard',version:1,exportedAt:new Date().toISOString(),title:boardTitle,people,tags,pcolors:pcMap,groups,tasks:tasks.map(t=>({...t}))};
   const txt=JSON.stringify(data,null,1),fn='สำรอง-'+boardTitle.replace(/[\\/:*?"<>|]/g,'_')+'-'+iso(Math.floor(now()))+'.json',dl=await getDL();
   if(dl)await dl.save({filename:fn,data:txt});
   else{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
@@ -1414,6 +1552,7 @@ function importBackup(){
    for(const t of list){const{id,...rec}=t;try{if(db)await db.doc('tasks/'+id).set(rec);else{tasks=tasks.filter(x=>x.id!=id).concat([{id,...rec}])}n2++}catch(e){if(handleWriteErr(e))break}}
    const np=(Array.isArray(d.people)?d.people:[]).filter(x=>typeof x=='string'&&!people.includes(x));if(np.length)await savePeople([...people,...np]);
    const nt=(Array.isArray(d.tags)?d.tags:[]).filter(x=>typeof x=='string'&&!tags.includes(x));if(nt.length)await saveTags([...tags,...nt]);
+    {const ng=(Array.isArray(d.groups)?d.groups:[]).filter(g=>g&&g.id&&typeof g.name=='string'&&!groups.some(x=>x.id==g.id));if(ng.length)await saveGroups([...groups,...ng])}
    logAct('นำเข้าไฟล์สำรอง',n2+' งาน');m.remove();render();toast('นำเข้าแล้ว '+n2+' งาน')};
   m.querySelector('#imMiss').onclick=()=>run(miss);
   const ia=m.querySelector('#imAll');if(ia)ia.onclick=async()=>{if(await askConfirm('เขียนทับ '+same.length+' งานด้วยข้อมูลจากไฟล์สำรอง? การแก้ไขล่าสุดของงานเหล่านี้จะหายไป'))run([...miss,...same])}};
@@ -1442,6 +1581,7 @@ document.fonts&&document.fonts.ready.then(()=>render());
   if(!d)throw 0;rawDb=d;try{db=wrapDb(d)}catch(e){db=d}uUI();status=canW?(window.__SHARED?'ใช้ร่วมกันทั้งทีม':'บันทึกในเบราว์เซอร์นี้'):'ดูได้อย่างเดียว';
   db.doc('meta/people').onSnapshot(s=>{people=s.exists?(s.data().names||[]):[];render()},()=>{});
   db.doc('meta/tags').onSnapshot(s=>{tags=s.exists?(s.data().names||[]):[];render()},()=>{});
+  db.doc('meta/groups').onSnapshot(s=>{groups=s.exists?((s.data().items||[]).filter(g=>g&&g.id&&typeof g.name=='string')):[];render()},()=>{});
   db.doc('meta/title').onSnapshot(s=>{if(s.exists&&s.data().name)boardTitle=s.data().name;render()},()=>{});
   db.doc('meta/log').onSnapshot(s=>{logEntries=s.exists?(s.data().entries||[]):[]},()=>{});
   db.collection('logs').orderBy('ts','desc').limit(500).onSnapshot(s=>{newLogs=s.docs.map(x=>x.data())},()=>{});
