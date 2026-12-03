@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-off
 .danger{color:var(--red);border-color:var(--red)}
 .del{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);background:color-mix(in srgb,var(--red) 8%,transparent);font-size:12px;padding:3px 10px}.del:hover{background:var(--red);color:#fff;border-color:var(--red)}
 .danger:hover{background:var(--red);color:#fff}
-.ghost{background:none}
+.ghost{background:none}.cfok{background:#2f9e44;border-color:#2f9e44;color:#fff;font-weight:600}.cfok:hover{background:#2b8a3e;border-color:#2b8a3e}.cfno{background:#e03131;border-color:#e03131;color:#fff;font-weight:600}.cfno:hover{background:#c92a2a;border-color:#c92a2a}
 .sc{flex:1;overflow:auto;position:relative}
 .sc.dr{cursor:grabbing;user-select:none}
 .inner{position:relative;min-height:100%;--hh:52px}
@@ -150,10 +150,30 @@ textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7
 .ordr .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ordr input{width:52px;margin:0;padding:3px 6px;text-align:center;flex:none}
 .ordr button{padding:2px 7px;font-size:12px;flex:none}
+.md.owmd{width:min(780px,100%);padding:0;display:flex;flex-direction:column}
+.owhd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--ln);background:linear-gradient(180deg,color-mix(in srgb,var(--s-active) 10%,var(--pn)),var(--pn))}
+.owic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--s-active);flex:none}.owhd h2{margin:0;font-size:17px;line-height:1.2}.owhd small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.owhb{padding:5px 10px;font-size:12.5px;border-radius:99px;white-space:nowrap}
+#owTop{padding:12px 16px 0}.owtl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.owtile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 11px;border-radius:12px;border:1px solid color-mix(in srgb,var(--tc) 35%,var(--ln));background:color-mix(in srgb,var(--tc) 8%,var(--pn));text-align:left;min-width:0}.owtile b{font-size:24px;line-height:1.1;color:var(--tc)}.owtile span{font-size:11.5px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.owtile.zero{opacity:.5}.owtile.on{background:var(--tc);border-color:var(--tc)}.owtile.on b,.owtile.on span{color:#fff}
+.owpp{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.owpp button{display:inline-flex;align-items:center;gap:5px;padding:3px 11px 3px 5px;border-radius:99px;font-size:12.5px}.owpp button[data-who=""],.owpp button[data-who="__me"]{padding-left:11px}.owpp button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.owme{font-size:12.5px;margin:6px 0;display:flex;align-items:center;gap:6px}.owme select{width:auto;margin:0}
+.owbody{padding:6px 16px 16px}.owg2{margin-top:12px}.owg2 h3{font-size:13px;margin:0 0 6px;display:flex;align-items:center;gap:6px}.owg2 h3 i{font-style:normal;font-size:11px;padding:0 7px;border-radius:99px;border:1px solid currentColor}
+.owc{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px 6px 0;margin-bottom:5px;border:1px solid var(--ln);border-left:4px solid var(--c);border-radius:10px;background:var(--pn)}.owc:hover{background:var(--pn2)}
+.owm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:2px 0 2px 10px;border:0;background:none;text-align:left;border-radius:0}.owm:hover{background:none}
+.owt{display:flex;align-items:baseline;gap:7px;max-width:100%;min-width:0}.owt b{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}.owt small{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 10 auto}
+.owd{font-size:11.5px;color:var(--mut)}
+.owb{flex:none;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--bc,var(--mut)) 14%,transparent);color:var(--bc,var(--mut))}.owb.late{--bc:var(--s-late)}.owb.estl{--bc:var(--s-estl)}.owb.soon{--bc:#d9480f}.owb.per{--bc:var(--s-late)}.owb.active{--bc:var(--s-active)}.owb.ok{--bc:var(--s-ok)}.owb.est{--bc:var(--s-est)}
+.owas{flex:none;display:flex}.owa{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;box-shadow:0 0 0 2px var(--pn);margin-left:-5px}.owas .owa:first-child{margin-left:0}.owa.more{background:var(--pn2);color:var(--mut);font-size:10px}.owpp .owa{width:20px;height:20px;font-size:10px;margin:0;box-shadow:none}
+.owq{flex:none;display:flex;gap:3px;opacity:0;transition:opacity .12s}.owc:hover .owq,.owc:focus-within .owq{opacity:1}@media(hover:none){.owq{opacity:1}}.owq button{width:28px;height:28px;padding:0;border-radius:8px;font-size:13px}
+.owsh{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 2px 10px;padding:6px 8px;border-radius:8px;background:var(--pn2);font-size:12px}.owsh button{padding:3px 9px;font-size:12px}.owsh input{width:auto;margin:0;padding:3px 6px;font-size:12px}
+.owemp{text-align:center;padding:40px 10px;color:var(--mut)}.owemp div{font-size:38px;margin-bottom:6px}
+@media(max-width:640px){.owtl{grid-template-columns:repeat(3,1fr)}.owhb span{display:none}.owhd{flex-wrap:wrap}}
 .owg{margin-bottom:14px}.owg h3{font-size:13px;margin:0 0 6px;display:flex;align-items:center;gap:6px}.owg h3 i{font-style:normal;font-size:11px;padding:0 7px;border-radius:99px;border:1px solid currentColor}
 .owi{display:block;width:100%;text-align:left;padding:7px 10px;margin-bottom:5px;border-left:4px solid var(--ln)}.owi small{display:block;color:var(--mut);font-size:11px}.owi b{font-weight:600}
 .bg.auto{border-style:dashed}
-#morePop{flex-direction:column;flex-wrap:nowrap;min-width:190px;left:auto;right:0;max-height:none}#morePop button{text-align:left;border-radius:6px;font-size:13px;padding:5px 10px}#morePop .mh{font-size:11px;color:var(--mut);padding:6px 4px 0}#morePop hr{border:0;border-top:1px solid var(--ln);margin:4px 0;width:100%}
+#morePop{flex-direction:column;flex-wrap:nowrap;min-width:190px;left:auto;right:0;max-height:none}#morePop button{text-align:left;border-radius:6px;font-size:13px;padding:6px 10px}#morePop{min-width:270px!important}#morePop button em{display:block;font-style:normal;font-size:11px;font-weight:400;opacity:.68;margin-top:1px;white-space:normal}.exw{margin:2px 0 6px;padding:7px 9px;border-radius:8px;background:color-mix(in srgb,#f59f00 14%,var(--pn));border:1px solid color-mix(in srgb,#f59f00 45%,transparent);font-size:12px;line-height:1.45}.exw b{display:block;color:#b45309;margin-bottom:2px}.exw button{margin-top:5px;padding:2px 10px!important;font-size:12px!important;border-radius:99px!important}#morePop .mh{font-size:11px;color:var(--mut);padding:6px 4px 0}#morePop hr{border:0;border-top:1px solid var(--ln);margin:4px 0;width:100%}
 .pcin{width:30px;height:24px;padding:0;border:1px solid var(--ln);border-radius:6px;margin:0 6px 0 auto;cursor:pointer;background:none;display:inline-block}
 .trn{display:flex;align-items:center;gap:6px;flex:1}.rmv{display:flex;flex-direction:column;gap:1px}.rmv button{width:22px;height:13px;padding:0;font-size:8px;line-height:1;border-radius:3px;color:var(--mut)}.rmv button:disabled{opacity:.3;cursor:default}
 .owsoon small.dl2{color:var(--s-late);font-weight:600}
@@ -372,7 +392,10 @@ svg.fsl{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:vi
 @media(max-width:560px){.pfl{flex-basis:100%;margin-bottom:-2px}}
 #hfWrap .hfmg{margin-top:6px;width:100%;border-radius:10px;font-size:12.5px;padding:6px 10px;text-align:left}
 .arbar{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.arbar input{flex:1 1 200px;margin:0}.arbar select{flex:0 1 auto}.arsel{background:var(--tdy);border:1px solid var(--ac);border-radius:10px;padding:6px 10px}.arsel button{padding:4px 10px;font-size:12px}.arr{gap:8px;align-items:flex-start}.arck{display:flex;gap:9px;align-items:flex-start;margin:0;color:var(--fg);font-size:14px;flex:1;min-width:0;cursor:pointer}.arck input{width:auto;margin:4px 0 0}.arac{display:flex;gap:5px;flex:none;flex-wrap:wrap;justify-content:flex-end}.arac button{padding:3px 9px;font-size:12px}.arall{margin-left:8px;padding:1px 9px;font-size:11px;border-radius:99px}
-#chBtn{position:relative}.chn{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700}
+#chBtn{position:relative}#chBtn.unr{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 18%,transparent)}.chn.pop{animation:chpop .6s ease 2}@keyframes chpop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.chnt{position:fixed;right:18px;bottom:18px;z-index:45;display:flex;align-items:flex-start;gap:10px;width:min(340px,calc(100vw - 36px));padding:12px 12px 12px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--pn);color:var(--fg);box-shadow:0 10px 30px #0003;text-align:left;cursor:pointer;animation:chin .25s ease;transition:opacity .35s,transform .35s;font:inherit}.chnt.out{opacity:0;transform:translateY(10px)}@keyframes chin{from{opacity:0;transform:translateY(12px)}}
+.chnti{flex:none;width:34px;height:34px;border-radius:10px;background:var(--ac);display:grid;place-items:center;font-size:18px}.chntb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.chntb b{font-size:13px}.chntb b small{font-weight:400;color:var(--mut)}.chntb>span{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chntx{flex:none;color:var(--mut);font-size:13px;padding:0 2px}
+.chnew{display:flex;align-items:center;gap:10px;margin:14px 0 6px}.chnew:before,.chnew:after{content:"";flex:1;height:1px;background:var(--red)}.chnew span{font-size:11px;font-weight:700;color:var(--red)}.chn{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700}
 .md.chmd{width:min(760px,100%);padding:0;display:flex;flex-direction:column;overflow:hidden;max-height:min(92%,860px)}
 .chhd{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;border-bottom:1px solid var(--ln);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 9%,var(--pn)),var(--pn))}
 .chic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--ac);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 35%,transparent)}
@@ -403,6 +426,15 @@ svg.fsl{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:vi
 .chc textarea{margin:0;flex:1;resize:none;min-height:38px;max-height:140px;border:0;background:none;padding:9px 6px;font-size:14px;line-height:1.4;box-shadow:none;outline:none}
 #chE{height:38px;width:38px;padding:0;font-size:21px;flex:none;border-radius:50%;border-color:transparent;background:none}#chE:hover,#chE.on{background:var(--tdy)}
 #chS{height:38px;min-width:38px;padding:0 16px;border-radius:99px;flex:none;display:flex;align-items:center;gap:6px;font-weight:600}#chS svg{width:16px;height:16px}#chS:disabled{opacity:.45}
+.chib{height:38px;width:34px;padding:0;font-size:19px;flex:none;border-radius:50%;border-color:transparent;background:none}.chib:hover{background:var(--tdy)}#chE{width:38px}
+.cha2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 14px 0;padding:6px 8px;border:1px dashed var(--ln);border-radius:12px;background:var(--pn2)}.cha2 small{flex:1 1 160px;align-self:center;font-size:11.5px;color:var(--mut)}.chpv{position:relative;width:60px;height:60px;border-radius:10px;overflow:hidden;border:1px solid var(--ln);background:var(--pn)}.chpv img{width:100%;height:100%;object-fit:cover;display:block}.chpv button{position:absolute;top:3px;right:3px;width:22px;height:22px;padding:0;border-radius:50%;font-size:11px;background:#000a;color:#fff;border:0}
+.md.chmd.drop{outline:3px dashed var(--ac);outline-offset:-6px}
+.chbl.himg{padding:4px}.chbl.himg .cht{padding:4px 8px 3px}.chim{display:grid;gap:3px;border-radius:12px;overflow:hidden;max-width:340px}.chim.n1{grid-template-columns:1fr}.chim.n2,.chim.n4{grid-template-columns:1fr 1fr}.chim.n3{grid-template-columns:1fr 1fr 1fr}
+.chimg{display:block;padding:0;border:0;border-radius:0;background:var(--pn2);cursor:zoom-in;min-height:60px;overflow:hidden}.chimg img{display:block;width:100%;height:auto;max-height:320px;object-fit:cover}.chim:not(.n1) .chimg img{aspect-ratio:1;height:100%}.chimg.bad{cursor:default;display:grid;place-items:center;min-height:70px;font-size:12px;color:var(--mut)}
+.chexp{font-size:11px;color:#b45309;padding:4px 8px 0}.chgone{font-size:12px;color:var(--mut);font-style:italic;padding:2px 0}
+.md.chvmd{width:min(1100px,100%);padding:10px;background:#111;color:#eee}.chvw img{display:block;max-width:100%;max-height:calc(92vh - 80px);margin:0 auto;border-radius:6px}.chvb{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px}.chvb button{color:#eee;border-color:#444}
+.ccbar{height:8px;border-radius:99px;background:var(--pn2);overflow:hidden;margin-top:6px;border:1px solid var(--ln)}.ccbar i{display:block;height:100%;background:var(--ac)}
+.chnote{margin:10px 18px 0;font-size:12px;color:#b45309}
 .chft{display:flex;align-items:center;gap:8px;padding:8px 18px 12px;font-size:11.5px;color:var(--mut)}
 .chro{margin:10px 14px 0;text-align:center}
 .chemp{text-align:center;padding:50px 10px;color:var(--mut)}.chemp div{font-size:40px;margin-bottom:6px}
@@ -418,10 +450,10 @@ svg.fsl{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:vi
  <span class="vsep" id="nvSep"></span>
  <div class="nv"><button id="td" title="กลับไปวันนี้">วันนี้</button><button id="pv" class="nvi" aria-label="ก่อนหน้า" title="ก่อนหน้า">‹</button><button id="nx" class="nvi" aria-label="ถัดไป" title="ถัดไป">›</button><span id="rl"></span></div>
  <span class="sp"></span><span class="st" id="st"></span>
- <div class="tbR"><span id="ugrp" style="display:none;gap:4px"><button type="button" id="undoBtn" class="ubtn" disabled aria-label="ย้อนกลับ" title="ย้อนกลับ (Ctrl+Z)">↩</button><button type="button" id="redoBtn" class="ubtn" disabled aria-label="ทำซ้ำ" title="ทำซ้ำ (Ctrl+Shift+Z)">↪</button></span><div class="fbwrap" id="moreWrap"><button class="fbbtn" id="moreBtn" title="ส่งออก PDF / Excel-CSV และไฟล์สำรองข้อมูล">📤 ส่งออก ▾</button><div class="fbpop" id="morePop">
-  <div class="mh">📄 PDF</div><button data-act="pdf:task">งานทั้งหมด</button><button data-act="pdf:person">รายบุคคล</button><button data-act="pdf:grid">บันทึก Grid</button><hr>
-  <div class="mh">📊 Excel/CSV</div><button data-act="csv:task">งานทั้งหมด</button><button data-act="csv:person">รายบุคคล</button><hr>
-  <div class="mh">💾 สำรองข้อมูล</div><button data-act="bk:export">ดาวน์โหลดไฟล์สำรอง (.json)</button><button data-act="bk:import" id="mImp">นำเข้าไฟล์สำรอง…</button>
+ <div class="tbR"><span id="ugrp" style="display:none;gap:4px"><button type="button" id="undoBtn" class="ubtn" disabled aria-label="ย้อนกลับ" title="ย้อนกลับ (Ctrl+Z)">↩</button><button type="button" id="redoBtn" class="ubtn" disabled aria-label="ทำซ้ำ" title="ทำซ้ำ (Ctrl+Shift+Z)">↪</button></span><div class="fbwrap" id="moreWrap"><button class="fbbtn" id="moreBtn" title="ส่งออก PDF / Excel-CSV และไฟล์สำรองข้อมูล">📤 ส่งออก ▾</button><div class="fbpop" id="morePop"><div id="exWarn"></div>
+  <div class="mh">📄 PDF</div><button data-act="pdf:task">งานทั้งหมด<em>รายการงานหลักและงานย่อย เรียงตามลำดับงาน</em></button><button data-act="pdf:person">รายบุคคล<em>แยกงานตามผู้รับผิดชอบทีละคน</em></button><button data-act="pdf:grid">ภาพตาราง Gantt / ปฏิทิน<em>บันทึกหน้าตารางที่เปิดอยู่เป็นภาพ (มุมมองปี / เดือน / ปฏิทิน)</em></button><hr>
+  <div class="mh">📊 Excel/CSV</div><button data-act="csv:task">งานทั้งหมด<em>1 แถวต่องานย่อย เปิดใน Excel ได้</em></button><button data-act="csv:person">รายบุคคล<em>1 แถวต่อคนต่องาน ใช้สรุปภาระงาน</em></button><hr>
+  <div class="mh">💾 สำรองข้อมูล</div><button data-act="bk:export">ดาวน์โหลดไฟล์สำรอง (.json)<em>งาน รายชื่อ แท็ก สี กลุ่ม แม่แบบ และข้อความแชท</em></button><button data-act="bk:import" id="mImp">นำเข้าไฟล์สำรอง…<em>กู้คืนจากไฟล์ .json โดยไม่ลบงานที่มีอยู่</em></button>
  </div></div>
  <button class="pri" id="ad">+ เพิ่มงาน</button></div>
 </div>
@@ -562,11 +594,11 @@ function occInfo(id,key){const t=tasks.find(x=>x.id==id);if(!t||!isRep(t))return
   <div class="ft" style="margin-top:0">${o.moved?'<button id="ocReset" class="ghost">คืนวันที่ตามกำหนดเดิม</button>':''}<span class="sp"></span><button id="ocSave">บันทึกวันที่/โน้ต</button></div>`:(o.note?`<div class="kv"><span>โน้ต</span><div>${esc(o.note)}</div></div>`:'')}
   <div class="ft"><button class="ghost" id="ocAll">ดูภาพรวมงานนี้</button><span class="sp"></span><button class="ghost" id="cx">ปิด</button></div>`);
  const q=s=>m.querySelector(s);
- if(q('#ocDone'))q('#ocDone').onclick=async()=>{await setOcc(t,key,{done:true});logAct('ติ๊กทำรอบแล้ว',t.title+' ('+dd(key)+')','',t.id);m.remove()};
- if(q('#ocUndo'))q('#ocUndo').onclick=async()=>{await setOcc(t,key,{done:false});logAct('ยกเลิกติ๊กรอบ',t.title+' ('+dd(key)+')','',t.id);m.remove()};
- if(q('#ocReset'))q('#ocReset').onclick=async()=>{await setOcc(t,key,{start:null,end:null});logAct('คืนวันที่รอบ',t.title+' ('+dd(key)+')','',t.id);m.remove()};
+ if(q('#ocDone'))q('#ocDone').onclick=async()=>{m.remove();await setOcc(t,key,{done:true});logAct('ติ๊กทำรอบแล้ว',t.title+' ('+dd(key)+')','',t.id);m.remove()};
+ if(q('#ocUndo'))q('#ocUndo').onclick=async()=>{m.remove();await setOcc(t,key,{done:false});logAct('ยกเลิกติ๊กรอบ',t.title+' ('+dd(key)+')','',t.id);m.remove()};
+ if(q('#ocReset'))q('#ocReset').onclick=async()=>{m.remove();await setOcc(t,key,{start:null,end:null});logAct('คืนวันที่รอบ',t.title+' ('+dd(key)+')','',t.id);m.remove()};
  if(q('#ocSave'))q('#ocSave').onclick=async()=>{let a=q('#ocS').value,b=q('#ocE').value;if(!a||!b)return toast('กรุณากรอกวันที่');if(b<a)b=a;
-  const same=a==key&&b==iso(os0+len);await setOcc(t,key,{start:same?null:a,end:same?null:b,note:q('#ocN').value.trim()||null});logAct('แก้ไขรอบ',t.title+' ('+dd(key)+')',[!same?'วันที่: '+fr(a,b):'',q('#ocN').value.trim()?'โน้ต: '+q('#ocN').value.trim():''].filter(Boolean).join(' · '),t.id);m.remove()};
+  const same=a==key&&b==iso(os0+len),nt0=q('#ocN').value.trim();m.remove();await setOcc(t,key,{start:same?null:a,end:same?null:b,note:nt0||null});logAct('แก้ไขรอบ',t.title+' ('+dd(key)+')',[!same?'วันที่: '+fr(a,b):'',nt0?'โน้ต: '+nt0:''].filter(Boolean).join(' · '),t.id);m.remove()};
  q('#ocAll').onclick=()=>{m.remove();info(id)}}
 function applyTheme(){
  if(theme=='light')document.documentElement.setAttribute('data-theme','light');
@@ -1094,7 +1126,7 @@ function assignUI(gid){const g=groups.find(x=>x.id==gid);if(!g)return;
  const draw=()=>{const k=q('#asq').value.trim().toLowerCase();q('#asl').innerHTML=sortT().filter(t=>!k||String(t.title).toLowerCase().includes(k)).map(t=>{const og=grpOf(t);return`<label class="fxi2"><input type="checkbox" data-as="${esc(t.id)}"${sel.has(t.id)?' checked':''}><span>${esc(t.title)}</span>${og&&og.id!=gid?`<small class="mut">อยู่ในกลุ่ม ${esc(og.name)}</small>`:''}</label>`}).join('')||'<p class="mut">ไม่พบงาน</p>'};
  q('#asl').onchange=e=>{const c=e.target.closest('[data-as]');if(!c)return;if(c.checked)sel.add(c.dataset.as);else sel.delete(c.dataset.as)};
  q('#asq').oninput=draw;draw();
- q('#asv').onclick=async()=>{if(!db){toast('ยังไม่ได้เชื่อมต่อฐานข้อมูล');return}let n=0;try{for(const t of tasks){const was=t.g==gid,now=sel.has(t.id);if(was&&!now){await db.doc('tasks/'+t.id).update({g:''});n++}else if(!was&&now){await db.doc('tasks/'+t.id).update({g:gid});n++}}}catch(e){if(!handleWriteErr(e))toast('บันทึกไม่สำเร็จ: '+(e.code||e.message||e));return}
+ q('#asv').onclick=async()=>{if(!db){toast('ยังไม่ได้เชื่อมต่อฐานข้อมูล');return}m.remove();let n=0;try{for(const t of tasks){const was=t.g==gid,now=sel.has(t.id);if(was&&!now){await db.doc('tasks/'+t.id).update({g:''});n++}else if(!was&&now){await db.doc('tasks/'+t.id).update({g:gid});n++}}}catch(e){if(!handleWriteErr(e))toast('บันทึกไม่สำเร็จ: '+(e.code||e.message||e));return}
   logAct('จัดงานเข้ากลุ่ม',g.name,n+' งาน');toast('📌 จัดงานเข้ากลุ่ม “'+g.name+'” แล้ว ('+n+' งานที่เปลี่ยน)');q('#cx').click()}}
 async function saveTags(a){tags=a;try{if(db)await db.doc('meta/tags').set({names:a})}catch(e){if(!handleWriteErr(e))toast('บันทึกแท็กไม่สำเร็จ: '+(e.code||e.message||e))}render()}
 function reorderUI(){
@@ -1124,12 +1156,12 @@ function reorderUI(){
   const y=e.clientY;let j=d.rows.findIndex(c=>y<c);if(j<0)j=d.rows.length-1;else if(j>d.i)j--;mv(d.i,j)};
  ol.onpointerup=end;ol.onpointercancel=end;
  m.querySelector('#osv').onclick=async()=>{const btn=m.querySelector('#osv');btn.disabled=true;btn.textContent='กำลังบันทึก…';
-  const ch=L.map((t,k)=>[t,k]).filter(([t,k])=>t.order!==k);
+  const ch=L.map((t,k)=>[t,k]).filter(([t,k])=>t.order!==k);m.remove();
   if(db){try{await Promise.all(ch.map(([t,k])=>db.doc('tasks/'+t.id).update({order:k})))}catch(e){if(!handleWriteErr(e))toast('บันทึกไม่สำเร็จ: '+(e.code||e.message||e))}}
   else{const o=new Map(L.map((t,k)=>[t.id,k]));tasks=tasks.map(t=>({...t,order:o.get(t.id)}));render()}
   if(ch.length)logAct('จัดลำดับงานหลัก',ch.length+' รายการ');m.remove()}}
 function calDay(d){const L=calItems.filter(o=>o.a<=d&&d<=o.b);
- const m=modal(`<h2>${dd(iso(d))} <small>· ${L.length} รายการ</small></h2>${L.map(o=>`<button type="button" class="owi" data-oi="${esc(o.t.id)}"${o.key?` data-ok="${o.key}"`:''}${o.i!=null?` data-os="${o.i}"`:''} style="border-left-color:${swatchColors(o.h,false).bg}">${o.sub?`<small>${esc(o.sub)} ›</small>`:''}<b>${esc(o.lab)}</b><small>${fr(iso(o.a),iso(o.b))} · ${stL(o.x)}</small>${chips(ownOf(o.x,o.t))}</button>`).join('')}<div class="ft"><span class="sp"></span><button class="ghost" id="cx">ปิด</button></div>`);
+ const m=modal(`<h2>${dd(iso(d))} <small>· ${L.length} รายการ</small></h2>${L.map(o=>`<button type="button" class="owi" data-oi="${esc(o.t.id)}"${o.key?` data-ok="${o.key}"`:''}${o.i!=null?` data-os="${o.i}"`:''} style="border-left-color:${swatchColors(o.h,false).bg}">${o.sub?`<small>${esc(o.sub)} ›</small>`:''}<b>${esc(o.lab)}</b><small>${fr(iso(o.a),iso(o.b))} · ${stL(o.x)}</small>${chips(eoO(o))}</button>`).join('')}<div class="ft"><span class="sp"></span><button class="ghost" id="cx">ปิด</button></div>`);
  m.querySelector('.md').addEventListener('click',e=>{const b=e.target.closest('[data-oi]');if(b){m.remove();b.dataset.ok?occInfo(b.dataset.oi,b.dataset.ok):openT(b.dataset.oi,b.dataset.os,e)}})}
 const OWK='teamboard.owSkip';
 function owSkipped(){try{return localStorage.getItem(OWK)===iso(Math.floor(now()))}catch(e){return false}}
@@ -1137,7 +1169,7 @@ function owAddSkip(){const md=[...document.querySelectorAll('.ov .md')].pop();if
  l.querySelector('input').onchange=e=>{try{if(e.target.checked)localStorage.setItem(OWK,iso(Math.floor(now())));else localStorage.removeItem(OWK)}catch(_){}}}
 function perList(){const out=[];sortT().forEach(t=>{if(t.hidden)return;const S=t.subs||[];(S.length?S.map((x,i)=>[x,i]):[[t,null]]).forEach(([x,i])=>{if(x.hidden)return;const p=perExp(x);if(p&&(p.k=='soon'||(p.k=='exp'&&p.d<=30)))out.push({t,x,i,p})})});return out.sort((a,b)=>(a.p.k=='exp'?-a.p.d:a.p.d)-(b.p.k=='exp'?-b.p.d:b.p.d))}
 function perTxt(p,x){return p.k=='exp'?`สิ้นสุดแล้วเมื่อ ${dd(x.end)} (${p.d} วันก่อน)`:`สิ้นสุด ${dd(x.end)} · เหลือ ${leftTxt(p.d)}`}
-function onWorking(){
+function owCollect(){
  const td=Math.floor(now()),inNow=x=>x.start&&n(x.start)<=td&&td<=n(x.end),items=[];
  const occurs=t=>{if(inNow(t))return true;if(!t.repeat||t.repeat=='none'||!t.start)return false;const s0=n(t.start),len=n(t.end)-s0;if(td<s0)return false;
   if(t.repeat=='weekly')return((td-s0)%7)<=len;
@@ -1152,22 +1184,58 @@ function onWorking(){
   else if(isRep(t))occMissed(t).forEach(o=>late.push({t,s:null,i:null,x:occObj(t,o),d:td-o.e}));
   else if(st(t)=='late')late.push({t,s:null,i:null,x:t,d:t.end?td-n(t.end):0})});
  late.sort((a,b)=>b.d-a.d);
- const grp=k=>{const g=items.filter(o=>st(o.x)==k);if(!g.length)return'';
-  return`<div class="owg"><h3 style="color:var(--s-${k})">${ST[k]} <i>${g.length}</i></h3>${g.map(o=>`<button type="button" class="owi" data-oi="${esc(o.t.id)}"${o.x._key?` data-ok="${o.x._key}"`:''}${o.i!=null?` data-os="${o.i}"`:''} style="border-left-color:${swatchColors(colorOf(o.t),false).bg}">${o.s?`<small>${esc(o.t.title)} ›</small><b>${esc(o.s.title)}</b>`:`<b>${esc(o.t.title)}</b>`}<small>${o.x.start?fr(o.x.start,o.x.end):''}${o.x._occ?' · '+RI(o.t)+' '+(o.x.status=='done'?'ทำรอบนี้แล้ว ✓':'ยังไม่ได้ติ๊กรอบนี้'):''}</small>${chips(ownOf(o.x,o.t))}</button>`).join('')}</div>`},lateH=late.length?`<div class="owg"><h3 style="color:var(--s-late)">⚠ เลยกำหนด <i>${late.length}</i></h3>${late.map(o=>`<button type="button" class="owi" data-oi="${esc(o.t.id)}"${o.x._key?` data-ok="${o.x._key}"`:''}${o.i!=null?` data-os="${o.i}"`:''} style="border-left-color:${swatchColors(colorOf(o.t),false).bg}">${o.s?`<small>${esc(o.t.title)} ›</small><b>${esc(o.s.title)}</b>`:`<b>${o.x._occ?RI(o.t)+' ':''}${esc(o.t.title)}</b>`}<small class="dl2">${o.d>0?'เลยมา '+o.d+' วัน':o.d==0&&o.x.end?'ครบกำหนดวันนี้ (ตั้งสถานะเลยกำหนด)':'ตั้งสถานะเป็นเลยกำหนด'}${o.x.end?' · ครบกำหนด '+dd(o.x.end):''}${o.x._occ?' · รอบที่ยังไม่ได้ติ๊ก':''}</small>${chips(ownOf(o.x,o.t))}</button>`).join('')}</div>`:'',body=['ok','est','none','active'].map(grp).join('');
  const soon=[];sortT().forEach(t=>{if(t.hidden)return;const S=t.subs||[],chk=(x,s,i)=>{if(isPer(x)||!x.start||!x.end||rawSt(x)=='done'||rawSt(x)=='none'||st(x)=='late')return;const d=n(x.end)-td;if(d>=0&&d<=7)soon.push({t,s,i,x,d})};
   if(S.length)S.forEach((s,i)=>{if(!s.hidden)chk(s,s,i)});else if(isRep(t)){if(rawSt(t)!='done'&&rawSt(t)!='none')occAll(t,td,td+8).forEach(o=>{const d=o.e-td;if(!o.done&&d>=0&&d<=7)soon.push({t,s:null,i:null,x:occObj(t,o),d})})}else chk(t,null,null)});
  soon.sort((a,b)=>a.d-b.d);
  const est=[];sortT().forEach(t=>{if(t.hidden)return;const S=t.subs||[];if(S.length)S.forEach((x,i)=>{if(!x.hidden&&estLate(x))est.push({t,s:x,i,x,d:td-n(x.end)})});else if(estLate(t))est.push({t,s:null,i:null,x:t,d:td-n(t.end)})});est.sort((a,b)=>b.d-a.d);
- const owB=(o,sm)=>`<button type="button" class="owi" data-oi="${esc(o.t.id)}"${o.i!=null?` data-os="${o.i}"`:''} style="border-left-color:${swatchColors(colorOf(o.t),false).bg}">${o.i!=null?`<small>${esc(o.t.title)} ›</small><b>${esc(o.x.title)}</b>`:`<b>${esc(o.t.title)}</b>`}<small class="dl2">${sm}</small>${chips(ownOf(o.x,o.t))}</button>`;
- const estH=est.length?`<div class="owg"><h3 style="color:var(--s-estl)">🟡 เลยวันประมาณการ — ต้องอัปเดตวันที่ <i>${est.length}</i></h3>${est.map(o=>owB(o,`ประมาณการไว้ ${fr(o.x.start,o.x.end)} · ผ่านมา ${o.d} วัน`)).join('')}</div>`:'';
- const pl=perList(),perH=pl.length?`<div class="owg"><h3 style="color:var(--s-late)">📆 ช่วงเวลาใกล้สิ้นสุด <i>${pl.length}</i></h3>${pl.map(o=>owB(o,perTxt(o.p,o.x))).join('')}</div>`:'';
- const soonH=soon.length?`<div class="owg owsoon"><h3 style="color:var(--s-none)">⏰ ครบกำหนดภายใน 7 วัน <i>${soon.length}</i></h3>${soon.map(o=>`<button type="button" class="owi" data-oi="${esc(o.t.id)}"${o.x._key?` data-ok="${o.x._key}"`:''}${o.i!=null?` data-os="${o.i}"`:''} style="border-left-color:${swatchColors(colorOf(o.t),false).bg}">${o.s?`<small>${esc(o.t.title)} ›</small><b>${esc(o.s.title)}</b>`:`<b>${esc(o.t.title)}</b>`}<small class="dl2">${o.d==0?'ครบกำหนดวันนี้':'อีก '+o.d+' วัน'} · ${dd(o.x.end)}</small>${chips(ownOf(o.x,o.t))}</button>`).join('')}</div>`:'';
- const m=modal(`<h2>⏳ On Working <small>· ${dd(iso(td))}</small></h2><p class="hint">งานที่ช่วงเวลาครอบคลุมวันนี้ (ตามเส้นเวลาปัจจุบัน) รวม ${items.length} งาน + เลยกำหนด ${late.length} งาน${est.length?' + เลยวันประมาณการ '+est.length+' งาน':''} แบ่งตามสถานะ และงานที่ใกล้ครบกำหนด กดที่งานเพื่อดูรายละเอียด</p>${lateH}${estH}${perH}${soonH}${body}${!items.length&&!soon.length&&!late.length&&!est.length&&!pl.length?'<p class="mut">วันนี้ไม่มีงานที่อยู่ในช่วงเวลา</p>':''}<div class="ft"><span class="sp"></span><button class="ghost" id="cx">ปิด</button></div>`);
- m.querySelector('.md').addEventListener('click',e=>{const b=e.target.closest('[data-oi]');if(b){m.remove();b.dataset.ok?occInfo(b.dataset.oi,b.dataset.ok):openT(b.dataset.oi,b.dataset.os,e)}})}
+ const pl=perList();return{td,items,late,soon,est,pl}}
+let owWho=(()=>{try{return localStorage.getItem('teamboard.owWho')||''}catch(e){return''}})();
+function onWorking(){let only='';const WD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+ const GR=[['late','⚠','เลยกำหนด','--s-late'],['est','🟡','ต้องอัปเดตวันที่','--s-estl'],['soon','⏰','ใกล้ครบกำหนด','--s-none'],['now','▶','กำลังทำวันนี้','--s-active'],['per','📆','ช่วงเวลาใกล้สิ้นสุด','--s-late']];
+ const av=nm=>{const c=chatCol(nm);return`<span class="owa" style="background:${c};color:${textForHex(/^#/.test(c)?c:'#555555')}" title="${esc(nm)}">${esc([...String(nm).replace(/^[เแโใไ]+/,'')][0]||'?')}</span>`};
+ const who=()=>owWho=='__me'?meName:owWho,okWho=o=>{const w=who();return!owWho||(w&&eoO(o).includes(w))};
+ const data=()=>{const D0=owCollect(),f=a=>a.filter(okWho);return{td:D0.td,G:{late:f(D0.late),est:f(D0.est),soon:f(D0.soon),now:f(D0.items),per:f(D0.pl)},all:D0}};
+ const badge=(k,o)=>k=='late'?['เลย '+o.d+' วัน','late']:k=='est'?['เลยประมาณการ '+o.d+' วัน','estl']:k=='soon'?[o.d==0?'ครบวันนี้':'อีก '+o.d+' วัน','soon']:k=='per'?[perBadge?String(perTxt(o.p,o.x)).split('·').pop().trim():'','per']:[ST[st(o.x)],st(o.x)];
+ const sub=(k,o)=>k=='late'?'ครบกำหนด '+dd(o.x.end):k=='est'?'ประมาณการไว้ '+fr(o.x.start,o.x.end):k=='soon'?'ครบกำหนด '+dd(o.x.end):k=='per'?perTxt(o.p,o.x):(o.x.start?fr(o.x.start,o.x.end):'')+(o.x._occ?' · '+(o.x.status=='done'?'ทำรอบนี้แล้ว ✓':'ยังไม่ได้ติ๊กรอบนี้'):'');
+ const card=(k,o)=>{const x=o.x,ttl=o.i!=null?x.title:o.t.title,par=o.i!=null?o.t.title:'',[bt,bc]=badge(k,o),occ=!!x._occ,per=k=='per',ow=eoO(o);
+  const ref=`data-oi="${esc(o.t.id)}"${x._key?` data-ok="${esc(x._key)}"`:''}${o.i!=null?` data-os="${o.i}"`:''}`;
+  const acts=canW?`<span class="owq">${per?'':`<button type="button" class="ghost" data-qd ${ref} title="ทำเสร็จแล้ว">✓</button>`}${per||occ?'':`<button type="button" class="ghost" data-qs ${ref} title="เลื่อนวันสิ้นสุด">📅</button>`}${occ?'':`<button type="button" class="ghost" data-qe ${ref} title="แก้ไข">✎</button>`}</span>`:'';
+  return`<div class="owc" style="--c:${swatchColors(colorOf(o.t),false).bg}"><button type="button" class="owm" data-go ${ref}><span class="owt"><b>${occ?RI(o.t)+' ':''}${esc(ttl)}</b>${par?`<small>${esc(par)}</small>`:''}</span><span class="owd">${esc(sub(k,o))}</span></button>${bt?`<span class="owb ${bc}">${esc(bt)}</span>`:''}<span class="owas">${ow.slice(0,3).map(av).join('')}${ow.length>3?`<span class="owa more">+${ow.length-3}</span>`:''}</span>${acts}</div>`};
+ const hr=new Date().getHours(),greet=hr<12?'สวัสดีตอนเช้า':hr<17?'สวัสดีตอนบ่าย':'สวัสดีตอนเย็น';
+ const m=modal(`<div class="owhd"><div class="owic" aria-hidden="true">⏳</div><div><h2>On Working</h2><small id="owSub"></small></div><span class="sp"></span>${canW&&db?'<button type="button" class="ghost owhb" id="owChat" title="ส่งสรุปงานวันนี้เข้าแชททีม">📤 ส่งเข้า Chat</button>':''}<button type="button" class="ghost owhb" id="owCopy" title="คัดลอกสรุปไปวางที่อื่น เช่น LINE">📋 คัดลอก</button><button class="ghost chcx" id="cx" title="ปิด" aria-label="ปิด">✕</button></div><div id="owTop"></div><div id="owBody" class="owbody"></div>`);
+ m.querySelector('.md').classList.add('owmd');const q=x=>m.querySelector(x);
+ const draw=()=>{if(!m.isConnected)return;const{td,G}=data(),tot=GR.reduce((a,[k])=>a+G[k].length,0),w=who();
+  q('#owSub').textContent=`${greet} · วัน${WD[new Date(td*D).getUTCDay()]}ที่ ${dd(iso(td))}`;
+  const ppl=orderedPeople().filter(p=>owCollectHas(p));
+  q('#owTop').innerHTML=`<div class="owtl">${GR.map(([k,ic,lb,c])=>`<button type="button" class="owtile${only==k?' on':''}${G[k].length?'':' zero'}" data-tile="${k}" style="--tc:var(${c})"><b>${G[k].length}</b><span>${ic} ${lb}</span></button>`).join('')}</div>
+   <div class="owpp"><button type="button" class="${!owWho?'on':''}" data-who="">ทั้งหมด</button><button type="button" class="${owWho=='__me'?'on':''}" data-who="__me" title="งานที่ชื่อคุณเป็นผู้รับผิดชอบ">👤 ของฉัน${owWho=='__me'&&meName?' ('+esc(meName)+')':''}</button>${ppl.map(p=>`<button type="button" class="${owWho==p?'on':''}" data-who="${esc(p)}">${av(p)}${esc(p)}</button>`).join('')}</div>
+   ${owWho=='__me'&&!meName?`<div class="owme">เลือกชื่อของคุณก่อน: <select id="owMe"><option value="">— เลือกชื่อ —</option>${orderedPeople().map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select></div>`:''}`;
+  const show=GR.filter(([k])=>!only||only==k);
+  q('#owBody').innerHTML=show.filter(([k])=>G[k].length).map(([k,ic,lb,c])=>`<section class="owg2" id="owg-${k}"><h3 style="color:var(${c})">${ic} ${lb} <i>${G[k].length}</i></h3>${G[k].map(o=>card(k,o)).join('')}</section>`).join('')||`<div class="owemp"><div>🎉</div>${only?'ไม่มีงานในกลุ่มนี้':owWho?'ไม่มีงานที่ต้องดูแลวันนี้สำหรับ '+esc(w||'คุณ'):'วันนี้ไม่มีงานที่ต้องติดตาม'}</div>`};
+ const owCollectHas=p=>{const A=owCollect();return[A.late,A.est,A.soon,A.items,A.pl].some(a=>a.some(o=>eoO(o).includes(p)))};
+ draw();const later=()=>setTimeout(draw,350);
+ const summary=()=>{const{td,G}=data(),w=who(),L=[`⏳ On Working · ${dd(iso(td))}${owWho&&w?' · '+w:''}`];
+  GR.forEach(([k,ic,lb])=>{if(!G[k].length)return;L.push('',`${ic} ${lb} ${G[k].length} งาน`);G[k].slice(0,15).forEach(o=>{const x=o.x,t=o.i!=null?x.title+' ('+o.t.title+')':o.t.title,[bt]=badge(k,o),ow=eoO(o);L.push(`• ${t}${bt?' – '+bt:''}${ow.length?' · '+ow.join(', '):''}`)});if(G[k].length>15)L.push(`… และอีก ${G[k].length-15} งาน`)});
+  if(L.length==1)L.push('วันนี้ไม่มีงานที่ต้องติดตาม 🎉');let t=L.join('\n');if(t.length>1990)t=t.slice(0,1985)+'\n…';return t};
+ if(q('#owCopy'))q('#owCopy').onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);toast('📋 คัดลอกสรุปแล้ว วางใน LINE หรือที่อื่นได้เลย')}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}ta.remove();toast(ok?'📋 คัดลอกสรุปแล้ว':'คัดลอกไม่ได้ในเบราว์เซอร์นี้')}};
+ if(q('#owChat'))q('#owChat').onclick=async()=>{const b=q('#owChat');if(!(await askConfirm('ส่งสรุปงานวันนี้เข้า Chat ของทีม?')))return;b.disabled=true;const rec={ts:Date.now(),uid:myId||'',text:summary()};if(myName)rec.name=myName;try{await db.collection('chat').doc().set(rec);toast('📤 ส่งสรุปเข้า Chat แล้ว')}catch(e){if(!handleWriteErr(e))toast('ส่งไม่สำเร็จ: '+(e.code||e.message||e))}finally{b.disabled=false}};
+ const shiftEnd=async(id,si,days,abs)=>{const t=tasks.find(x=>x.id==id);if(!t)return;const isS=si!=null&&si!=='',x=isS?(t.subs||[])[+si]:t;if(!x)return;const td=tdN(),base=Math.max(x.end?n(x.end):td,td),ne=abs?n(abs):base+days;if(!(ne>=0))return;const ns=x.start&&n(x.start)>ne?iso(ne):x.start||iso(Math.min(td,ne)),nE=iso(ne);
+  logAct('เลื่อนวันสิ้นสุด',isS?x.title+' ('+t.title+')':t.title,(x.end?dd(x.end):'-')+' → '+dd(nE),t.id);if(isS)await patchSub(id,+si,y=>({...y,start:ns,end:nE}));else await patch(id,{start:ns,end:nE});toast('📅 เลื่อนวันสิ้นสุดเป็น '+dd(nE));later()};
+ m.querySelector('.md').addEventListener('click',async e=>{const B=e.target.closest('button');if(!B)return;const d=B.dataset;
+  if('tile' in d){only=only==d.tile?'':d.tile;draw();return}
+  if('who' in d){owWho=d.who;try{localStorage.setItem('teamboard.owWho',owWho)}catch(e2){}draw();return}
+  const si=d.os!=null?d.os:'';
+  if('go' in d){m.remove();d.ok?occInfo(d.oi,d.ok):openT(d.oi,d.os,e);return}
+  if('qe' in d){m.remove();edit(d.oi,d.os!=null?+d.os:undefined);return}
+  if('qd' in d){B.disabled=true;const t=tasks.find(x=>x.id==d.oi);if(d.ok&&t){await setOcc(t,d.ok,{done:true});logAct('ติ๊กทำรอบแล้ว',t.title+' ('+dd(d.ok)+')','',t.id)}else await kbMove(d.oi,si,'done');toast('✓ ทำเสร็จแล้ว');later();return}
+  if('qs' in d){const c=B.closest('.owc'),ex=c.querySelector('.owsh');document.querySelectorAll('.owsh').forEach(z=>z.remove());if(ex)return;
+   const p=document.createElement('div');p.className='owsh';p.innerHTML=`<span>เลื่อนวันสิ้นสุด:</span><button type="button" class="ghost" data-sh="1">+1 วัน</button><button type="button" class="ghost" data-sh="3">+3 วัน</button><button type="button" class="ghost" data-sh="7">+1 สัปดาห์</button><input type="date" aria-label="เลือกวันสิ้นสุดใหม่"><button type="button" class="pri" data-sh="d">ตกลง</button>`;c.appendChild(p);
+   p.onclick=async ev=>{const sb=ev.target.closest('[data-sh]');if(!sb)return;ev.stopPropagation();const v=sb.dataset.sh;if(v=='d'){const iv=p.querySelector('input').value;if(!iv){p.querySelector('input').focus();return}await shiftEnd(d.oi,si,0,iv)}else await shiftEnd(d.oi,si,+v);p.remove()};return}});
+ m.querySelector('.md').addEventListener('change',e=>{if(e.target.id=='owMe'){meName=e.target.value;savePrefs();draw()}})}
 function hide(id,si){const t=tasks.find(x=>x.id==id);if(!t)return;
  if(si!=null&&si!==''){const x=t.subs[+si];if(x)logAct(x.hidden?'เลิกซ่อนงานย่อย':'ซ่อนงานย่อย',x.title+' ('+t.title+')','',id);patchSub(id,+si,y=>({...y,hidden:!y.hidden}))}else{logAct(t.hidden?'นำกลับจากคลัง':'เก็บเข้าคลัง',t.title,'',id);toast(t.hidden?'นำ “'+t.title+'” กลับจากคลังแล้ว':'🗄 เก็บ “'+t.title+'” เข้าคลังแล้ว — ดูได้ที่ ⚙️ จัดการ › 🗄 คลังงาน (กด ↩ เพื่อย้อนกลับ)');patch(id,{hidden:!t.hidden})}}
 function pick(sel,roster,empty){const el=document.createElement('div');el.className='pk';const S=new Set(sel);
- const draw=()=>{const all=[...new Set([...roster(),...S])];el.innerHTML=all.map(x=>{const pc=PCOLORS[x],on=S.has(x),sty=pc?(on?`background:${pc};border-color:${pc};color:var(--fg)`:`border-color:${pc};color:var(--fg)`):'';return`<button type="button" class="${on?'on':''}" data-n="${esc(x)}"${sty?` style="${sty}"`:''}>${esc(x)}</button>`}).join('')||`<span class="mut">${empty||'ยังไม่มีรายชื่อ พิมพ์แล้วกด “เพิ่ม” ได้เลย'}</span>`};
+ const draw=()=>{const all=[...new Set([...roster(),...S])];el.innerHTML=all.map(x=>{const pc=PCOLORS[x],on=S.has(x),sty=pc?(on?`background:${pc};border-color:${pc};color:${textForHex(pc)}`:`border-color:${pc};color:var(--fg)`):'';return`<button type="button" class="${on?'on':''}" data-n="${esc(x)}"${sty?` style="${sty}"`:''}>${esc(x)}</button>`}).join('')||`<span class="mut">${empty||'ยังไม่มีรายชื่อ พิมพ์แล้วกด “เพิ่ม” ได้เลย'}</span>`};
  el.onclick=e=>{const b=e.target.closest('[data-n]');if(b){const v=b.dataset.n;S.has(v)?S.delete(v):S.add(v);draw()}};
  draw();return{el,draw,get:()=>[...S],add:v=>{S.add(v);draw()}}}
 function roster(title,hint,list,save,kind,colorable){
@@ -1209,7 +1277,7 @@ function tplEdit(tp,after){const m=modal(`<h2>${tp.id?'แก้ไขแม่�
  q('#tpa').onclick=()=>{rd();S.push({title:'',days:1,gap:0});draw();const l=q('#tps').lastElementChild;if(l)l.querySelector('.tt1').focus()};
  q('#tps').onclick=e=>{const u=e.target.closest('[data-tu]'),x=e.target.closest('[data-tx]');if(!u&&!x)return;rd();if(u){const i=+u.dataset.tu;[S[i-1],S[i]]=[S[i],S[i-1]]}else S.splice(+x.dataset.tx,1);draw()};
  q('#tsv').onclick=async()=>{rd();const name=q('#tnm').value.trim(),steps=S.filter(x=>x.title.trim()).map(x=>{const o={title:x.title.trim(),days:Math.max(1,x.days),gap:x.gap};if(x.kind=='period')o.kind='period';return o});if(!name)return toast('กรุณาตั้งชื่อแม่แบบ');if(!steps.length)return toast('ต้องมีอย่างน้อย 1 ขั้นตอน');
-  const L=getTpls().map(x=>({...x})),rec={id:tp.id||('t'+Date.now().toString(36)),name,steps},i=L.findIndex(x=>x.id==rec.id);if(i>=0)L[i]=rec;else L.push(rec);await saveTpls(L);logAct(i>=0?'แก้ไขแม่แบบ':'เพิ่มแม่แบบ',name,steps.length+' ขั้นตอน');toast('💾 บันทึกแม่แบบ “'+name+'” แล้ว');m.remove();if(after)after()}}
+  const L=getTpls().map(x=>({...x})),rec={id:tp.id||('t'+Date.now().toString(36)),name,steps},i=L.findIndex(x=>x.id==rec.id);if(i>=0)L[i]=rec;else L.push(rec);m.remove();await saveTpls(L);logAct(i>=0?'แก้ไขแม่แบบ':'เพิ่มแม่แบบ',name,steps.length+' ขั้นตอน');toast('💾 บันทึกแม่แบบ “'+name+'” แล้ว');m.remove();if(after)after()}}
 function archiveUI(){const sel=new Set();
  const m=modal(`<h2>🗄 จัดการคลังงาน</h2><p class="hint">งานในคลังและงานย่อยที่ซ่อนจะไม่แสดงในทุกมุมมองและไม่ถูกนับในสรุป (ข้อมูลยังอยู่ครบ) · ติ๊กเลือกหลายงานเพื่อนำกลับหรือลบพร้อมกันได้</p><div class="arbar"><input id="arq" placeholder="🔍 ค้นหาในคลัง…" autocomplete="off"><select id="ars" aria-label="เรียงตาม"><option value="order">เรียงตามลำดับงาน</option><option value="end">วันสิ้นสุดล่าสุดก่อน</option><option value="title">ชื่อ ก–ฮ</option></select></div><div id="arb" class="arbar arsel" hidden><b id="arn"></b><span class="sp"></span>${canW?'<button type="button" class="pri" id="arRs">↩ นำกลับที่เลือก</button><button type="button" class="del" id="arDl">🗑 ลบที่เลือก</button>':''}<button type="button" class="ghost" id="arCl">ยกเลิกการเลือก</button></div><div id="arl"></div><div class="ft"><span class="sp"></span><button class="ghost" id="cx">ปิด</button></div>`);
  const q=x=>m.querySelector(x),endOf=t=>{const S=t.subs||[];return(S.length?S.map(y=>y.end).filter(Boolean).sort().pop():t.end)||''};
@@ -1239,10 +1307,36 @@ function archiveUI(){const sel=new Set();
 const STK=[['รับทราบ/ตอบรับ',['👍','👌','🙏','🙌','👏','🤝','✅','💯','💪','👀','👋','🤙','✌️','👆']],['อารมณ์',['😊','😁','😂','🤣','😅','😆','😉','😍','🥰','😘','😎','🤩','🤔','🤗','😮','😳','🙄','😏','😢','😭','😱','😴','🥺','🥳','😤','😡','🤯','🫡']],['ฉลอง/กำลังใจ',['🎉','🎊','🎂','🎁','🔥','⭐','🌟','🏆','🥇','❤️','💖','💐','🚀','✨']],['งาน/เอกสาร',['📌','📅','⏰','⏳','📝','📄','📁','📊','📈','📉','📎','✏️','💼','💻','📞','📧','🔍','💡','📢','🔔']],['สถานะ/เตือน',['⚠️','❗','❓','⛔','🚫','❌','✔️','🆗','🆕','🔴','🟡','🟢']],['อาหาร/พักผ่อน',['☕','🧋','🍵','🍰','🍕','🍜','🍱','🍚','🍺','🍉','🍩','🍪']]];
 const STKR='teamboard.stkRecent',stkRecent=()=>{try{const v=JSON.parse(localStorage.getItem(STKR)||'[]');return Array.isArray(v)?v.filter(x=>typeof x=='string').slice(0,14):[]}catch(e){return[]}},stkUse=e=>{try{localStorage.setItem(STKR,JSON.stringify([e,...stkRecent().filter(x=>x!==e)].slice(0,14)))}catch(e2){}};
 const emoOnly=t=>{if(!t||t.length>40)return 0;try{if(t.replace(/\p{Extended_Pictographic}|\p{Emoji_Modifier}|[\u{1F1E6}-\u{1F1FF}‍️⃣\s]/gu,''))return 0;const n=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(t.replace(/\s/g,''))].length:[...t.replace(/\s/g,'')].length;return n<=3?n:0}catch(e){return 0}};
+let assetsNS=null,chatCfg={imgDays:15},chatCfgOk=true,chatPurged=false;const CHAT_IMG_MAX=6;
+const chatImgSrc=id=>'/_blob/'+encodeURIComponent(id);
+const chatSum=x=>x.text?x.text.replace(/\s+/g,' '):x.sticker||(x.imgs&&x.imgs.length?`🖼 รูปภาพ ${x.imgs.length} รูป`:x.imgGone?'🖼 รูปภาพ (หมดอายุแล้ว)':'');
+const chatImgLeft=x=>{const d=chatCfg.imgDays;if(!d||x.pin||!x.imgs||!x.imgs.length)return null;return Math.ceil((x.ts+d*864e5-Date.now())/864e5)};
+async function chatShrink(file){const keep=file.type=='image/gif'&&file.size<8e6;
+ let bmp;try{bmp=await createImageBitmap(file)}catch(e){bmp=await new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{ok(im)};im.onerror=()=>no(new Error('อ่านไฟล์รูปไม่ได้'));im.src=u})}
+ const w0=bmp.width||bmp.naturalWidth,h0=bmp.height||bmp.naturalHeight,M=1920,sc=Math.min(1,M/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*sc)),h=Math.max(1,Math.round(h0*sc));
+ if(keep||(sc==1&&file.size<450e3&&/^image\/(png|jpeg|webp)$/.test(file.type)))return{blob:file,w:w0,h:h0};
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');if(!/png|webp|gif/.test(file.type)){cx.fillStyle='#fff';cx.fillRect(0,0,w,h)}cx.drawImage(bmp,0,0,w,h);
+ const tb=(t,q)=>new Promise(r=>cv.toBlob(r,t,q));let b=await tb('image/webp',.88);if(!b||b.type!='image/webp'){cx.globalCompositeOperation='destination-over';cx.fillStyle='#fff';cx.fillRect(0,0,w,h);b=await tb('image/jpeg',.88)}
+ if(!b)throw new Error('ย่อรูปไม่สำเร็จ');return{blob:b.size<file.size||sc<1?b:file,w,h}}
+async function chatPurge(){if(chatPurged||!assetsNS||!rawDb||!canW||!chatCfgOk)return;chatPurged=true;const d=chatCfg.imgDays;if(!d)return;const lim=Date.now()-d*864e5;
+ let rows=[];try{const sn=await rawDb.collection('chat').orderBy('ts','asc').limit(300).get();rows=sn.docs.map(x=>({id:x.id,...x.data()}))}catch(e){}
+ const seen=new Set(rows.map(r=>r.id));chatMsgs.forEach(m=>{if(!seen.has(m.id))rows.push(m)});
+ for(const m of rows.filter(m=>Array.isArray(m.imgs)&&m.imgs.length&&!m.pin&&m.ts<lim).slice(0,25)){
+  try{await rawDb.doc('chat/'+m.id).update({imgs:[],imgGone:m.imgs.length});for(const im of m.imgs)if(im&&im.id){try{await assetsNS.delete(im.id)}catch(e){}}}catch(e){}}}
+function chatViewer(list,i){let k=i;const m=modal(`<div class="chvw"><img id="cvI" alt="รูปที่แนบ"><div class="chvb"><span id="cvN"></span><span class="sp"></span><button type="button" class="ghost" id="cvP" aria-label="รูปก่อนหน้า">‹</button><button type="button" class="ghost" id="cvX" aria-label="รูปถัดไป">›</button><button type="button" class="ghost" id="cvD">⬇ ดาวน์โหลด</button><button type="button" class="ghost" id="cx">ปิด</button></div></div>`);
+ m.querySelector('.md').classList.add('chvmd');const q=x=>m.querySelector(x),show=()=>{q('#cvI').src=chatImgSrc(list[k].id);q('#cvN').textContent=list.length>1?`รูปที่ ${k+1} / ${list.length}`:'';q('#cvP').hidden=q('#cvX').hidden=list.length<2};show();
+ q('#cvP').onclick=()=>{k=(k-1+list.length)%list.length;show()};q('#cvX').onclick=()=>{k=(k+1)%list.length;show()};
+ m.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')q('#cvP').click();else if(e.key=='ArrowRight')q('#cvX').click();else if(e.key=='Escape')m.remove()});q('#cx').focus();
+ q('#cvD').onclick=async()=>{try{const r=await fetch(chatImgSrc(list[k].id));if(!r.ok)throw new Error('รูปนี้ถูกลบไปแล้ว');const b=await r.blob(),ext=(b.type.split('/')[1]||'png').replace('jpeg','jpg'),fn=`chat-image-${k+1}.${ext}`,dl=await getDL();if(dl)await dl.save({filename:fn,data:b});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click()}}catch(e){toast('ดาวน์โหลดไม่สำเร็จ: '+(e.message||e))}}}
 let chatMsgs=[],chatProfs={},chatRedraw=null,myName='';const CHK='teamboard.chatSeen';
 const chatSeen=()=>{try{return+localStorage.getItem(CHK)||0}catch(e){return 0}};
 const chatMark=()=>{try{const last=chatMsgs.reduce((a,m)=>Math.max(a,m.ts||0),0);if(last)localStorage.setItem(CHK,String(last))}catch(e){}chatBadge()};
-function chatBadge(){const b=$('#chN');if(!b)return;const s=chatSeen(),k=chatMsgs.filter(m=>m.ts>s&&m.uid!==myId).length;b.hidden=!k;b.textContent=k>99?'99+':String(k)}
+function chatBadge(){const b=$('#chN');if(!b)return;const s=chatSeen(),k=chatMsgs.filter(m=>m.ts>s&&m.uid!==myId).length,was=+b.dataset.k||0;b.hidden=!k;b.textContent=k>99?'99+':String(k);b.dataset.k=k;$('#chBtn').classList.toggle('unr',!!k);$('#chBtn').title=k?`มีข้อความใหม่ ${k} ข้อความ`:'ฝากข้อความ / เตือนความจำของทีม';if(k>was){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
+let chatKnown=null;function chatNotify(){const ids=new Set(chatMsgs.map(m=>m.id));if(chatKnown===null){chatKnown=ids;return}
+ const nw=chatMsgs.filter(m=>!chatKnown.has(m.id)&&m.uid!==myId&&m.ts>chatSeen()).sort((a,b)=>a.ts-b.ts);chatKnown=ids;if(!nw.length||document.querySelector('.chmd'))return;
+ const x=nw[nw.length-1],nm=chatWho(x),body=chatSum(x);let w=document.getElementById('chNt');if(w)w.remove();
+ w=document.createElement('button');w.type='button';w.id='chNt';w.className='chnt';w.innerHTML=`<span class="chnti">💬</span><span class="chntb"><b>${esc(nm)}${nw.length>1?` <small>และอีก ${nw.length-1} ข้อความ</small>`:''}</b><span>${esc(body.slice(0,120))}</span></span><span class="chntx" aria-label="ปิด">✕</span>`;
+ w.onclick=e=>{w.remove();if(!e.target.closest('.chntx'))chatUI()};document.body.appendChild(w);setTimeout(()=>{if(w.isConnected)w.classList.add('out');setTimeout(()=>w.remove(),400)},8000)}
 async function chatNames(){if(!userNS)return;const ids=[...new Set(chatMsgs.map(m=>m.uid).filter(Boolean))].filter(id=>!chatProfs[id]);if(!ids.length)return;try{Object.assign(chatProfs,await userNS.profiles(ids)||{})}catch(e){}}
 const chatWho=m=>(chatProfs[m.uid]&&chatProfs[m.uid].name)||m.name||'ไม่ทราบชื่อ';
 const chatCol=nm=>PCOLORS[nm]||`hsl(${hue(nm)} 45% 45%)`;
@@ -1251,31 +1345,49 @@ const chatHM=ts=>{try{return new Date(ts).toLocaleTimeString('th-TH',{hour:'2-di
 const chatDay=ts=>{const d=tsDay(ts),td=tdN();return d==td?'วันนี้':d==td-1?'เมื่อวาน':dd(iso(d))};
 function chatUI(){
  const send_ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>';
- const m=modal(`<div class="chhd"><div class="chic" aria-hidden="true">💬</div><div><h2>Chat</h2><small id="chSub">ฝากข้อความ / เตือนความจำของทีม</small></div><span class="sp"></span><button class="ghost chcx" id="cx" title="ปิด" aria-label="ปิด">✕</button></div><div id="chPin"></div><div id="chL" class="chl" aria-live="polite"></div>${canW?`<div id="chK" class="chk" hidden><div class="chkt"><span id="chKh"></span><span class="sp"></span>${STK.map(([g,a],i)=>`<button type="button" class="ghost" data-sg="${i}" title="${g}">${a[0]}</button>`).join('')}</div><div id="chKr"></div>${STK.map(([g,a],i)=>`<div class="chkg" id="chKg${i}">${g}</div><div class="chkl">${a.map(e=>`<button type="button" data-st="${e}">${e}</button>`).join('')}</div>`).join('')}</div><div class="chc"><button type="button" id="chE" title="สติ๊กเกอร์" aria-label="เปิดสติ๊กเกอร์" aria-expanded="false">😊</button><textarea id="chT" rows="1" maxlength="2000" placeholder="พิมพ์ข้อความที่จะฝากไว้…"></textarea><button type="button" class="pri" id="chS" disabled title="ส่ง (Enter)">${send_ic}<span>ส่ง</span></button></div>`:'<p class="hint chro">คุณดูข้อความได้อย่างเดียว</p>'}<div class="chft"><span>Enter = ส่ง · Shift+Enter = ขึ้นบรรทัดใหม่ · กด 📌 เพื่อปักหมุดเรื่องสำคัญไว้ด้านบน</span></div>`);
+ const m=modal(`<div class="chhd"><div class="chic" aria-hidden="true">💬</div><div><h2>Chat</h2><small id="chSub">ฝากข้อความ / เตือนความจำของทีม</small></div><span class="sp"></span><button class="ghost chcx" id="cx" title="ปิด" aria-label="ปิด">✕</button></div><div id="chPin"></div><div id="chL" class="chl" aria-live="polite"></div>${canW?`<div id="chK" class="chk" hidden><div class="chkt"><span id="chKh"></span></div><div id="chKr"></div>${STK.map(([g,a],i)=>`<div class="chkg" id="chKg${i}">${g}</div><div class="chkl">${a.map(e=>`<button type="button" data-st="${e}">${e}</button>`).join('')}</div>`).join('')}</div><div id="chA" class="cha2" hidden></div><div class="chnote">ℹ️ หมายเหตุ: รูปที่แนบจะถูกลบอัตโนมัติใน 15 วัน</div><div class="chc"><button type="button" id="chE" class="chib" title="สติ๊กเกอร์" aria-label="เปิดสติ๊กเกอร์" aria-expanded="false">😊</button><button type="button" id="chF" class="chib" title="แนบรูป (หรือวางภาพแคปด้วย Ctrl+V)" aria-label="แนบรูป">📎</button><button type="button" id="chC" class="chib" title="แคปหน้าบอร์ดแล้วแนบ" aria-label="แคปหน้าบอร์ด">📸</button><input type="file" id="chFi" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden><textarea id="chT" rows="1" maxlength="2000" placeholder="พิมพ์ข้อความที่จะฝากไว้…"></textarea><button type="button" class="pri" id="chS" disabled title="ส่ง (Enter)">${send_ic}<span>ส่ง</span></button></div>`:'<p class="hint chro">คุณดูข้อความได้อย่างเดียว</p>'}<div class="chft"><span>Enter = ส่ง · Shift+Enter = ขึ้นบรรทัดใหม่ · วางภาพแคปด้วย Ctrl+V · กด 📌 เพื่อปักหมุดเรื่องสำคัญไว้ด้านบน</span></div>`);
  m.querySelector('.md').classList.add('chmd');
  const q=x=>m.querySelector(x),row=(x,cont)=>{const nm=chatWho(x),c=chatCol(nm),mine=x.uid&&x.uid===myId,full=chatTime(x.ts);
   const acts=`<span class="chx">${canW&&db?`<button type="button" class="ghost" data-cp="${esc(x.id)}" title="${x.pin?'เลิกปักหมุด':'ปักหมุดไว้ด้านบน'}">📌</button>`:''}${(mine||!x.uid)&&canW?`<button type="button" class="ghost del" data-cd="${esc(x.id)}" title="ลบข้อความนี้">🗑</button>`:''}</span>`;
-  return`<div class="chm${mine?' me':''}${cont?' cont':''}${x.pin?' pin':''}" data-cm="${esc(x.id)}"><span class="cha" style="background:${c};color:${textForHex(/^#/.test(c)?c:'#555555')}" title="${esc(nm)}">${esc([...String(nm).replace(/^[เแโใไ]+/,'')][0]||'?')}</span><div class="chb">${!mine&&!cont?`<div class="chh">${esc(nm)}</div>`:''}<div class="chw"><div class="chbl${(x.sticker&&!x.text)||(!x.sticker&&emoOnly(x.text))?' stk':''}">${x.sticker?`<div class="chst" role="img" aria-label="สติ๊กเกอร์">${esc(x.sticker)}</div>`:''}${x.text?(emoOnly(x.text)&&!x.sticker?`<div class="chst" role="img" aria-label="สติ๊กเกอร์">${esc(x.text.trim())}</div>`:`<div class="cht">${esc(x.text).replace(/\n/g,'<br>')}</div>`):''}</div><div class="chmt">${x.pin?'<span class="chp">📌</span>':''}<span title="${esc(full)}">${esc(chatHM(x.ts))}</span></div>${acts}</div></div></div>`};
+  return`<div class="chm${mine?' me':''}${cont?' cont':''}${x.pin?' pin':''}" data-cm="${esc(x.id)}"><span class="cha" style="background:${c};color:${textForHex(/^#/.test(c)?c:'#555555')}" title="${esc(nm)}">${esc([...String(nm).replace(/^[เแโใไ]+/,'')][0]||'?')}</span><div class="chb">${!mine&&!cont?`<div class="chh">${esc(nm)}</div>`:''}<div class="chw"><div class="chbl${(x.sticker&&!x.text)||(!x.sticker&&emoOnly(x.text))?' stk':''}${x.imgs&&x.imgs.length?' himg':''}">${x.imgs&&x.imgs.length?`<div class="chim n${Math.min(x.imgs.length,4)}">${x.imgs.map((im,i)=>`<button type="button" class="chimg" data-iv="${esc(x.id)}" data-ii="${i}" aria-label="ดูรูปที่ ${i+1}"><img src="${chatImgSrc(im.id)}" loading="lazy" alt="รูปที่แนบ"${im.w&&im.h?` width="${+im.w}" height="${+im.h}"`:''}></button>`).join('')}</div>${(()=>{const l=chatImgLeft(x);return l!=null&&l<=3?`<div class="chexp">🕒 รูปจะถูกลบ${l<=1?'ภายในวันนี้–พรุ่งนี้':`ใน ${l} วัน`} · ดาวน์โหลดหรือปักหมุดไว้ถ้าต้องการเก็บ</div>`:''})()}`:''}${x.imgGone?`<div class="chgone">🖼 รูป ${+x.imgGone} รูปหมดอายุและถูกลบแล้ว</div>`:''}${x.sticker?`<div class="chst" role="img" aria-label="สติ๊กเกอร์">${esc(x.sticker)}</div>`:''}${x.text?(emoOnly(x.text)&&!x.sticker?`<div class="chst" role="img" aria-label="สติ๊กเกอร์">${esc(x.text.trim())}</div>`:`<div class="cht">${esc(x.text).replace(/\n/g,'<br>')}</div>`):''}</div><div class="chmt">${x.pin?'<span class="chp">📌</span>':''}<span title="${esc(full)}">${esc(chatHM(x.ts))}</span></div>${acts}</div></div></div>`};
+ const seen0=chatSeen();let newAt=null,goEnd=0;const nt=document.getElementById('chNt');if(nt)nt.remove();
  const draw=()=>{const L=chatMsgs.slice().sort((a,b)=>a.ts-b.ts),P=L.filter(x=>x.pin),box=q('#chL'),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<40;
-  q('#chPin').innerHTML=P.length?`<div class="chpw"><div class="mh">📌 ปักหมุดไว้ ${P.length} ข้อความ</div>${P.slice().reverse().map(x=>`<div class="chpi" data-go="${esc(x.id)}" title="ไปที่ข้อความ"><b>${esc(chatWho(x))}</b><span>${esc(x.text?x.text.replace(/\s+/g,' '):x.sticker||'')}</span><small>${esc(chatTime(x.ts))}</small>${canW&&db?`<button type="button" class="ghost" data-cp="${esc(x.id)}" title="เลิกปักหมุด">เลิกปัก</button>`:''}</div>`).join('')}</div>`:'';
+  q('#chPin').innerHTML=P.length?`<div class="chpw"><div class="mh">📌 ปักหมุดไว้ ${P.length} ข้อความ</div>${P.slice().reverse().map(x=>`<div class="chpi" data-go="${esc(x.id)}" title="ไปที่ข้อความ"><b>${esc(chatWho(x))}</b><span>${esc(chatSum(x))}</span><small>${esc(chatTime(x.ts))}</small>${canW&&db?`<button type="button" class="ghost" data-cp="${esc(x.id)}" title="เลิกปักหมุด">เลิกปัก</button>`:''}</div>`).join('')}</div>`:'';
   const ppl=new Set(L.map(x=>x.uid||chatWho(x))).size;q('#chSub').textContent=L.length?`ฝากข้อความ / เตือนความจำของทีม · ${L.length} ข้อความ จาก ${ppl} คน`:'ฝากข้อความ / เตือนความจำของทีม';
   let h='',last='',prev=null;L.forEach(x=>{const g=chatDay(x.ts);if(g!=last){h+=`<div class="chd"><span>${esc(g)}</span></div>`;last=g;prev=null}
+   if(newAt===null&&x.ts>seen0&&x.uid!==myId)newAt=x.id;if(newAt===x.id){h+='<div class="chnew" id="chNew"><span>ข้อความใหม่</span></div>';prev=null}
    const cont=prev&&(prev.uid||chatWho(prev))==(x.uid||chatWho(x))&&x.ts-prev.ts<5*60000;h+=row(x,cont);prev=x});
-  box.innerHTML=h||'<div class="chemp"><div>💬</div>ยังไม่มีข้อความ<br><small>เริ่มพิมพ์ฝากข้อความถึงทีมได้เลย</small></div>';if(atEnd||!draw.done)box.scrollTop=box.scrollHeight;draw.done=1;chatMark()};
+  box.innerHTML=h||'<div class="chemp"><div>💬</div>ยังไม่มีข้อความ<br><small>เริ่มพิมพ์ฝากข้อความถึงทีมได้เลย</small></div>';const nn=!draw.done&&q('#chNew');if(goEnd&&L.some(x=>x.ts===goEnd)){box.scrollTop=box.scrollHeight;goEnd=0}else if(nn&&box.scrollHeight>box.clientHeight)box.scrollTop=Math.max(0,nn.offsetTop-box.offsetTop-30);else if(atEnd||!draw.done)box.scrollTop=box.scrollHeight;draw.done=1;chatMark()};
  chatRedraw=()=>{if(!m.isConnected){chatRedraw=null;return}chatNames().then(draw)};draw();chatNames().then(draw);
- const send=async stk=>{const ta=q('#chT'),tx=stk?'':ta.value.trim();if(!tx&&!stk)return;ta.disabled=true;const rec={ts:Date.now(),uid:myId||'',text:tx.slice(0,2000)};if(stk)rec.sticker=stk;if(myName)rec.name=myName;
-  try{if(db)await db.collection('chat').doc().set(rec);else{chatMsgs.push({id:'l'+Date.now(),...rec});draw()}if(!stk){ta.value='';fit();const k=q('#chK');if(k&&!k.hidden)q('#chE').click()}}catch(e){if(!handleWriteErr(e))toast('ส่งข้อความไม่สำเร็จ: '+(e.code||e.message||e))}finally{ta.disabled=false;ta.focus()}};
- const fit=()=>{const ta=q('#chT'),sb=q('#chS');if(!ta)return;ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';sb.disabled=!ta.value.trim()};
+ q('#chL').addEventListener('error',e=>{const im=e.target;if(im.tagName=='IMG'&&!im.dataset.bad){im.dataset.bad=1;const b=im.closest('.chimg');if(b){b.classList.add('bad');b.disabled=true;b.innerHTML='<span>🖼 รูปนี้ถูกลบแล้ว</span>'}}},true);
+ q('#chL').addEventListener('load',e=>{if(e.target.tagName=='IMG'){const bx=q('#chL');if(bx.scrollHeight-bx.scrollTop-bx.clientHeight<e.target.clientHeight+60)bx.scrollTop=bx.scrollHeight}},true);
+ let pend=[];const drawPend=()=>{const a=q('#chA');if(!a)return;a.hidden=!pend.length;a.innerHTML=pend.map((p,i)=>`<div class="chpv"><img src="${p.url}" alt=""><button type="button" class="ghost" data-rp="${i}" title="เอารูปนี้ออก" aria-label="เอารูปนี้ออก">✕</button></div>`).join('')+(pend.length?`<small>${pend.length}/${CHAT_IMG_MAX} รูป · พิมพ์ข้อความประกอบได้ แล้วกด ส่ง</small>`:'');fit()};
+ const addFiles=async fl=>{const fs=[...fl].filter(f=>f&&/^image\//.test(f.type));if(!fs.length)return;if(!assetsNS){toast('เว็บนี้ยังไม่รองรับการแนบรูปในแชท (ส่งข้อความและสติกเกอร์ได้ตามปกติ)');return}
+  const room=CHAT_IMG_MAX-pend.length;if(room<=0){toast(`แนบได้สูงสุด ${CHAT_IMG_MAX} รูปต่อข้อความ`);return}if(fs.length>room)toast(`แนบได้สูงสุด ${CHAT_IMG_MAX} รูปต่อข้อความ ใส่ให้ ${room} รูปแรก`);
+  for(const f of fs.slice(0,room)){try{const r=await chatShrink(f);if(r.blob.size>19e6){toast('รูปใหญ่เกินไป (เกิน 19 MB)');continue}pend.push({...r,url:URL.createObjectURL(r.blob)})}catch(e){toast('เปิดรูปไม่ได้: '+(e.message||e))}}drawPend();q('#chT').focus()};
+ const ta1=q('#chT');if(ta1){
+  ta1.addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>/^image\//.test(f.type));if(fs.length){e.preventDefault();addFiles(fs)}});
+  q('#chF').onclick=()=>q('#chFi').click();q('#chFi').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+  q('#chA').onclick=e=>{const b=e.target.closest('[data-rp]');if(!b)return;const p=pend.splice(+b.dataset.rp,1)[0];if(p)URL.revokeObjectURL(p.url);drawPend()};
+  const md=m.querySelector('.md');md.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();md.classList.add('drop')}});md.addEventListener('dragleave',e=>{if(e.target==md||!md.contains(e.relatedTarget))md.classList.remove('drop')});md.addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();md.classList.remove('drop');addFiles(e.dataTransfer.files)}});
+  q('#chC').onclick=async()=>{const b=q('#chC');if(!window.html2canvas){toast('ตัวช่วยแคปภาพยังโหลดไม่เสร็จ ลองใหม่อีกครั้ง หรือแคปด้วย Win+Shift+S แล้วกด Ctrl+V');return}if(!assetsNS){addFiles([new File([''],'x.png',{type:'image/png'})]);return}
+   b.disabled=true;b.textContent='⏳';m.style.visibility='hidden';try{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const bg=getComputedStyle(document.body).backgroundColor;
+    const cv=await html2canvas(document.body,{x:scrollX,y:scrollY,width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,scale:Math.min(2,devicePixelRatio||1),backgroundColor:bg&&bg!='rgba(0, 0, 0, 0)'?bg:'#ffffff',logging:false,ignoreElements:e=>!!(e.classList&&(e.classList.contains('ov')||e.classList.contains('chnt')))||e.id=='tw'});
+    const bl=await new Promise(r=>cv.toBlob(r,'image/png'));if(!bl)throw new Error('สร้างภาพไม่สำเร็จ');await addFiles([new File([bl],'board.png',{type:'image/png'})])}catch(e){toast('แคปหน้าบอร์ดไม่สำเร็จ: '+(e.message||e)+' ลองแคปด้วย Win+Shift+S แล้วกด Ctrl+V แทน')}finally{m.style.visibility='';b.disabled=false;b.textContent='📸'}}}
+ const send=async stk=>{const ta=q('#chT'),sb=q('#chS'),tx=stk?'':ta.value.trim(),P=stk?[]:pend.slice();if(!tx&&!stk&&!P.length)return;ta.disabled=true;sb.disabled=true;const rec={ts:Date.now(),uid:myId||'',text:tx.slice(0,2000)};goEnd=rec.ts;if(stk)rec.sticker=stk;if(myName)rec.name=myName;
+  try{if(P.length){const up=[],lb=sb.querySelector('span');try{for(let i=0;i<P.length;i++){lb.textContent=`${i+1}/${P.length}`;let r;try{r=await assetsNS.upload(P[i].blob)}catch(e){if(e&&e.code=='store_unavailable'){await new Promise(z=>setTimeout(z,1200));r=await assetsNS.upload(P[i].blob)}else throw e}up.push({id:r.id,w:P[i].w,h:P[i].h})}}catch(e){for(const u of up){try{await assetsNS.delete(u.id)}catch(e2){}}const c=e&&e.code;throw new Error(c=='quota_or_state'?'พื้นที่เก็บรูปเต็มแล้ว ลองลดระยะเวลาเก็บรูปใน ⚙ หรือรอให้รูปเก่าหมดอายุ':c=='too_large'?'รูปใหญ่เกินไป':c=='rate_limited'?'ส่งถี่เกินไป รอสักครู่แล้วลองใหม่':c=='unsupported_type'?'ไฟล์ชนิดนี้แนบไม่ได้':'อัปโหลดรูปไม่สำเร็จ ('+(c||e.message||e)+')')}finally{lb.textContent='ส่ง'}rec.imgs=up}
+   if(db)await db.collection('chat').doc().set(rec);else{chatMsgs.push({id:'l'+Date.now(),...rec});draw()}if(!stk){ta.value='';P.forEach(p=>URL.revokeObjectURL(p.url));pend=pend.filter(p=>!P.includes(p));drawPend();fit();const k=q('#chK');if(k&&!k.hidden)q('#chE').click()}}catch(e){if(!handleWriteErr(e))toast('ส่งข้อความไม่สำเร็จ: '+(e.message||e.code||e))}finally{ta.disabled=false;fit();ta.focus()}};
+ const fit=()=>{const ta=q('#chT'),sb=q('#chS');if(!ta)return;ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';sb.disabled=!ta.value.trim()&&!pend.length};
  if(q('#chS')){q('#chS').onclick=()=>send();q('#chT').oninput=fit;const kp=q('#chK'),eb=q('#chE'),ta0=q('#chT'),kpHint=()=>{const has=!!ta0.value.trim();q('#chKh').textContent=has?'กดเพื่อแทรกต่อในข้อความ แล้วกด ส่ง':'กดเพื่อส่งเป็นสติ๊กเกอร์ทันที · ถ้าพิมพ์ข้อความไว้ก่อน จะแทรกต่อในข้อความ'},kpRec=()=>{const r=stkRecent();q('#chKr').innerHTML=r.length?`<div class="chkg">ใช้ล่าสุด</div><div class="chkl">${r.map(e=>`<button type="button" data-st="${esc(e)}">${esc(e)}</button>`).join('')}</div>`:''};
   const kpShow=v=>{kp.hidden=!v;eb.setAttribute('aria-expanded',v);eb.classList.toggle('on',v);if(v){kpHint();kpRec()}const bx=q('#chL'),end=bx.scrollHeight-bx.scrollTop-bx.clientHeight<80;requestAnimationFrame(()=>{if(end||v)bx.scrollTop=bx.scrollHeight})};eb.onclick=()=>kpShow(kp.hidden);ta0.addEventListener('input',()=>{if(!kp.hidden)kpHint()});
-  kp.onclick=e=>{const g=e.target.closest('[data-sg]');if(g){const el=q('#chKg'+g.dataset.sg);if(el)kp.scrollTo({top:el.offsetTop-kp.offsetTop-38,behavior:'smooth'});return}
-   const b=e.target.closest('[data-st]');if(!b)return;const st=b.dataset.st;stkUse(st);
+  kp.onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;const st=b.dataset.st;stkUse(st);
    if(ta0.value.trim()){const i=ta0.selectionStart??ta0.value.length,j=ta0.selectionEnd??i,v=ta0.value,pre=v.slice(0,i),ins=(pre&&!/\s$/.test(pre)?' ':'')+st;ta0.value=(pre+ins+v.slice(j)).slice(0,2000);const c=Math.min(pre.length+ins.length,ta0.value.length);ta0.focus();ta0.setSelectionRange(c,c);fit();kpHint()}
    else{send(st);kpShow(false)}};q('#chT').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};setTimeout(()=>q('#chT').focus(),50)}
- m.querySelector('.md').addEventListener('click',async e=>{const p=e.target.closest('[data-cp]'),d=e.target.closest('[data-cd]'),g=!p&&e.target.closest('[data-go]');
+ m.querySelector('.md').addEventListener('click',async e=>{const iv=e.target.closest('[data-iv]');if(iv){const x=chatMsgs.find(y=>y.id==iv.dataset.iv);if(x&&x.imgs)chatViewer(x.imgs,+iv.dataset.ii);return}
+  const p=e.target.closest('[data-cp]'),d=e.target.closest('[data-cd]'),g=!p&&e.target.closest('[data-go]');
   if(g){const el=q(`#chL [data-cm="${CSS.escape(g.dataset.go)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)}return}
   if(p){const x=chatMsgs.find(y=>y.id==p.dataset.cp);if(!x)return;try{if(db)await db.doc('chat/'+x.id).update({pin:!x.pin});else{x.pin=!x.pin;draw()}}catch(er){if(!handleWriteErr(er))toast('ปักหมุดไม่สำเร็จ: '+(er.code||er.message||er))}}
-  else if(d){const x=chatMsgs.find(y=>y.id==d.dataset.cd);if(!x||!(await askConfirm('ลบข้อความนี้?')))return;try{if(db)await db.doc('chat/'+x.id).delete();else{chatMsgs=chatMsgs.filter(y=>y.id!=x.id);draw()}}catch(er){if(!handleWriteErr(er))toast('ลบไม่สำเร็จ: '+(er.code||er.message||er))}}})}
+  else if(d){const x=chatMsgs.find(y=>y.id==d.dataset.cd);if(!x||!(await askConfirm(x.imgs&&x.imgs.length?'ลบข้อความนี้และรูปที่แนบ?':'ลบข้อความนี้?')))return;try{if(db){await db.doc('chat/'+x.id).delete();if(assetsNS&&x.imgs)for(const im of x.imgs)if(im&&im.id){try{await assetsNS.delete(im.id)}catch(e3){}}}else{chatMsgs=chatMsgs.filter(y=>y.id!=x.id);draw()}}catch(er){if(!handleWriteErr(er))toast('ลบไม่สำเร็จ: '+(er.code||er.message||er))}}})}
 function tagsUI(){roster('แท็ก','เพิ่มแท็กที่นี่ แล้วกดเลือกตอนสร้าง/แก้งานหลัก ใช้กรองปฏิทินตามแท็กได้',()=>tags,saveTags,'แท็ก')}
 
 // ---- Undo / Redo: บันทึกสถานะก่อนเขียนของ tasks/trash แล้วกู้คืน เขียนต่อกันภายใน 1.2 วินาทีจับเป็นขั้นเดียว ----
@@ -1334,12 +1446,12 @@ function toast(msg){
  tw.appendChild(el);setTimeout(()=>el.remove(),3200)}
 function askConfirm(msg){
  return new Promise(res=>{
-  const m=modal(`<h2>ยืนยัน</h2><p class="hint">${esc(msg)}</p><div class="ft"><span class="sp"></span><button class="ghost" id="noB">ยกเลิก</button><button class="danger" id="okB">ยืนยัน</button></div>`);
+  const m=modal(`<h2>ยืนยัน</h2><p class="hint">${esc(msg)}</p><div class="ft"><span class="sp"></span><button class="cfno" id="noB">✕ ยกเลิก</button><button class="cfok" id="okB">✓ ยืนยัน</button></div>`);
   let done=false;const fin=v=>{if(done)return;done=true;m.remove();res(v)};
   m.querySelector('#okB').onclick=()=>fin(true);
   m.querySelector('#noB').onclick=()=>fin(false);
-  m.onclick=e=>{if(e.target==m)fin(false)}})}
-function modal(h){const m=document.createElement('div');m.className='ov';m.innerHTML=`<div class="md" role="dialog">${h}</div>`;document.body.appendChild(m);m.onclick=e=>{if(e.target==m||e.target.id=='cx')m.remove()};return m}
+  m.onclick=e=>{if(m._bg(e))fin(false)}})}
+function modal(h){const m=document.createElement('div');m.className='ov';m.innerHTML=`<div class="md" role="dialog">${h}</div>`;document.body.appendChild(m);let dn=null;m.addEventListener('pointerdown',e=>{dn=e.target},true);m._bg=e=>e.target==m&&dn==m;m.onclick=e=>{if(m._bg(e)||e.target.closest&&e.target.closest('#cx'))m.remove()};return m}
 
 function openT(id,si){info(id,si)}
 function info(id,si){const t=tasks.find(x=>x.id==id);if(!t)return;
@@ -1494,7 +1606,7 @@ function edit(id,focusSub,fx){
    depRefresh();if(q('#ftp')&&!q('#ftp').value)q('#ftp').value=tp.id;const nr=fRows().pop();if(nr)try{nr.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}toast('📋 ใส่ '+cnt+' ขั้นตอนจากแม่แบบ “'+tp.name+'” แล้ว (สถานะ “วันที่ประมาณการ” และเชื่อมต่อกันแบบ FS) — ตรวจวันที่แล้วกดบันทึก')})};
  q('#tplS').onclick=()=>{let pe=null;const steps=fRows().filter(r=>r.querySelector('.t').value.trim()).map(r=>{const per=srPer(r),sv=r.querySelector('.s').value,ev=r.querySelector('.e').value,dt=per||r.querySelector('.ss').value!='none';let days=1,gap=0;if(dt&&sv&&ev){days=Math.max(1,n(ev)-n(sv)+1);if(!per){if(pe!=null)gap=Math.max(0,n(sv)-pe-1);pe=n(ev)}}const o={title:r.querySelector('.t').value.trim(),days,gap};if(per)o.kind='period';return o});if(!steps.length)return toast('ยังไม่มีงานย่อย');tplEdit({id:'',name:q('#ft').value.trim()||'แม่แบบใหม่',steps})};
  q('#srtools').onclick=e=>{const b=e.target.closest('[data-sr]');if(!b)return;fRows().forEach(r=>srSet(r,b.dataset.sr=='col'))};
- if(q('#dl'))q('#dl').onclick=async()=>{if(await askConfirm('ลบงานนี้และงานย่อยทั้งหมด? (งานจะถูกย้ายไปถังขยะ กู้คืนได้ภายใน 30 วัน)')){await del(id);m.remove()}};
+ if(q('#dl'))q('#dl').onclick=async()=>{if(await askConfirm('ลบงานนี้และงานย่อยทั้งหมด? (งานจะถูกย้ายไปถังขยะ กู้คืนได้ภายใน 30 วัน)')){m.remove();await del(id)}};
  q('#sv').onclick=async()=>{
   const title=q('#ft').value.trim();if(!title)return toast('กรุณากรอกชื่องาน');
   const fsAllRows=[...m.querySelectorAll('.sr')],refKeys=new Set([...fsAllRows.flatMap(r=>dLines(r).map(ln=>ln.querySelector('.dpp').value)),...dLines(q('#mdepw')).map(ln=>ln.querySelector('.dpp').value)].filter(Boolean)),sidMap=new Map(),pendSid=new Map(),nsid=()=>'s'+Math.random().toString(36).slice(2,9);
@@ -1516,7 +1628,7 @@ function edit(id,focusSub,fx){
   if(id&&db){const cur=tasks.find(x=>x.id==id);
    if(!cur){if(!(await askConfirm('งานนี้ถูกลบโดยคนอื่นไปแล้วระหว่างที่คุณเปิดแก้ไขอยู่ ต้องการบันทึกกลับเข้าไปใหม่หรือไม่?')))return}
    else if(canon(cur)!==snap0){if(!(await askConfirm('มีคนอื่นแก้ไขงานนี้ระหว่างที่คุณเปิดอยู่ ถ้าบันทึกตอนนี้ การแก้ไขของเขาจะถูกเขียนทับ — กด “ยกเลิก” แล้วปิดหน้าต่างนี้เพื่อเปิดใหม่ดูข้อมูลล่าสุดได้ หรือกด “ยืนยัน” เพื่อบันทึกทับ')))return}}
-  let depMoved=0;if(id){const W=cloneT(tasks);pendSid.forEach((sid,v)=>{const[tid,ix]=v.split('#'),T=W.find(x=>x.id==tid);if(T&&T.subs&&T.subs[+ix])T.subs[+ix].sid=sid});
+  m.remove();let depMoved=0;if(id){const W=cloneT(tasks);pendSid.forEach((sid,v)=>{const[tid,ix]=v.split('#'),T=W.find(x=>x.id==tid);if(T&&T.subs&&T.subs[+ix])T.subs[+ix].sid=sid});
    const wi=W.findIndex(x=>x.id==id),me={id,...cloneT([{id,...rec}])[0]};if(wi>=0)W[wi]=me;else W.push(me);
    const seeds=(me.subs&&me.subs.length)?me.subs.map((y,i)=>y.sid?id+':'+y.sid:id+'#'+i):[id],ch=depPropagate(W,seeds);ch.delete(id);
    const ids=new Set([...ch,...[...pendSid.keys()].map(v=>v.split('#')[0])]);ids.delete(id);
@@ -1630,7 +1742,8 @@ $('#fltPop').addEventListener('click',e=>{const tm=e.target.closest('[data-tfm]'
 $('#fltPop').addEventListener('input',e=>{const qi=e.target.closest('.fxq');if(!qi)return;fxQ[qi.dataset.fq]=qi.value;fltRender()});
 $('#fchips').addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(!c)return;const k=c.dataset.chip,v=c.dataset.v;if(k=='all'){pfs.clear();tf.clear();sf.clear();showH=false}else if(k=='p')pfs.delete(v);else if(k=='t')tf.delete(v);else if(k=='h')showH=false;else sf.delete(v);render()});
 $('#sfPop').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;const v=b.dataset.st;if(v=='__c')sf.clear();else sf.has(v)?sf.delete(v):sf.add(v);render()};
-document.addEventListener('click',e=>{if(e.target.isConnected&&!e.target.closest('.fbwrap')){$('#fltWrap').classList.remove('open');$('#mgWrap').classList.remove('open');$('#moreWrap').classList.remove('open');$('#vmWrap').classList.remove('open')}});
+let fbDn=null;document.addEventListener('pointerdown',e=>{fbDn=e.target},true);
+document.addEventListener('click',e=>{if(e.target.isConnected&&!e.target.closest('.fbwrap')&&!(fbDn&&fbDn.closest&&fbDn.closest('.fbwrap'))){$('#fltWrap').classList.remove('open');$('#mgWrap').classList.remove('open');$('#moreWrap').classList.remove('open');$('#vmWrap').classList.remove('open')}});
 $('#sq').oninput=e=>{sq=e.target.value.trim().toLowerCase();render()};
 $('#thBtn').onclick=()=>{theme=theme=='auto'?'light':theme=='light'?'dark':'auto';applyTheme();savePrefs()};
 $('#owBtn').onclick=onWorking;$('#chBtn').onclick=chatUI;$('#logBtn').onclick=showLog;
@@ -1737,7 +1850,7 @@ async function buildListPDF(header,blocks,filename,dl){
   pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',margin,margin,usableW,(b-a)*k);
   pdf.setFontSize(8);pdf.setTextColor(150);pdf.text((i+1)+' / '+pages.length,pageW-margin,pageH-12,{align:'right'})}
  pa.innerHTML='';pa.style.cssText='display:none';
- await dl.save({filename,data:pdf.output('blob')})}
+ await dl.save({filename,data:pdf.output('blob')});toast('✅ ดาวน์โหลด '+filename+' แล้ว')}
 function csvEsc(v){v=String(v==null?'':v);if(/[",\n]/.test(v))v='"'+v.replace(/"/g,'""')+'"';return v}
 function buildCSVTask(){
  const rows=[['งานหลัก','งานย่อย','ผู้รับผิดชอบ','แท็ก','วันเริ่ม','วันสิ้นสุด','สถานะ','เชื่อมโยงงาน','โน้ต',...(groups.length?['กลุ่ม']:[])]];
@@ -1758,8 +1871,8 @@ async function exportCSV(mode){
  try{
   let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dl=null}
   const csv=mode=='person'?buildCSVPerson():buildCSVTask(),filename=mode=='person'?'ตารางงานทีม-รายบุคคล.csv':'ตารางงานทีม.csv';
-  if(dl){await dl.save({filename,data:csv})}
-  else{const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+  if(dl){await dl.save({filename,data:csv});toast('✅ ดาวน์โหลด '+filename+' แล้ว')}
+  else{const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('✅ ดาวน์โหลด '+filename+' แล้ว')}
  }catch(e){if(!(e&&e.code=='declined'))toast('ส่งออก CSV ไม่สำเร็จ: '+((e&&(e.code||e.message))||e))}}
 async function savePDF(mode){
  const btn=$('#moreBtn'),old=btn.textContent;btn.disabled=true;
@@ -1772,7 +1885,7 @@ async function savePDF(mode){
    btn.textContent='⏳ กำลังสร้าง PDF…';
    const scEl=document.getElementById('sc'),innerEl=scEl.querySelector('.inner')||scEl.querySelector('.calw');
    if(!innerEl){toast('ไม่พบตารางให้บันทึก');return}
-   const st0=scEl.scrollTop;scEl.scrollTop=0;await new Promise(r=>requestAnimationFrame(()=>r()));
+   const st0=scEl.scrollTop,thW=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme','light');render();scEl.scrollTop=0;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())));
    let full;
    try{const area=innerEl.scrollWidth*innerEl.scrollHeight,sc2=Math.max(0.8,Math.min(1.6,Math.sqrt(36e6/area)));
     const iR=innerEl.getBoundingClientRect(),hdr=innerEl.querySelector('.hd,.cleg'),hdrH=view=='cal'?0:(hdr?hdr.offsetHeight:0);
@@ -1789,9 +1902,9 @@ async function savePDF(mode){
      if(!first)pdf.addPage();first=false;pdf.addImage(pc.toDataURL('image/jpeg',0.9),'JPEG',mg,mg,vw*k2,(hh+h)*k2);y=end;if(view=='cal')break}
     if(view=='cal'&&first){pdf.addImage(full.toDataURL('image/jpeg',0.9),'JPEG',mg,mg,full.width*k2,fullH*k2)}
     var gridPdf=pdf}
-   finally{scEl.scrollTop=st0}
+   finally{if(thW)document.documentElement.setAttribute('data-theme',thW);else document.documentElement.removeAttribute('data-theme');render();scEl.scrollTop=st0}
    const pdf=gridPdf;
-   await dl.save({filename:(view=='cal'?'ปฏิทิน-':'ตารางงานทีม-กริด-')+label(view=='cal'?anchor:centerD()).replace(/\s+/g,'-')+'.pdf',data:pdf.output('blob')});
+   const gfn=(view=='cal'?'ปฏิทิน-':'ตารางงานทีม-กริด-')+label(view=='cal'?anchor:centerD()).replace(/\s+/g,'-')+'.pdf';await dl.save({filename:gfn,data:pdf.output('blob')});toast('✅ ดาวน์โหลด '+gfn+' แล้ว');
    return}
   const built=mode=='person'?buildPrintablePerson():buildPrintable();
   if(dl&&window.html2canvas&&window.jspdf){
@@ -1810,11 +1923,11 @@ async function savePDF(mode){
 }
 async function getDL(){try{return window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){return null}}
 async function exportBackup(){
- try{const data={app:'teamboard',version:1,exportedAt:new Date().toISOString(),title:boardTitle,people,tags,pcolors:pcMap,groups,tasks:tasks.map(t=>({...t}))};
+ try{const data={app:'teamboard',version:2,exportedAt:new Date().toISOString(),title:boardTitle,people,tags,pcolors:pcMap,groups,templates:tpls||null,chat:chatMsgs.map(m=>{const o={id:m.id,ts:m.ts,uid:m.uid||'',name:m.name||chatWho(m),text:m.text||''};if(m.sticker)o.sticker=m.sticker;if(m.pin)o.pin=true;if(m.imgs&&m.imgs.length)o.imgGone=m.imgs.length;else if(m.imgGone)o.imgGone=m.imgGone;return o}),tasks:tasks.map(t=>({...t}))};
   const txt=JSON.stringify(data,null,1),fn='สำรอง-'+boardTitle.replace(/[\\/:*?"<>|]/g,'_')+'-'+iso(Math.floor(now()))+'.json',dl=await getDL();
   if(dl)await dl.save({filename:fn,data:txt});
   else{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-  toast('สร้างไฟล์สำรอง '+tasks.length+' งานแล้ว');
+  toast('✅ สร้างไฟล์สำรองแล้ว: '+tasks.length+' งาน · '+chatMsgs.length+' ข้อความแชท');
  }catch(e){if(!(e&&e.code=='declined'))toast('สำรองข้อมูลไม่สำเร็จ: '+((e&&(e.code||e.message))||e))}}
 function importBackup(){
  if(!canW)return;const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
@@ -1823,18 +1936,25 @@ function importBackup(){
   if(!d||!Array.isArray(d.tasks)){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของบอร์ดนี้');return}
   const ok=d.tasks.filter(t=>t&&typeof t=='object'&&typeof t.title=='string'&&typeof t.id=='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(t.id));
   const ids=new Set(tasks.map(t=>t.id)),miss=ok.filter(t=>!ids.has(t.id)),same=ok.filter(t=>ids.has(t.id)&&canon(tasks.find(x=>x.id==t.id))!==canon(t));
+  const pcIn=d.pcolors&&typeof d.pcolors=='object'?d.pcolors:{},pcAdd=Object.keys(pcIn).filter(k=>typeof pcIn[k]=='string'&&/^#[0-9a-f]{6}$/i.test(pcIn[k])&&!pcMap[k]);
+  const tpCur=getTpls(),tpAdd=(Array.isArray(d.templates)?d.templates:[]).filter(x=>x&&typeof x.id=='string'&&typeof x.name=='string'&&Array.isArray(x.steps)&&!tpCur.some(y=>y.id==x.id));
+  const chIds=new Set(chatMsgs.map(m=>m.id)),chAdd=(Array.isArray(d.chat)?d.chat:[]).filter(m=>m&&typeof m.id=='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(m.id)&&typeof m.ts=='number'&&(typeof m.text=='string'||typeof m.sticker=='string')&&!chIds.has(m.id));
   const m=modal(`<h2>นำเข้าไฟล์สำรอง</h2><p class="hint">ไฟล์: ${esc(f.name)}${d.exportedAt?' · สร้างเมื่อ '+esc(new Date(d.exportedAt).toLocaleString('th-TH')):''}</p>
    <div class="kv"><span>งานในไฟล์</span><div>${ok.length} งาน</div></div>
    <div class="kv"><span>งานที่ไม่มีในบอร์ด</span><div><b>${miss.length}</b> งาน (เช่น งานที่เผลอลบไป)</div></div>
    <div class="kv"><span>งานที่ข้อมูลต่างจากในบอร์ด</span><div><b>${same.length}</b> งาน</div></div>
-   <p class="hint">การนำเข้าจะ<b>ไม่ลบ</b>งานใดๆ ที่อยู่ในบอร์ด รายชื่อทีมและแท็กจะถูกเพิ่มเฉพาะชื่อที่ยังไม่มี</p>
-   <div class="ft"><span class="sp"></span><button class="ghost" id="cx">ยกเลิก</button><button id="imMiss" class="pri">กู้คืนเฉพาะงานที่ไม่มี (${miss.length})</button>${same.length?`<button id="imAll" class="danger">กู้คืน + เขียนทับ ${same.length} งาน</button>`:''}</div>`);
+   <div class="kv"><span>ข้อมูลอื่นที่จะเพิ่ม</span><div>แม่แบบ <b>${tpAdd.length}</b> · สีประจำตัว <b>${pcAdd.length}</b> · ข้อความแชท <b>${chAdd.length}</b> <span class="mut">(เฉพาะที่ยังไม่มีในบอร์ด)</span></div></div>
+   <p class="hint">การนำเข้าจะ<b>ไม่ลบ</b>งานใดๆ ที่อยู่ในบอร์ด รายชื่อทีม แท็ก กลุ่ม แม่แบบ สี และข้อความแชท จะถูกเพิ่มเฉพาะรายการที่ยังไม่มี · รูปในแชทไม่รวมอยู่ในไฟล์สำรอง</p>
+   <div class="ft"><span class="sp"></span><button class="ghost" id="cx">ยกเลิก</button><button id="imMiss" class="pri">กู้คืนเฉพาะที่ไม่มี (${miss.length} งาน)</button>${same.length?`<button id="imAll" class="danger">กู้คืน + เขียนทับ ${same.length} งาน</button>`:''}</div>`);
   const run=async list=>{m.querySelectorAll('button').forEach(b=>b.disabled=true);let n2=0;
    for(const t of list){const{id,...rec}=t;try{if(db)await db.doc('tasks/'+id).set(rec);else{tasks=tasks.filter(x=>x.id!=id).concat([{id,...rec}])}n2++}catch(e){if(handleWriteErr(e))break}}
    const np=(Array.isArray(d.people)?d.people:[]).filter(x=>typeof x=='string'&&!people.includes(x));if(np.length)await savePeople([...people,...np]);
    const nt=(Array.isArray(d.tags)?d.tags:[]).filter(x=>typeof x=='string'&&!tags.includes(x));if(nt.length)await saveTags([...tags,...nt]);
     {const ng=(Array.isArray(d.groups)?d.groups:[]).filter(g=>g&&g.id&&typeof g.name=='string'&&!groups.some(x=>x.id==g.id));if(ng.length)await saveGroups([...groups,...ng])}
-   logAct('นำเข้าไฟล์สำรอง',n2+' งาน');m.remove();render();toast('นำเข้าแล้ว '+n2+' งาน')};
+   if(tpAdd.length)await saveTpls([...getTpls(),...tpAdd.map(x=>({id:x.id,name:x.name,steps:x.steps}))]);
+   if(pcAdd.length){pcAdd.forEach(k=>pcMap[k]=pcIn[k]);applyPC();try{if(db)await db.doc('meta/pcolors').set({map:pcMap})}catch(e){handleWriteErr(e)}}
+   let nc=0;for(const c of chAdd){const r={ts:c.ts,uid:typeof c.uid=='string'?c.uid:'',text:String(c.text||'').slice(0,2000)};if(typeof c.name=='string')r.name=c.name.slice(0,100);if(typeof c.sticker=='string')r.sticker=c.sticker.slice(0,20);if(c.pin)r.pin=true;if(c.imgGone)r.imgGone=+c.imgGone||0;try{if(db)await db.doc('chat/'+c.id).set(r);else chatMsgs.push({id:c.id,...r});nc++}catch(e){if(handleWriteErr(e))break}}
+   logAct('นำเข้าไฟล์สำรอง',n2+' งาน'+(tpAdd.length?' · แม่แบบ '+tpAdd.length:'')+(nc?' · แชท '+nc:''));m.remove();render();toast('นำเข้าแล้ว '+n2+' งาน'+(tpAdd.length?' · แม่แบบ '+tpAdd.length:'')+(pcAdd.length?' · สี '+pcAdd.length:'')+(nc?' · ข้อความแชท '+nc:''))};
   m.querySelector('#imMiss').onclick=()=>run(miss);
   const ia=m.querySelector('#imAll');if(ia)ia.onclick=async()=>{if(await askConfirm('เขียนทับ '+same.length+' งานด้วยข้อมูลจากไฟล์สำรอง? การแก้ไขล่าสุดของงานเหล่านี้จะหายไป'))run([...miss,...same])}};
  inp.click()}
@@ -1842,10 +1962,12 @@ async function saveBoardTitle(v){const old=boardTitle;boardTitle=v||'ตาร�
 function renameBoard(){
  const m=modal(`<h2>เปลี่ยนชื่อ</h2><label>ชื่อที่แสดง<input id="btf" value="${esc(boardTitle)}"></label><div class="ft"><span class="sp"></span><button class="ghost" id="cx">ยกเลิก</button><button class="pri" id="svb">บันทึก</button></div>`);
  const q=x=>m.querySelector(x);q('#btf').focus();q('#btf').select();
- const save=async()=>{await saveBoardTitle(q('#btf').value.trim());m.remove()};
+ const save=async()=>{const v=q('#btf').value.trim();m.remove();await saveBoardTitle(v)};
  q('#svb').onclick=save;q('#btf').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();save()}}}
 $('#bt').onclick=renameBoard;
-$('#moreBtn').onclick=e=>{e.stopPropagation();document.querySelectorAll('.fbwrap.open').forEach(x=>{if(x.id!='moreWrap')x.classList.remove('open')});$('#moreWrap').classList.toggle('open')};
+const exWarnUpd=()=>{const nt=fltNote().replace(/^ · ตัวกรอง — /,''),parts=[nt,showH&&'รวมงานในคลัง/ที่ซ่อน'].filter(Boolean);$('#exWarn').innerHTML=parts.length?`<div class="exw"><b>⚠ ส่งออกเฉพาะงานตามตัวกรองที่ตั้งไว้</b>${esc(parts.join(' / '))}<br><button type="button" class="ghost" id="exClr">ล้างตัวกรองทั้งหมด</button></div>`:''};
+$('#exWarn').onclick=e=>{if(e.target.id=='exClr'){e.stopPropagation();pfs.clear();tf.clear();sf.clear();showH=false;sq='';$('#sq').value='';render();exWarnUpd();toast('ล้างตัวกรองแล้ว ส่งออกได้ครบทุกงาน')}};
+$('#moreBtn').onclick=e=>{e.stopPropagation();exWarnUpd();document.querySelectorAll('.fbwrap.open').forEach(x=>{if(x.id!='moreWrap')x.classList.remove('open')});$('#moreWrap').classList.toggle('open')};
 $('#morePop').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;$('#moreWrap').classList.remove('open');const[a,k]=b.dataset.act.split(':');
  if(a=='log')showLog();else if(a=='pdf')savePDF(k);else if(a=='csv')exportCSV(k);else if(a=='bk'&&k=='export')exportBackup();else if(a=='bk'&&k=='import')importBackup()};
 
@@ -1867,7 +1989,8 @@ document.fonts&&document.fonts.ready.then(()=>render());
   db.doc('meta/groups').onSnapshot(s=>{groups=s.exists?((s.data().items||[]).filter(g=>g&&g.id&&typeof g.name=='string')):[];render()},()=>{});
   db.doc('meta/title').onSnapshot(s=>{if(s.exists&&s.data().name)boardTitle=s.data().name;render()},()=>{});
   db.doc('meta/log').onSnapshot(s=>{logEntries=s.exists?(s.data().entries||[]):[]},()=>{});
-  db.collection('chat').orderBy('ts','desc').limit(300).onSnapshot(s=>{chatMsgs=s.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x&&x.ts&&(typeof x.text=='string'||typeof x.sticker=='string'));chatBadge();if(chatRedraw)chatRedraw()},()=>{});
+  if(canW)c.use('assets').then(a=>{assetsNS=a||null;chatPurge()}).catch(()=>{});
+  db.collection('chat').orderBy('ts','desc').limit(300).onSnapshot(s=>{chatMsgs=s.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x&&x.ts&&(typeof x.text=='string'||typeof x.sticker=='string'));chatBadge();chatNotify();if(chatRedraw)chatRedraw()},()=>{});
   db.collection('logs').orderBy('ts','desc').limit(500).onSnapshot(s=>{newLogs=s.docs.map(x=>x.data())},()=>{});
   let trPurged=false;db.collection('trash').onSnapshot(s=>{trashItems=s.docs.map(x=>({id:x.id,...x.data()}));if(!trPurged&&canW){trPurged=true;trashItems.filter(x=>Date.now()-(x._deletedAt||0)>TRASH_DAYS*864e5).forEach(x=>rawDb.doc('trash/'+x.id).delete().catch(()=>{}))}},()=>{});
   db.doc('meta/pcolors').onSnapshot(s=>{const mp=s.exists?(s.data().map||{}):{};pcMap={};for(const k in mp)if(/^#[0-9a-f]{6}$/i.test(mp[k]))pcMap[k]=mp[k];applyPC();render()},()=>{});
