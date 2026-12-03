@@ -1856,12 +1856,11 @@ async function savePDF(mode){
   let dl=null;
   try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dl=null}
   if(mode=='grid'){
-   if(!isT()){toast('“บันทึก Grid” ใช้ได้ในมุมมอง ปี / เดือน / ปฏิทิน — มุมมองนี้ใช้ PDF “งานทั้งหมด” หรือ “รายบุคคล” แทนได้');return}
-   if(!dl||!window.html2canvas||!window.jspdf){toast('“บันทึก Grid” แบบนี้ต้องใช้การดาวน์โหลดไฟล์ ลองเมนู "งานทั้งหมด" หรือ "รายบุคคล" แทนได้');return}
+   if(!isT()){toast('“ภาพตาราง Gantt / ปฏิทิน” ใช้ได้ในมุมมอง ปี / เดือน / ปฏิทิน — กดเปลี่ยนมุมมองก่อน หรือใช้ PDF “งานทั้งหมด” / “รายบุคคล” แทน');return}
+   if(!window.html2canvas||!window.jspdf){toast('ตัวสร้าง PDF ยังโหลดไม่ได้ (อาจเพราะเน็ตหรือเครือข่ายบริษัทบล็อก) ลองรีเฟรชหน้าแล้วกดใหม่ หรือใช้ CSV แทน');return}if(!dl){toast('เบราว์เซอร์นี้ยังดาวน์โหลดไฟล์จากบอร์ดไม่ได้ ลองเปิดบอร์ดในเบราว์เซอร์บนคอมพิวเตอร์');return}
    btn.textContent='⏳ กำลังสร้าง PDF…';
-   const scEl=document.getElementById('sc'),innerEl=scEl.querySelector('.inner')||scEl.querySelector('.calw');
-   if(!innerEl){toast('ไม่พบตารางให้บันทึก');return}
-   const st0=scEl.scrollTop,thW=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme','light');render();scEl.scrollTop=0;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())));
+   const scEl=document.getElementById('sc'),findIn=()=>scEl.querySelector('.inner')||scEl.querySelector('.calw');if(!findIn()){toast('ไม่พบตารางให้บันทึก');return}
+   const st0=scEl.scrollTop,sl0=scEl.scrollLeft,thW=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme','light');render();scEl.scrollLeft=sl0;scEl.scrollTop=0;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())));const innerEl=findIn();
    let full;
    try{const area=innerEl.scrollWidth*innerEl.scrollHeight,sc2=Math.max(0.8,Math.min(1.6,Math.sqrt(36e6/area)));
     const iR=innerEl.getBoundingClientRect(),hdr=innerEl.querySelector('.hd,.cleg'),hdrH=view=='cal'?0:(hdr?hdr.offsetHeight:0);
@@ -1878,7 +1877,7 @@ async function savePDF(mode){
      if(!first)pdf.addPage();first=false;pdf.addImage(pc.toDataURL('image/jpeg',0.9),'JPEG',mg,mg,vw*k2,(hh+h)*k2);y=end;if(view=='cal')break}
     if(view=='cal'&&first){pdf.addImage(full.toDataURL('image/jpeg',0.9),'JPEG',mg,mg,full.width*k2,fullH*k2)}
     var gridPdf=pdf}
-   finally{if(thW)document.documentElement.setAttribute('data-theme',thW);else document.documentElement.removeAttribute('data-theme');render();scEl.scrollTop=st0}
+   finally{if(thW)document.documentElement.setAttribute('data-theme',thW);else document.documentElement.removeAttribute('data-theme');render();scEl.scrollLeft=sl0;scEl.scrollTop=st0}
    const pdf=gridPdf;
    const gfn=(view=='cal'?'ปฏิทิน-':'ตารางงานทีม-กริด-')+label(view=='cal'?anchor:centerD()).replace(/\s+/g,'-')+'.pdf';await dl.save({filename:gfn,data:pdf.output('blob')});toast('✅ ดาวน์โหลด '+gfn+' แล้ว');
    return}
