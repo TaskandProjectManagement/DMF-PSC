@@ -495,7 +495,7 @@ const sortT=()=>tasks.slice().sort((a,b)=>{const x=typeof a.order=='number'?a.or
 const cv=document.createElement('canvas').getContext('2d');
 const measTitle=t=>{cv.font='600 15px "IBM Plex Sans Thai","Noto Sans Thai",sans-serif';return cv.measureText(t).width};
 const measOwn=t=>{cv.font='400 12px "IBM Plex Sans Thai","Noto Sans Thai",sans-serif';return cv.measureText(t).width};
-const chips=a=>(a||[]).map(o=>{const pc=PCOLORS[o];return pc?`<span class="chip" style="background:${pc};color:${textForHex(pc)}">${esc(o)}</span>`:`<span class="chip">${esc(o)}</span>`}).join('');
+const chips=a=>(a||[]).map(o=>{const pc=PCOLORS[o];return pc?`<span class="chip" style="background:${pc};color:${textForHex(pc)}${pcRing(pc)}">${esc(o)}</span>`:`<span class="chip">${esc(o)}</span>`}).join('');
 const hue=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%360;return h};
 let view='month',anchor=Math.floor(now()),tasks=[],db=null,canW=true,col=new Set(),status='กำลังเชื่อมต่อ…',G={ws:0,p:1,lw:250},sup=0,pfs=new Set(),showH=false,people=[],tags=[],tf=new Set(),sf=new Set(),mode='task',VIS=[],boardTitle='ตารางงานทีม',sq='',userNS=null,myId=null,logEntries=[],newLogs=[],pcMap={},theme='auto',mt='',calItems=[],calSel=new Set(),calLong=false,trashItems=[],trashLocal=[];
 const CH=[null,0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,225,240,255,270,285,300,315,330,345,'g0','g1','g2','g3','g4','g5','p0','p16','p29','p44','p66','p102','p142','p167','p186','p202','p217','p240','p270','p307','p337','d0','d20','d34','d50','d70','d108','d150','d174','d188','d201','d217','d238','d280','d314','d339'];
@@ -533,6 +533,7 @@ function swatchColors(h,sub,alpha){
 const PC_DEF={};
 let PCOLORS={...PC_DEF};
 function hex2rgb(hx){hx=String(hx).replace('#','');if(hx.length==3)hx=hx.split('').map(c=>c+c).join('');const v=parseInt(hx,16);return[(v>>16)&255,(v>>8)&255,v&255]}
+const pcLight=pc=>{try{if(!/^#[0-9a-f]{6}$/i.test(pc))return false;const[r,g,b]=hex2rgb(pc);return(0.2126*r+0.7152*g+0.0722*b)/255>0.8}catch(e){return false}},pcRing=pc=>pcLight(pc)?';box-shadow:inset 0 0 0 1px #8a9598':'';
 function textForHex(hx){const[r,g,b]=hex2rgb(hx),lin=c=>{c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4)},bl=0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b),cw=(1+0.05)/(bl+0.05),cb=(bl+0.05)/(0+0.05);return cw>=cb?'#fff':'#111'}
 const ST={ok:'อยู่ในกำหนด',active:'Active',est:'วันที่ประมาณการ',done:'งานเสร็จแล้ว',none:'ยังไม่ได้กำหนดวัน',late:'เลยกำหนด'},rawSt=x=>{const r=x.status||'ok';return r=='none'&&x.start?'est':r},
  isPer=x=>!!(x&&x.kind=='period'),wSubs=t=>(t.subs||[]).filter(y=>!isPer(y)),stL=x=>isPer(x)?'ช่วงระยะเวลา':ST[st(x)],
@@ -936,7 +937,7 @@ function rpBuild(){const R=rpData(rpLast),U=rpUnit=='month'?'เดือน':'�
   sec('🗓 แผน'+U+'ถัดไป','#a1812a',R.next.map(o=>line(o,fr(effD(o).s,effD(o).e))))]}}
 async function rpPDF(){const btn=$('#rpPdf'),old=btn?btn.textContent:'';if(btn)btn.disabled=true;
  try{let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dl=null}
-  const b=rpBuild(),fn='รายงานผลงาน-'+(rpUnit=='month'?'เดือน-':'สัปดาห์-')+iso(rpRange()[0])+'.pdf';
+  const b=rpBuild(),fn=fnName(rpUnit=='month'?'Monthly-Report_'+fnMon(rpRange()[0]):'Weekly-Report_'+fnDate(rpRange()[0]),'pdf');
   if(dl&&window.html2canvas&&window.jspdf){if(btn)btn.textContent='⏳ กำลังสร้าง PDF…';await buildListPDF(b.header,b.blocks,fn,dl)}
   else{let pa=document.getElementById('printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa)}pa.innerHTML=b.header+b.blocks.join('');const o2=document.title;document.title='รายงานผลงาน '+iso(rpRange()[0]);window.print();setTimeout(()=>{document.title=o2},1000)}
  }catch(e){if(!(e&&e.code=='declined'))toast('สร้าง PDF ไม่สำเร็จ: '+((e&&(e.code||e.message))||e))}finally{if(btn){btn.disabled=false;btn.textContent=old}}}
@@ -1236,12 +1237,12 @@ function onWorking(){let only='';const WD=['อาทิตย์','จันท
 function hide(id,si){const t=tasks.find(x=>x.id==id);if(!t)return;
  if(si!=null&&si!==''){const x=t.subs[+si];if(x)logAct(x.hidden?'เลิกซ่อนงานย่อย':'ซ่อนงานย่อย',x.title+' ('+t.title+')','',id);patchSub(id,+si,y=>({...y,hidden:!y.hidden}))}else{logAct(t.hidden?'นำกลับจากคลัง':'เก็บเข้าคลัง',t.title,'',id);toast(t.hidden?'นำ “'+t.title+'” กลับจากคลังแล้ว':'🗄 เก็บ “'+t.title+'” เข้าคลังแล้ว — ดูได้ที่ ⚙️ จัดการ › 🗄 คลังงาน (กด ↩ เพื่อย้อนกลับ)');patch(id,{hidden:!t.hidden})}}
 function pick(sel,roster,empty){const el=document.createElement('div');el.className='pk';const S=new Set(sel);
- const draw=()=>{const all=[...new Set([...roster(),...S])];el.innerHTML=all.map(x=>{const pc=PCOLORS[x],on=S.has(x),sty=pc?(on?`background:${pc};border-color:${pc};color:${textForHex(pc)}`:`border-color:${pc};color:var(--fg)`):'';return`<button type="button" class="${on?'on':''}" data-n="${esc(x)}"${sty?` style="${sty}"`:''}>${esc(x)}</button>`}).join('')||`<span class="mut">${empty||'ยังไม่มีรายชื่อ พิมพ์แล้วกด “เพิ่ม” ได้เลย'}</span>`};
+ const draw=()=>{const all=[...new Set([...roster(),...S])];el.innerHTML=all.map(x=>{const pc=PCOLORS[x],on=S.has(x),ed=pc&&pcLight(pc)?'#8a9598':pc,sty=pc?(on?`background:${pc};border-color:${ed};color:${textForHex(pc)}${pcRing(pc)}`:`border-color:${ed};color:var(--fg)`):'';return`<button type="button" class="${on?'on':''}" data-n="${esc(x)}"${sty?` style="${sty}"`:''} aria-pressed="${on}">${on?'✓ ':''}${esc(x)}</button>`}).join('')||`<span class="mut">${empty||'ยังไม่มีรายชื่อ พิมพ์แล้วกด “เพิ่ม” ได้เลย'}</span>`};
  el.onclick=e=>{const b=e.target.closest('[data-n]');if(b){const v=b.dataset.n;S.has(v)?S.delete(v):S.add(v);draw()}};
  draw();return{el,draw,get:()=>[...S],add:v=>{S.add(v);draw()}}}
 function roster(title,hint,list,save,kind,colorable){
  const m=modal(`<h2>${title}</h2><p class="hint">${hint}</p><div class="add"><input id="np" placeholder="พิมพ์แล้วกดเพิ่ม"><button class="pri" id="npb">เพิ่ม</button></div><div id="tl"></div><div class="ft"><span class="sp"></span><button class="ghost" id="cx">ปิด</button></div>`);
- const q=x=>m.querySelector(x),draw=()=>{q('#tl').innerHTML=list().map((x,i,arr)=>{const pc=PCOLORS[x];return`<div class="tr"><span class="trn"><span class="rmv"><button type="button" data-mu="${i}" title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น"${i==0?' disabled':''}>▲</button><button type="button" data-md="${i}" title="เลื่อนลง" aria-label="เลื่อนลง"${i==arr.length-1?' disabled':''}>▼</button></span><span${pc?` class="chip" style="background:${pc};color:${textForHex(pc)}"`:''}>${esc(x)}</span>${colorable?`<input type="color" class="pcin" data-pc="${esc(x)}" value="${pc||'#9aa5a8'}" title="เลือกสีประจำตัว">`:''}</span><button class="del" data-r="${esc(x)}" title="ลบ">🗑 ลบ</button></div>`}).join('')||'<p class="mut">ยังไม่มีรายการ</p>'};
+ const q=x=>m.querySelector(x),draw=()=>{q('#tl').innerHTML=list().map((x,i,arr)=>{const pc=PCOLORS[x];return`<div class="tr"><span class="trn"><span class="rmv"><button type="button" data-mu="${i}" title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น"${i==0?' disabled':''}>▲</button><button type="button" data-md="${i}" title="เลื่อนลง" aria-label="เลื่อนลง"${i==arr.length-1?' disabled':''}>▼</button></span><span${pc?` class="chip" style="background:${pc};color:${textForHex(pc)}${pcRing(pc)}"`:''}>${esc(x)}</span>${colorable?`<input type="color" class="pcin" data-pc="${esc(x)}" value="${pc||'#9aa5a8'}" title="เลือกสีประจำตัว">`:''}</span><button class="del" data-r="${esc(x)}" title="ลบ">🗑 ลบ</button></div>`}).join('')||'<p class="mut">ยังไม่มีรายการ</p>'};
  draw();
  const add=async()=>{const v=q('#np').value.trim();q('#np').value='';if(!v||list().includes(v))return;await save([...list(),v]);logAct('เพิ่ม'+(kind||'รายชื่อ'),v);draw()};
  q('#npb').onclick=add;q('#np').onkeydown=e=>{if(e.key=='Enter')add()};
@@ -1337,7 +1338,7 @@ function chatUI(){
  const m=modal(`<div class="chhd"><div class="chic" aria-hidden="true">💬</div><div><h2>Chat</h2><small id="chSub">ฝากข้อความ / เตือนความจำของทีม</small></div><span class="sp"></span><button class="ghost chcx" id="cx" title="ปิด" aria-label="ปิด">✕</button></div><div id="chPin"></div><div id="chL" class="chl" aria-live="polite"></div>${canW?`<div id="chK" class="chk" hidden><div class="chkt"><span id="chKh"></span></div><div id="chKr"></div>${STK.map(([g,a],i)=>`<div class="chkg" id="chKg${i}">${g}</div><div class="chkl">${a.map(e=>`<button type="button" data-st="${e}">${e}</button>`).join('')}</div>`).join('')}</div><div class="chc"><button type="button" id="chE" class="chib" title="สติ๊กเกอร์" aria-label="เปิดสติ๊กเกอร์" aria-expanded="false">😊</button><textarea id="chT" rows="1" maxlength="2000" placeholder="พิมพ์ข้อความที่จะฝากไว้…"></textarea><button type="button" class="pri" id="chS" disabled title="ส่ง (Enter)">${send_ic}<span>ส่ง</span></button></div>`:'<p class="hint chro">คุณดูข้อความได้อย่างเดียว</p>'}<div class="chft"><span>Enter = ส่ง · Shift+Enter = ขึ้นบรรทัดใหม่ · กด 📌 เพื่อปักหมุดเรื่องสำคัญไว้ด้านบน</span></div>`);
  m.querySelector('.md').classList.add('chmd');
  const q=x=>m.querySelector(x),row=(x,cont)=>{const nm=chatWho(x),c=chatCol(nm),mine=x.uid&&x.uid===myId,full=chatTime(x.ts);
-  const acts=`<span class="chx">${canW&&db?`<button type="button" class="ghost" data-cp="${esc(x.id)}" title="${x.pin?'เลิกปักหมุด':'ปักหมุดไว้ด้านบน'}">📌</button>`:''}${(mine||!x.uid)&&canW?`<button type="button" class="ghost del" data-cd="${esc(x.id)}" title="ลบข้อความนี้">🗑</button>`:''}</span>`;
+  const acts=`<span class="chx">${canW&&db?`<button type="button" class="ghost" data-cp="${esc(x.id)}" title="${x.pin?'เลิกปักหมุด':'ปักหมุดไว้ด้านบน'}">📌</button>`:''}${canW?`<button type="button" class="ghost del" data-cd="${esc(x.id)}" title="ลบข้อความนี้">🗑</button>`:''}</span>`;
   return`<div class="chm${mine?' me':''}${cont?' cont':''}${x.pin?' pin':''}" data-cm="${esc(x.id)}"><span class="cha" style="background:${c};color:${textForHex(/^#/.test(c)?c:'#555555')}" title="${esc(nm)}">${esc([...String(nm).replace(/^[เแโใไ]+/,'')][0]||'?')}</span><div class="chb">${!mine&&!cont?`<div class="chh">${esc(nm)}</div>`:''}<div class="chw"><div class="chbl${(x.sticker&&!x.text)||(!x.sticker&&emoOnly(x.text))?' stk':''}${x.imgs&&x.imgs.length?' himg':''}">${x.imgs&&x.imgs.length?`<div class="chim n${Math.min(x.imgs.length,4)}">${x.imgs.map((im,i)=>`<button type="button" class="chimg" data-iv="${esc(x.id)}" data-ii="${i}" aria-label="ดูรูปที่ ${i+1}"><img src="${chatImgSrc(im.id)}" loading="lazy" alt="รูปที่แนบ"${im.w&&im.h?` width="${+im.w}" height="${+im.h}"`:''}></button>`).join('')}</div>`:''}${x.imgGone?`<div class="chgone">🖼 รูป ${+x.imgGone} รูปหมดอายุและถูกลบแล้ว</div>`:''}${x.sticker?`<div class="chst" role="img" aria-label="สติ๊กเกอร์">${esc(x.sticker)}</div>`:''}${x.text?(emoOnly(x.text)&&!x.sticker?`<div class="chst" role="img" aria-label="สติ๊กเกอร์">${esc(x.text.trim())}</div>`:`<div class="cht">${esc(x.text).replace(/\n/g,'<br>')}</div>`):''}</div><div class="chmt">${x.pin?'<span class="chp">📌</span>':''}<span title="${esc(full)}">${esc(chatHM(x.ts))}</span></div>${acts}</div></div></div>`};
  const seen0=chatSeen();let newAt=null,goEnd=0;const nt=document.getElementById('chNt');if(nt)nt.remove();
  const draw=()=>{const L=chatMsgs.slice().sort((a,b)=>a.ts-b.ts),P=L.filter(x=>x.pin),box=q('#chL'),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<40;
@@ -1364,7 +1365,7 @@ function chatUI(){
   const p=e.target.closest('[data-cp]'),d=e.target.closest('[data-cd]'),g=!p&&e.target.closest('[data-go]');
   if(g){const el=q(`#chL [data-cm="${CSS.escape(g.dataset.go)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)}return}
   if(p){const x=chatMsgs.find(y=>y.id==p.dataset.cp);if(!x)return;try{if(db)await db.doc('chat/'+x.id).update({pin:!x.pin});else{x.pin=!x.pin;draw()}}catch(er){if(!handleWriteErr(er))toast('ปักหมุดไม่สำเร็จ: '+(er.code||er.message||er))}}
-  else if(d){const x=chatMsgs.find(y=>y.id==d.dataset.cd);if(!x||!(await askConfirm(x.imgs&&x.imgs.length?'ลบข้อความนี้และรูปที่แนบ?':'ลบข้อความนี้?')))return;try{if(db){await db.doc('chat/'+x.id).delete();if(assetsNS&&x.imgs)for(const im of x.imgs)if(im&&im.id){try{await assetsNS.delete(im.id)}catch(e3){}}}else{chatMsgs=chatMsgs.filter(y=>y.id!=x.id);draw()}}catch(er){if(!handleWriteErr(er))toast('ลบไม่สำเร็จ: '+(er.code||er.message||er))}}})}
+  else if(d){const x=chatMsgs.find(y=>y.id==d.dataset.cd);if(!x)return;const who=chatWho(x),mineX=x.uid&&x.uid===myId,pv=(x.text||x.sticker||'').replace(/\s+/g,' ').slice(0,60);if(!(await askConfirm((mineX?'ลบข้อความนี้?':'ลบข้อความของ “'+who+'”?')+(pv?'\n\n“'+pv+(pv.length>=60?'…':'')+'”':'')+'\n\nลบแล้วกู้คืนไม่ได้')))return;try{if(db){await db.doc('chat/'+x.id).delete();logAct('ลบข้อความแชท',(mineX?'':'ของ '+who+': ')+(pv||'(สติ๊กเกอร์)'));if(assetsNS&&x.imgs)for(const im of x.imgs)if(im&&im.id){try{await assetsNS.delete(im.id)}catch(e3){}}}else{chatMsgs=chatMsgs.filter(y=>y.id!=x.id);draw()}}catch(er){if(!handleWriteErr(er))toast('ลบไม่สำเร็จ: '+(er.code||er.message||er))}}})}
 function tagsUI(){roster('แท็ก','เพิ่มแท็กที่นี่ แล้วกดเลือกตอนสร้าง/แก้งานหลัก ใช้กรองปฏิทินตามแท็กได้',()=>tags,saveTags,'แท็ก')}
 
 // ---- Undo / Redo: บันทึกสถานะก่อนเขียนของ tasks/trash แล้วกู้คืน เขียนต่อกันภายใน 1.2 วินาทีจับเป็นขั้นเดียว ----
@@ -1423,7 +1424,7 @@ function toast(msg){
  tw.appendChild(el);setTimeout(()=>el.remove(),3200)}
 function askConfirm(msg){
  return new Promise(res=>{
-  const m=modal(`<h2>ยืนยัน</h2><p class="hint">${esc(msg)}</p><div class="ft"><span class="sp"></span><button class="cfno" id="noB">✕ ยกเลิก</button><button class="cfok" id="okB">✓ ยืนยัน</button></div>`);
+  const m=modal(`<h2>ยืนยัน</h2><p class="hint" style="white-space:pre-line">${esc(msg)}</p><div class="ft"><span class="sp"></span><button class="cfno" id="noB">✕ ยกเลิก</button><button class="cfok" id="okB">✓ ยืนยัน</button></div>`);
   let done=false;const fin=v=>{if(done)return;done=true;m.remove();res(v)};
   m.querySelector('#okB').onclick=()=>fin(true);
   m.querySelector('#noB').onclick=()=>fin(false);
@@ -1805,6 +1806,9 @@ function buildPrintablePerson(){
   }catch(e){console.error('printable: skip item',t&&t.id,e)}});
   html+='</div>';blocks.push(html)});
  return{header,blocks}}
+const fnDate=k=>{const d=new Date(Math.floor(k)*D);return String(d.getUTCDate()).padStart(2,'0')+'-'+TH[d.getUTCMonth()]+'-'+d.getUTCFullYear()},fnMon=k=>{const d=new Date(Math.floor(k)*D);return TH[d.getUTCMonth()]+'-'+d.getUTCFullYear()};
+const fnSafe=v=>String(v).replace(/[\\/:*?"<>|()&#'%]/g,'').trim().replace(/\s+/g,'-');
+const fnName=(kind,ext,who=true)=>'TPM-Work_'+kind+(who&&pfs.size?'_'+[...pfs].map(fnSafe).filter(Boolean).join('_'):'')+'_'+fnDate(now())+'.'+ext;
 async function buildListPDF(header,blocks,filename,dl){
  let pa=document.getElementById('printArea');
  if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa)}
@@ -1847,7 +1851,7 @@ function buildCSVPerson(){
 async function exportCSV(mode){
  try{
   let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dl=null}
-  const csv=mode=='person'?buildCSVPerson():buildCSVTask(),filename=mode=='person'?'ตารางงานทีม-รายบุคคล.csv':'ตารางงานทีม.csv';
+  const csv=mode=='person'?buildCSVPerson():buildCSVTask(),filename=fnName(mode=='person'?'By-Person':'All-Tasks','csv');
   if(dl){await dl.save({filename,data:csv});toast('✅ ดาวน์โหลด '+filename+' แล้ว')}
   else{const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('✅ ดาวน์โหลด '+filename+' แล้ว')}
  }catch(e){if(!(e&&e.code=='declined'))toast('ส่งออก CSV ไม่สำเร็จ: '+((e&&(e.code||e.message))||e))}}
@@ -1880,12 +1884,12 @@ async function savePDF(mode){
     var gridPdf=pdf}
    finally{if(thW)document.documentElement.setAttribute('data-theme',thW);else document.documentElement.removeAttribute('data-theme');render();scEl.scrollLeft=sl0;scEl.scrollTop=st0}
    const pdf=gridPdf;
-   const gfn=(view=='cal'?'ปฏิทิน-':'ตารางงานทีม-กริด-')+label(view=='cal'?anchor:centerD()).replace(/\s+/g,'-')+'.pdf';await dl.save({filename:gfn,data:pdf.output('blob')});toast('✅ ดาวน์โหลด '+gfn+' แล้ว');
+   const ck=view=='cal'?anchor:centerD(),gfn=fnName((view=='cal'?'Calendar_':'Gantt_')+(view=='year'?String(new Date(Math.floor(ck)*D).getUTCFullYear()):fnMon(ck)),'pdf');await dl.save({filename:gfn,data:pdf.output('blob')});toast('✅ ดาวน์โหลด '+gfn+' แล้ว');
    return}
   const built=mode=='person'?buildPrintablePerson():buildPrintable();
   if(dl&&window.html2canvas&&window.jspdf){
    btn.textContent='⏳ กำลังสร้าง PDF…';
-   await buildListPDF(built.header,built.blocks,(mode=='person'?'ตารางงานทีม-รายบุคคล.pdf':'ตารางงานทีม.pdf'),dl);
+   await buildListPDF(built.header,built.blocks,fnName(mode=='person'?'By-Person':'All-Tasks','pdf'),dl);
   }else{
    let pa=document.getElementById('printArea');
    if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.appendChild(pa)}
@@ -1900,7 +1904,7 @@ async function savePDF(mode){
 async function getDL(){try{return window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){return null}}
 async function exportBackup(){
  try{const data={app:'teamboard',version:2,exportedAt:new Date().toISOString(),title:boardTitle,people,tags,pcolors:pcMap,groups,templates:tpls||null,chat:chatMsgs.map(m=>{const o={id:m.id,ts:m.ts,uid:m.uid||'',name:m.name||chatWho(m),text:m.text||''};if(m.sticker)o.sticker=m.sticker;if(m.pin)o.pin=true;if(m.imgs&&m.imgs.length)o.imgGone=m.imgs.length;else if(m.imgGone)o.imgGone=m.imgGone;return o}),tasks:tasks.map(t=>({...t}))};
-  const txt=JSON.stringify(data,null,1),fn='สำรอง-'+boardTitle.replace(/[\\/:*?"<>|]/g,'_')+'-'+iso(Math.floor(now()))+'.json',dl=await getDL();
+  const txt=JSON.stringify(data,null,1),fn=fnName('Backup','json',false),dl=await getDL();
   if(dl)await dl.save({filename:fn,data:txt});
   else{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
   toast('✅ สร้างไฟล์สำรองแล้ว: '+tasks.length+' งาน · '+chatMsgs.length+' ข้อความแชท');
